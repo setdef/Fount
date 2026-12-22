@@ -28,7 +28,7 @@ module Fount
     # The contours that the charstring +code+ draws, in 65,536ths of a design
     # unit, as Pen#contours gives them. Malformed when Fount can't follow it
     # within #limit.
-    def contours: (String code) -> Array[Array[stroke]]
+    def contours: (String code) -> Array[Array[Point]]
 
     # Runs the subroutine of +kind+, :local or :global, whose number is the
     # last operand.

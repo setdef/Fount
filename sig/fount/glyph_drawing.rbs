@@ -36,6 +36,6 @@ module Fount
     def finish: () -> bot
 
     # The contours, as Pen#contours gives them.
-    def contours: () -> Array[Array[stroke]]
+    def contours: () -> Array[Array[Point]]
   end
 end

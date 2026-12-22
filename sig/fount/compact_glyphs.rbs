@@ -52,7 +52,7 @@ module Fount
 
     # The contours of +glyph+, as GlyphProgram#contours gives them. Malformed
     # when Fount can't follow the glyph's program.
-    def contours: (Integer glyph) -> Array[Array[stroke]]
+    def contours: (Integer glyph) -> Array[Array[Point]]
 
     private def charstrings: () -> ObjectIndex
 

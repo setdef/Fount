@@ -15,11 +15,9 @@ module Fount
 
     def outline(glyph, scale) = Outline.new(contours(glyph, Transform.scale(scale / FixedNumbers::ONE)))
 
-    private def contours(glyph, transform) = transform.contours(drawn(glyph)).map { Path.new(it).contour }
+    private def contours(glyph, transform) = transform.contours(glyphs.contours(glyph)).map { Path.new(it).contour }
 
-    private def drawn(glyph) = glyphs.contours(glyph).map { DrawnContour.new(it).points }
-
-    private def heights(glyph) = glyphs.contours(glyph).flatten.map(&:up)
+    private def heights(glyph) = glyphs.contours(glyph).flatten(1).map(&:y)
   end
   private_constant :CompactOutlines
 end

@@ -7,20 +7,23 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class DrawnContour < Data
-    # The contour of +strokes+, as Pen#contours gives them.
-    def self.new: (Array[stroke] strokes) -> instance
+    # The contour that starts at the first point of +drawn+ and is drawn
+    # through the rest.
+    def self.new: (Array[Point] drawn) -> instance
 
-    def initialize: (Array[stroke] strokes) -> void
+    def initialize: (Array[Point] drawn) -> void
 
-    # The contour's first point, alone, and then its strokes.
-    attr_reader strokes: Array[stroke]
+    # Every point the pen was at, and every control point, in order.
+    attr_reader drawn: Array[Point]
 
-    # The contour's points, in the unit of #strokes, without the last when that
-    # is the first again.
+    # Whether nothing is drawn from the contour's start.
+    def empty?: () -> bool
+
+    # The contour's points, without the last when that is the first again. A
+    # contour that ends away from its start is closed by a line, whose ends
+    # are the last point and the first.
     def points: () -> Array[Point]
 
     private def closed?: () -> bool
-
-    private def drawn: () -> Array[Point]
   end
 end

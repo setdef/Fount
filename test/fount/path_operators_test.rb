@@ -67,11 +67,11 @@ class PathOperatorsTest < Minitest::Test
   private def contours(*operators) = Fount.const_get(:Pen).new.tap { |pen| operators.each { |operator, operands| Fount.const_get(:PathOperators).perform(operator, operands, pen) } }.contours
 
   # The points of each contour, from the glyph's origin.
-  private def points(*operators) = contours(*operators).map { |contour| contour.flatten.map { [it.across, it.up] } }
+  private def points(*operators) = contours(*operators).map { |contour| contour.map { [it.x, it.y] } }
 
   # The strokes that +operator+ draws, each point from the one before it.
   private def drawn(operator, operands)
     at = [0, 0]
-    contours([operator, operands]).first.drop(1).map { |stroke| stroke.map { |point| [point.across - at.first, point.up - at.last].tap { at = [point.across, point.up] } } }
+    contours([operator, operands]).first.drop(1).slice_after(&:on_curve?).map { |stroke| stroke.map { |point| [point.x - at.first, point.y - at.last].tap { at = [point.x, point.y] } } }
   end
 end

@@ -8,7 +8,7 @@ module Fount
   class Pen
     @at: Displacement
 
-    @contours: Array[Array[stroke]]
+    @contours: Array[Array[Point]]
 
     # A pen at the glyph's origin.
     def initialize: () -> void
@@ -20,11 +20,11 @@ module Fount
     # starts at the origin.
     def draw: (Array[stroke] strokes) -> void
 
-    # The contours drawn. Each is the point it starts at, alone, and then its
-    # strokes, whose points are displacements from the glyph's origin. A
-    # contour that ends away from its start is closed by a line, which isn't
-    # among its strokes.
-    def contours: () -> Array[Array[stroke]]
+    # The points of each contour drawn, as DrawnContour#points gives them, in
+    # the unit of the strokes.
+    def contours: () -> Array[Array[Point]]
+
+    private def points: (stroke stroke) -> Array[Point]
 
     private def advance: (Displacement displacement) -> Displacement
   end
