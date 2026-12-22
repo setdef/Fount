@@ -7,6 +7,6 @@ module Fount
   class FontFile < Data.define(:path)
     private :path
 
-    def faces = Collection.of(Source.new(path)).faces
+    def faces = FaceSet.of(Source.new(path)).faces
   end
 end

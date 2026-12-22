@@ -23,7 +23,7 @@ module Fount
 
     def italic? =
       # macOS's Helvetica Neue Medium Italic is upright by all its tables.
-      Slant.new(tables).italic? || style_words.italic?
+      Slant.new(tables).italic? || style_words.italic
 
     private attr_reader :tables
 
@@ -32,7 +32,7 @@ module Fount
     private def style_words =
       # A face without a naming table still has the weight and the slant of
       # its other tables.
-      StyleWords.new(tables.found("name") ? names.styles : [])
+      StyleWords.of(tables.found("name") ? names.styles : [])
 
     private def os2_table = tables.found("OS/2")&.then { OS2Table.new(it) }
 

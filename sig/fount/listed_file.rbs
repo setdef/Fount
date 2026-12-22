@@ -29,6 +29,6 @@ module Fount
 
     private def listed: (Array[Identity] identities) -> Array[Listing]
 
-    private def identified: [T] () { (Array[Identity] identities) -> Array[T] } -> Array[T]
+    private def read: [T] () { (FaceSet faces) -> Array[T] } -> Array[T]
   end
 end

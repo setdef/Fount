@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The faces a font file holds, one or a collection's.
+  #
+  # Private to Fount: a caller can't name it.
+  class FaceSet < Data
+    # The faces of the font file +source+, or Malformed when it isn't a font.
+    def self.of: (_Readable source) -> FaceSet
+
+    # The faces whose tables are +tables+.
+    def self.new: (Array[Tables] tables) -> instance
+
+    def initialize: (Array[Tables] tables) -> void
+
+    # The tables of each face, in the order the file lists the faces.
+    attr_reader tables: Array[Tables]
+
+    # The faces, in the same order.
+    def faces: () -> Array[Face]
+
+    # The identity of each face, in the same order.
+    def identities: () -> Array[Identity]
+
+    # The family names of the faces, each once.
+    def families: () -> Array[String]
+  end
+end

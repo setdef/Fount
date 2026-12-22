@@ -13,14 +13,14 @@ module Fount
 
     def family?(name) = families.any? { it.casecmp?(name) }
 
-    def listings = @listings ||= identified { listed(it) }
+    def listings = @listings ||= read { listed(it.identities) }
 
-    private def families = @families ||= identified { |identities| identities.flat_map { it.names.families }.uniq }
+    private def families = @families ||= read(&:families)
 
     private def listed(identities) = identities.each_with_index.map { |identity, index| Listing.of(identity, @path, index) }
 
-    private def identified
-      Source.new(@path).open { yield Collection.of(it).identities }
+    private def read
+      Source.new(@path).open { yield FaceSet.of(it) }
     rescue Malformed, SystemCallError
       # A file that can't be read as a font has no faces.
       []

@@ -19,24 +19,30 @@ module Fount
     # A word for a slant.
     SLANT: Regexp
 
-    # The words of the style names +styles+, in the order #weight looks
-    # through them.
-    def self.new: (Array[String] styles) -> instance
+    # Where a word ends without a space: before a capital that follows a
+    # lowercase letter.
+    WORD_END: Regexp
 
-    def initialize: (Array[String] styles) -> void
+    # What the words of the style names +styles+ give.
+    def self.of: (Array[String] styles) -> StyleWords
 
-    # The face's style names.
-    attr_reader styles: Array[String]
+    # The names whose words, in lowercase and apart, are +words+.
+    private def self.found: (Array[String] words) -> StyleWords
+
+    # The weight class of the first word for one in +words+.
+    private def self.weight: (Array[String] words) -> Integer?
+
+    # The weight class +weight+, or none when it is +nil+, and a slant when
+    # +italic+.
+    def self.new: (Integer? weight, bool italic) -> instance
+
+    def initialize: (Integer? weight, bool italic) -> void
 
     # The weight class of the first word for one in the first name that has
     # such a word, or +nil+ when none does.
-    def weight: () -> Integer?
+    attr_reader weight: Integer?
 
     # Whether any name has the word Italic, Oblique, Inclined, or Slanted.
-    def italic?: () -> bool
-
-    private def weight_word: () -> String?
-
-    private def words: () -> Enumerator::Lazy[String, void]
+    attr_reader italic: bool
   end
 end
