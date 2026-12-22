@@ -52,11 +52,11 @@ class GlyphProgramTest < Minitest::Test
 
   def test_a_subroutine_of_65536_bytes_is_malformed = assert_malformed [-107, :callsubr], local: [long(65_536)]
 
-  # Ten calls of a subroutine of 65,533 bytes, in a charstring of 20, run
-  # 655,350 bytes.
-  def test_a_program_of_655350_bytes_in_all_runs = assert_equal 11, points([-107, :callsubr] * 10, local: [long(65_533)]).first.size
+  # Two calls of a subroutine of 65,533 bytes, in a charstring of 4, run
+  # 131,070 bytes.
+  def test_a_program_of_131070_bytes_in_all_runs = assert_equal 3, points([-107, :callsubr] * 2, local: [long(65_533)]).first.size
 
-  def test_a_program_of_655351_bytes_in_all_is_malformed = assert_malformed [*[-107, :callsubr] * 10, :endchar], local: [long(65_533)]
+  def test_a_program_of_131071_bytes_in_all_is_malformed = assert_malformed [*[-107, :callsubr] * 2, :endchar], local: [long(65_533)]
 
   # Ten subroutines, each of which calls the next 200 times, stand for more
   # code than a computer could run in years.

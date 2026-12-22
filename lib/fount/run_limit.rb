@@ -15,8 +15,10 @@ module Fount
     # Subroutines that each call the next many times can stand for more code
     # than a computer could run in years, so each byte counts as often as it
     # runs. The size of the font is no part of the limit, since a crafted file
-    # can be as large as its author likes.
-    TOTAL = 655_350
+    # can be as large as its author likes. The time and memory that one
+    # outline can take grow with this total, so it is only twice LENGTH:
+    # enough for the longest charstring and as much again in subroutines.
+    TOTAL = 2 * LENGTH
 
     def initialize
       @left = TOTAL
