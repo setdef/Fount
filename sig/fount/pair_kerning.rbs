@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The kerning of a script in a glyph positioning table: its kerning
+  # features' lookups of pair adjustments.
+  #
+  # Private to Fount: a caller can't name it.
+  class PairKerning < Data
+    # The kerning that +lookups+ adjust glyphs by, in turn.
+    def self.new: (Array[PairLookup] lookups) -> instance
+
+    def initialize: (Array[PairLookup] lookups) -> void
+
+    # The lookups, in the order of the lookup list.
+    attr_reader lookups: Array[PairLookup]
+
+    # The kerning after each of +glyphs+: what each lookup adds to its
+    # advance.
+    def adjustments: (Array[Integer] glyphs) -> Array[Integer]
+  end
+end

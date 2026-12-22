@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A font's binary data from #start on, read as the OpenType
+  # specification lays out its numbers: big-endian, at offsets from
+  # #start. Each read past the end raises Malformed.
+  #
+  # Private to Fount: a caller can't name it.
+  class Bytes < Data
+    # The bytes of +data+, from its first.
+    def self.of: (String data) -> Bytes
+
+    # The bytes of +data+ from byte +start+ on.
+    def self.new: (String data, Integer start) -> instance
+
+    def initialize: (String data, Integer start) -> void
+
+    # The data, in binary.
+    attr_reader data: String
+
+    # Where in #data these bytes start.
+    attr_reader start: Integer
+
+    # The 16-bit unsigned number at +offset+.
+    def uint16_at: (Integer offset) -> Integer
+
+    # The 16-bit signed number at +offset+.
+    def int16_at: (Integer offset) -> Integer
+
+    # The 32-bit unsigned number at +offset+.
+    def uint32_at: (Integer offset) -> Integer
+
+    # The +count+ 16-bit unsigned numbers from +offset+ on.
+    def uint16s_at: (Integer offset, Integer count) -> Array[Integer]
+
+    # The bytes of the table whose 16-bit offset from #start is at
+    # +offset+.
+    def table: (Integer offset) -> Bytes
+
+    # The +length+ bytes from +offset+ on, as a binary string.
+    def slice: (Integer offset, Integer length) -> String
+
+    # The four-byte tag at +offset+, such as a table's.
+    def tag: (Integer offset) -> String
+
+    # These bytes from +offset+ on, whose offsets count from there.
+    def from: (Integer offset) -> Bytes
+
+    # How many bytes there are from #start to the end.
+    def size: () -> Integer
+
+    private def read: (String format, Integer offset, Integer width) -> untyped
+
+    private def within: (Integer offset, Integer finish) -> Integer
+
+    private def short: (Integer finish) -> bot
+  end
+end

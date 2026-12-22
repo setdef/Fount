@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A subtable of a kerning table in OpenType's layout.
+  #
+  # Private to Fount: a caller can't name it.
+  class OpenTypeKernSubtable < Data
+    include KernSubtables
+
+    # The flags of the coverage that say whether the subtable kerns lines:
+    # horizontal, minimum, and cross-stream.
+    FLAGS: Integer
+
+    # The flag of a subtable that kerns horizontal lines.
+    HORIZONTAL: Integer
+
+    # Each subtable of the kerning table +table+.
+    def self.all: (Bytes table) -> Array[OpenTypeKernSubtable]
+
+    # The subtable whose bytes are +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The subtable's bytes, and the table's after it.
+    attr_reader bytes: Bytes
+
+    # Whether the subtable kerns lines as Core Text and Chrome do: a
+    # horizontal subtable of kerning values, in format 0.
+    def kerning?: () -> bool
+
+    # The pairs the subtable kerns.
+    def pairs: () -> KernPairs
+
+    # The subtable after it.
+    def following: () -> OpenTypeKernSubtable
+
+    private def size: () -> Integer
+
+    private def counted: () -> Integer
+
+    private def stated: () -> Integer
+
+    private def format: () -> Integer
+
+    private def coverage: () -> Integer
+  end
+end

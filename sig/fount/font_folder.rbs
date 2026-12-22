@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A directory of font files, and of directories of them.
+  #
+  # Private to Fount: a caller can't name it.
+  class FontFolder < Data
+    # The extensions of the files it holds that are fonts.
+    EXTENSIONS: Array[String]
+
+    # The directory at +path+.
+    def self.new: (String path) -> instance
+
+    def initialize: (String path) -> void
+
+    # Where the directory is.
+    attr_reader path: String
+
+    # The path of each TrueType and OpenType font file and collection in
+    # it or in a directory inside it, by its extension in any case, in
+    # order. None for a directory that doesn't exist.
+    def fonts: () -> Array[String]
+
+    private def names: () -> Array[String]
+  end
+end

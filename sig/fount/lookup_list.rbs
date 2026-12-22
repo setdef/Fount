@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A glyph positioning table's list of lookups.
+  #
+  # Private to Fount: a caller can't name it.
+  class LookupList < Data
+    # The list whose bytes are +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The list's bytes.
+    attr_reader bytes: Bytes
+
+    # The subtables that adjust pairs of the lookup at +index+.
+    def pairs: (Integer index) -> PairLookup
+
+    private def lookup: (Integer index) -> Bytes
+  end
+end

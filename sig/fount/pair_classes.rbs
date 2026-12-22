@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A pair adjustment subtable in format 2, which adjusts each pair of a
+  # class of first glyphs and a class of second glyphs alike.
+  #
+  # Private to Fount: a caller can't name it.
+  class PairClasses < Data
+    # The subtable whose bytes are +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The subtable's bytes.
+    attr_reader bytes: Bytes
+
+    # How the subtable adjusts +pair+, or nil for a pair whose first glyph
+    # it doesn't cover.
+    def adjustment: (Array[Integer] pair) -> Adjustment?
+
+    private def covered: (Integer glyph) -> Integer?
+
+    private def values: (Array[Integer] pair) -> Values
+
+    private def record: (Array[Integer] pair) -> Integer
+
+    private def cell: (Array[Integer] pair) -> Integer
+
+    private def second_classes: () -> Integer
+
+    private def first_class: (Array[Integer] pair) -> Integer
+
+    private def second_class: (Array[Integer] pair) -> Integer
+
+    private def class_of: (Integer definition, Integer glyph) -> Integer
+
+    private def formats: () -> ValueFormats
+  end
+end

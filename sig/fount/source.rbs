@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The font file at #path, read a piece at a time, so that a face reads
+  # only the tables it needs.
+  #
+  # Private to Fount: a caller can't name it.
+  class Source < Data
+    # The font file at +path+.
+    def self.new: (String path) -> instance
+
+    def initialize: (String path) -> void
+
+    # Where the font file is.
+    attr_reader path: String
+
+    # The +length+ bytes from byte +offset+, or Malformed when the file
+    # ends before them.
+    def read: (Integer offset, Integer length) -> Bytes
+
+    private def whole: (String data, Integer length, Integer offset) -> String
+  end
+end

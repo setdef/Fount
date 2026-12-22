@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A pair's value records, as a pair adjustment subtable holds them.
+  #
+  # Private to Fount: a caller can't name it.
+  class Values < Data
+    # The records at +at+ of +bytes+, in +formats+.
+    def self.new: (Bytes bytes, Integer at, ValueFormats formats) -> instance
+
+    def initialize: (Bytes bytes, Integer at, ValueFormats formats) -> void
+
+    # The subtable's bytes.
+    attr_reader bytes: Bytes
+
+    # Where the records start.
+    attr_reader at: Integer
+
+    # The records' formats.
+    attr_reader formats: ValueFormats
+
+    # How the records adjust the pair.
+    def adjustment: () -> Adjustment
+
+    private def first: () -> Integer
+
+    private def second: () -> Integer
+  end
+end

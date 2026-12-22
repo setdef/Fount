@@ -1,0 +1,11 @@
+#!/bin/sh
+
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Runs the gate before a push. Turn it on in a clone by copying it to
+# .git/hooks/pre-push. Git writes the pushed refs to standard input, which
+# nothing here reads.
+set -e
+bin/setup < /dev/null
+exec mise x -- bundle exec rake < /dev/null

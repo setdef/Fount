@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # Which fields a value record holds, by flags: placements, advances,
+  # and device tables, each 2 bytes.
+  #
+  # Private to Fount: a caller can't name it.
+  class ValueFormat < Data
+    # The flags of a record's horizontal and vertical placements, the
+    # fields before its horizontal advance.
+    PLACEMENTS: Integer
+
+    # The flag of a record's horizontal advance.
+    ADVANCE: Integer
+
+    # The format whose flags are +flags+.
+    def self.new: (Integer flags) -> instance
+
+    def initialize: (Integer flags) -> void
+
+    # The format's flags.
+    attr_reader flags: Integer
+
+    # How long a record in the format is.
+    def size: () -> Integer
+
+    # Whether a record in the format holds any value.
+    def moves?: () -> bool
+
+    # The horizontal advance of the record at +at+ of +bytes+, or 0 for a
+    # format without one.
+    def advance: (Bytes bytes, Integer at) -> Integer
+
+    private def advances?: () -> bool
+
+    private def placements: () -> Integer
+
+    private def placed: () -> Integer
+  end
+end

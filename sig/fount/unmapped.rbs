@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The mapping of a face whose character map has no subtable in a form
+  # that Fount reads: every code maps to one glyph.
+  #
+  # Private to Fount: a caller can't name it.
+  class Unmapped < Data
+    # The mapping of every code to +missing+.
+    def self.new: (Integer missing) -> instance
+
+    def initialize: (Integer missing) -> void
+
+    # The glyph every code maps to.
+    attr_reader missing: Integer
+
+    # The glyph +_code+ maps to: #missing.
+    def glyph: (Integer _code) -> Integer
+  end
+end

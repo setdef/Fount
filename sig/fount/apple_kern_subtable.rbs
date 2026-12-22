@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A subtable of a kerning table in Apple's layout.
+  #
+  # Private to Fount: a caller can't name it.
+  class AppleKernSubtable < Data
+    include KernSubtables
+
+    # The flags of the coverage that say whether the subtable kerns lines:
+    # vertical, cross-stream, and variation.
+    FLAGS: Integer
+
+    # Each subtable of the kerning table +table+.
+    def self.all: (Bytes table) -> Array[AppleKernSubtable]
+
+    # The subtable whose bytes are +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The subtable's bytes, and the table's after it.
+    attr_reader bytes: Bytes
+
+    # Whether the subtable kerns lines as Core Text and Chrome do: a
+    # horizontal subtable of kerning values, in format 0.
+    def kerning?: () -> bool
+
+    # The pairs the subtable kerns.
+    def pairs: () -> KernPairs
+
+    # The subtable after it.
+    def following: () -> AppleKernSubtable
+
+    private def format: () -> Integer
+
+    private def coverage: () -> Integer
+  end
+end

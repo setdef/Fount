@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The kerning of a script: what each glyph of a run of it adds to its
+  # advance.
+  interface _Kerning
+    # The kerning after each of +glyphs+, one for each.
+    def adjustments: (Array[Integer] glyphs) -> Array[Integer]
+  end
+
+  # Which of a face's tables kerns each script.
+  #
+  # Private to Fount: a caller can't name it.
+  class Kerning
+    @scripts: Hash[String, _Kerning]
+
+    @kern_table: KernTable?
+
+    # The kerning of the face whose tables are +tables+.
+    def initialize: (Tables tables) -> void
+
+    # The face's tables.
+    attr_reader tables: Tables
+
+    # The kerning of the script tagged +script+: its glyph positioning
+    # table's, when that table has kerning for the script, or else its
+    # kerning table's, or none. It reads each from the font file the
+    # first time it is asked for, and keeps it, with each pair it has
+    # kerned, so that a face reads its kerning once however many widths
+    # it measures.
+    def for: (String script) -> _Kerning
+
+    private def choose: (String script) -> _Kerning
+
+    private def positioning: () -> GlyphPositioning?
+
+    private def kern_table: () -> KernTable
+  end
+end

@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # One segment of a SegmentMapping: consecutive codes from a start to an
+  # end, mapped by adding a delta, or through the glyph ID array when its
+  # range offset isn't 0.
+  #
+  # Private to Fount: a caller can't name it.
+  class Segment < Data
+    # The segment at +index+ of +mapping+.
+    def self.new: (SegmentMapping mapping, Integer index) -> instance
+
+    def initialize: (SegmentMapping mapping, Integer index) -> void
+
+    # The subtable that holds the segment.
+    attr_reader mapping: SegmentMapping
+
+    # Where the segment comes among the subtable's segments, from 0.
+    attr_reader index: Integer
+
+    # The glyph of +code+, or 0, the missing glyph, for a code the
+    # segment doesn't map.
+    def glyph: (Integer code) -> Integer
+
+    private def mapped: (Integer code) -> Integer
+
+    private def listed: (Integer code) -> Integer
+
+    private def listing: (Integer code) -> Integer
+
+    private def present: (Integer glyph) -> Integer
+
+    private def shifted: (Integer code) -> Integer
+
+    private def start: () -> Integer
+
+    private def finish: () -> Integer
+
+    private def range_offset: () -> Integer
+  end
+end

@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The value formats of a pair adjustment subtable: one for each pair's
+  # first glyph, and one for its second.
+  #
+  # Private to Fount: a caller can't name it.
+  class ValueFormats < Data
+    # The formats whose flags are at +offset+ of +bytes+, the first's and
+    # then the second's.
+    def self.at: (Bytes bytes, Integer offset) -> ValueFormats
+
+    # The formats +first+ and +second+.
+    def self.new: (ValueFormat first, ValueFormat second) -> instance
+
+    def initialize: (ValueFormat first, ValueFormat second) -> void
+
+    # The format of the first glyph's record.
+    attr_reader first: ValueFormat
+
+    # The format of the second glyph's record.
+    attr_reader second: ValueFormat
+
+    # How long a pair's two records are.
+    def size: () -> Integer
+
+    # The horizontal advance of the first glyph's record, at +at+ of
+    # +bytes+.
+    def first_advance: (Bytes bytes, Integer at) -> Integer
+
+    # The horizontal advance of the second glyph's record, which follows
+    # the first glyph's at +at+ of +bytes+.
+    def second_advance: (Bytes bytes, Integer at) -> Integer
+
+    # Whether a pair is set whole: whether its second glyph's record holds
+    # any value.
+    def whole?: () -> bool
+  end
+end

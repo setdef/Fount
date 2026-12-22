@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A language system of a script: the features a renderer sets text of
+  # the script in with.
+  #
+  # Private to Fount: a caller can't name it.
+  class LanguageSystem < Data
+    # What a language system without a required feature has in its place.
+    NO_FEATURE: Integer
+
+    # The default language system of the script table +script+, or nil
+    # for a script without one.
+    def self.default: (Bytes script) -> LanguageSystem?
+
+    # The language system whose bytes are +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The language system's bytes.
+    attr_reader bytes: Bytes
+
+    # The indices of its features in the feature list: its required
+    # feature, if it has one, and the others.
+    def features: () -> Array[Integer]
+
+    private def required: () -> Integer
+
+    private def others: () -> Array[Integer]
+  end
+end

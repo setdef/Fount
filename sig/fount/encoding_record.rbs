@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # One of a character map's encoding records: the platform and encoding
+  # of one of its subtables, and where the subtable is.
+  #
+  # Private to Fount: a caller can't name it.
+  class EncodingRecord < Data
+    # How long an encoding record is.
+    SIZE: Integer
+
+    # Windows' encodings of Unicode, platform 3's: its basic multilingual
+    # plane, 1, and its full repertoire, 10.
+    WINDOWS_UNICODE: Array[Integer]
+
+    # Each encoding record of the character map +table+.
+    def self.all: (Bytes table) -> Array[EncodingRecord]
+
+    # The record at byte +at+ of the character map +table+.
+    def self.new: (Bytes table, Integer at) -> instance
+
+    def initialize: (Bytes table, Integer at) -> void
+
+    # The character map's bytes.
+    attr_reader table: Bytes
+
+    # Where the record is in the character map.
+    attr_reader at: Integer
+
+    # Whether the record's subtable maps Unicode: any encoding of platform
+    # 0, Unicode's, or a Unicode encoding of platform 3, Windows'.
+    def unicode?: () -> bool
+
+    # The subtable the record finds.
+    def subtable: () -> Subtable
+
+    private def windows_unicode?: () -> bool
+
+    private def platform: () -> Integer
+
+    private def encoding: () -> Integer
+
+    private def offset: () -> Integer
+  end
+end

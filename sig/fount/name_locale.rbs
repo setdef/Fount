@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # Where and how a name record's string is written: its platform, its
+  # encoding, and its language.
+  #
+  # Private to Fount: a caller can't name it.
+  class NameLocale < Data
+    # The character sets the gem reads strings in, by platform and
+    # encoding.
+    CHARSETS: Hash[Integer, Hash[Integer, String]]
+
+    # The platforms and languages of English.
+    ENGLISH: Array[Array[Integer]]
+
+    # The encodings the gem reads of a platform it doesn't read: none.
+    UNREAD: Hash[Integer, String]
+
+    # The Macintosh's platform.
+    MACINTOSH: Integer
+
+    # The locale that the record +bytes+ starts with.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The record's bytes.
+    attr_reader bytes: Bytes
+
+    # Whether the gem reads strings in the locale's encoding.
+    def readable?: () -> bool
+
+    # Where the locale's strings come: those in Unicode before those in
+    # Mac Roman, and English ones before others.
+    def rank: () -> Array[Integer]
+
+    # +raw+, a string in the locale's encoding, in UTF-8.
+    def decode: (String raw) -> String
+
+    private def charset: () -> String
+
+    private def english?: () -> bool
+
+    private def platform: () -> Integer
+
+    private def encoding: () -> Integer
+
+    private def language: () -> Integer
+  end
+end

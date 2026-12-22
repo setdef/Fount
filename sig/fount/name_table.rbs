@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A face's naming table, 'name': its family, its style, and its other
+  # names, in each language and encoding it has them in.
+  #
+  # Private to Fount: a caller can't name it.
+  class NameTable < Data
+    # The table whose bytes are +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The table's bytes.
+    attr_reader bytes: Bytes
+
+    # Each string of the name +ids+ in an encoding the gem reads, those of
+    # the first ID first, and of each, those in Unicode before those in
+    # Mac Roman and in English before other languages.
+    def strings: (*Integer ids) -> Array[String]
+
+    private def named: (Array[Integer] ids) -> Array[NameRecord]
+
+    private def records: () -> Array[NameRecord]
+
+    private def storage: () -> Bytes
+  end
+end

@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # What a form of the index to location table reads: the offset of each
+  # glyph's description in the glyph data table.
+  interface _Located
+    # The offset of the description of the glyph at +index+.
+    def at: (Integer index) -> Integer
+  end
+
+  # An index to location table, 'loca': where each glyph's description
+  # is in the glyph data table, 'glyf'.
+  #
+  # Private to Fount: a caller can't name it.
+  module Locations : _Located
+    # The offsets of the description of +glyph+, from its start to the
+    # start of the next glyph's: an empty range for a glyph without an
+    # outline.
+    def range: (Integer glyph) -> Range[Integer]
+  end
+end

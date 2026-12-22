@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The start of a font file, which says where each face it holds
+  # starts: a font collection's header lists them, and a font file that
+  # holds one face starts with it.
+  #
+  # Private to Fount: a caller can't name it.
+  class Collection < Data
+    # The tag a font collection starts with.
+    TAG: String
+
+    # The start of the font file +source+.
+    def self.of: (Source source) -> Collection
+
+    # The start of the font file +source+, whose first 12 bytes are
+    # +header+.
+    def self.new: (Source source, Bytes header) -> instance
+
+    def initialize: (Source source, Bytes header) -> void
+
+    # The font file.
+    attr_reader source: Source
+
+    # The file's first 12 bytes.
+    attr_reader header: Bytes
+
+    # The faces the file holds, in the order the collection lists them.
+    def faces: () -> Array[Face]
+
+    # Where each face starts in the file, in the order the collection
+    # lists them, or the start of the file for a file that holds one
+    # face.
+    def offsets: () -> Array[Integer]
+
+    private def listed: () -> Array[Integer]
+
+    private def offsets_in: (Bytes list) -> Array[Integer]
+
+    private def list: () -> Bytes
+
+    private def collection?: () -> bool
+
+    private def count: () -> Integer
+  end
+end

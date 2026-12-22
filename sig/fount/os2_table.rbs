@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A face's OS/2 and Windows metrics table, 'OS/2'.
+  #
+  # Private to Fount: a caller can't name it.
+  class OS2Table < Data
+    # The table whose bytes are +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The table's bytes.
+    attr_reader bytes: Bytes
+
+    # The bits of fsSelection that say a face is italic, and oblique.
+    SLANTED: Integer
+
+    # The face's weight class, from 1 to 1000.
+    def weight: () -> Integer
+
+    # Whether its fsSelection says the face is italic or oblique.
+    def italic?: () -> bool
+
+    # How tall the face's lowercase letters without ascenders stand, in
+    # design units, or 0 when the table's version doesn't give it.
+    def x_height: () -> Integer
+
+    # How tall the face's capital letters stand, in design units, or 0
+    # when the table's version doesn't give it.
+    def cap_height: () -> Integer
+
+    private def heights?: () -> bool
+  end
+end

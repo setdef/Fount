@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A record of a range of glyphs and a value, as a coverage table or a
+  # class definition table in format 2 lists them.
+  #
+  # Private to Fount: a caller can't name it.
+  class RangeRecord < Data
+    # How long a record is.
+    SIZE: Integer
+
+    # The record of +list+ whose range covers +glyph+, or nil.
+    def self.find: (Bytes list, Integer glyph) -> RangeRecord?
+
+    # The index of the first record of +list+ whose range ends at or
+    # after +glyph+, or nil.
+    def self.index: (Bytes list, Integer glyph) -> Integer?
+
+    # The record at +index+ of +list+.
+    def self.at: (Bytes list, Integer index) -> RangeRecord
+
+    # The record whose bytes are +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The record's bytes.
+    attr_reader bytes: Bytes
+
+    # The last glyph of the range.
+    def finish: () -> Integer
+
+    # Whether the range covers +glyph+.
+    def covers?: (Integer glyph) -> bool
+
+    # The record's value: a coverage index or a class.
+    def value: () -> Integer
+
+    # The value plus how far +glyph+ is from the range's first glyph.
+    def offset: (Integer glyph) -> Integer
+
+    private def start: () -> Integer
+  end
+end

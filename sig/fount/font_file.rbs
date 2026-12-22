@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A TrueType or OpenType font file: one that holds one face, such as a
+  # .ttf or .otf file, or a font collection, such as a .ttc file, which
+  # holds several.
+  class FontFile < Data
+    # The font file at +path+, which is read only when its faces are.
+    def self.new: (String path) -> instance
+
+    def initialize: (String path) -> void
+
+    # Where the file is.
+    private attr_reader path: String
+
+    # The faces the file holds, in the order a collection lists them.
+    # Raises Malformed when the file isn't a font.
+    def faces: () -> Array[Face]
+  end
+end

@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # One face of a typeface, such as Avenir Next Bold, as a font file
+  # holds it.
+  class Face < Data
+    # The face whose tables are +tables+, and whose kerning is +kerning+.
+    private def self.new: (Tables tables, Kerning kerning) -> instance
+
+    def initialize: (Tables tables, Kerning kerning) -> void
+
+    # The face's tables, each read from the font file when first needed.
+    private attr_reader tables: Tables
+
+    # The face's kerning, which keeps what it has read.
+    private attr_reader kerning: Kerning
+
+    # The face at +size+, in any unit: the Font that measures it.
+    def at: (Float | Integer size) -> Font
+
+    # The face's measures in its design units.
+    def metrics: () -> Metrics
+
+    # The face's family, such as "Avenir Next": its typographic family,
+    # or else its family, in Unicode before Mac Roman and in English
+    # before other languages. Empty for a face whose naming table has no family.
+    def family: () -> String
+
+    # The face's style, such as "Demi Bold Italic": its typographic
+    # subfamily, or else its subfamily, chosen as #family is.
+    def style: () -> String
+
+    # Each name of the face's family: its typographic family names and
+    # family names, in every language and encoding the gem reads.
+    def families: () -> Array[String]
+
+    # Whether any of #families is +name+, in any case.
+    def family?: (String name) -> bool
+
+    # The face's weight class, from 1 to 1000: 400 is regular and 700
+    # bold.
+    def weight: () -> Integer
+
+    # Whether the face is italic or oblique, as its OS/2 table, its font
+    # header, or its italic angle says.
+    def italic?: () -> bool
+
+    private def compositor: () -> Compositor
+
+    private def identity: () -> Identity
+  end
+end

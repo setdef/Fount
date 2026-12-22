@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A class definition table in format 2, which gives a class to each range of glyphs it lists.
+  #
+  # Private to Fount: a caller can't name it.
+  class ClassRanges < Data
+    # The table whose bytes are +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The table's bytes.
+    attr_reader bytes: Bytes
+
+    # The class of +glyph+, or 0 for a glyph none of its ranges covers.
+    def class_of: (Integer glyph) -> Integer
+  end
+end

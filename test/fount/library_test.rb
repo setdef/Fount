@@ -1,0 +1,197 @@
+# frozen_string_literal: true
+
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+require "test_helper"
+
+class LibraryTest < Minitest::Test
+  include Casting
+
+  def family(name, *weights, italic: [], folder: "fonts")
+    FileUtils.mkdir_p(File.join(@folder, folder))
+    weights.each { cast(face_of(name, it).cast, name: File.join(folder, "#{name} #{it}.ttf")) }
+    italic.each { cast(face_of(name, it, slant: 0x0001).cast, name: File.join(folder, "#{name} #{it} Italic.ttf")) }
+  end
+
+  def face_of(name, weight, slant: 0) = Foundry.new(names: { 1 => name, 2 => "#{weight}#{' Italic' if slant.positive?}" }, weight:, fs_selection: slant)
+
+  def library(*folders) = Fount::Library.new((folders.empty? ? ["fonts"] : folders).map { File.join(@folder, it) })
+
+  def chosen(weight, style: :normal, family: "Proof Sans") = library.face(family, weight:, style:).then { [it.weight, it.italic?] }
+
+  def test_a_face_of_the_weight_asked_for_is_found
+    family("Proof Sans", 400, 700)
+
+    assert_equal [700, false], chosen(700)
+  end
+
+  def test_a_face_found_again_is_the_face_found_before
+    family("Proof Sans", 400, 700)
+    library = library()
+
+    assert_same library.face("Proof Sans", weight: 700), library.face("proof sans", weight: 650)
+  end
+
+  def test_a_family_is_found_in_any_case
+    family("Proof Sans", 400)
+
+    assert_equal "Proof Sans", library.face("PROOF sans").family
+  end
+
+  def test_a_regular_face_is_found_when_no_weight_is_asked_for
+    family("Proof Sans", 300, 400, 700)
+
+    assert_equal 400, library.face("Proof Sans").weight
+  end
+
+  def test_a_face_in_a_folder_inside_a_directory_is_found
+    family("Proof Sans", 400, folder: "fonts/sans/proof")
+
+    assert_equal 400, library.face("Proof Sans").weight
+  end
+
+  def test_a_face_without_an_os2_table_is_found
+    FileUtils.mkdir_p(File.join(@folder, "fonts"))
+    cast(Foundry.sfnt(face_of("Proof Mono", 400).with(mac_style: 0x0001).tables.except("OS/2"), at: 0), name: "fonts/Proof Mono Bold.ttf")
+
+    assert_equal 700, library.face("Proof Mono", weight: 700).weight
+  end
+
+  def test_a_face_in_a_collection_is_found
+    FileUtils.mkdir_p(File.join(@folder, "fonts"))
+    cast(Foundry.collection(face_of("Proof Sans", 400), face_of("Proof Sans", 700)), name: "fonts/Proof Sans.ttc")
+
+    assert_equal 700, library.face("Proof Sans", weight: 700).weight
+  end
+
+  def test_a_font_files_extension_is_found_in_any_case
+    FileUtils.mkdir_p(File.join(@folder, "fonts"))
+    cast(face_of("Proof Sans", 400).cast, name: "fonts/PROOF.TTF")
+
+    assert_equal 400, library.face("Proof Sans").weight
+  end
+
+  def test_a_file_without_a_font_files_extension_is_passed_over
+    FileUtils.mkdir_p(File.join(@folder, "fonts"))
+    cast(face_of("Proof Sans", 400).cast, name: "fonts/proof.dfont")
+
+    assert_raises(KeyError) { library.face("Proof Sans") }
+  end
+
+  def test_a_file_that_isnt_a_font_is_passed_over
+    family("Proof Sans", 400)
+    cast("<!doctype html>", name: "fonts/notes.otf")
+
+    assert_equal 400, library.face("Proof Sans").weight
+  end
+
+  def test_a_folder_named_as_a_font_file_is_passed_over
+    family("Proof Sans", 400)
+    FileUtils.mkdir_p(File.join(@folder, "fonts", "drafts.ttf"))
+
+    assert_equal 400, library.face("Proof Sans").weight
+  end
+
+  def test_a_directory_that_doesnt_exist_holds_no_faces
+    family("Proof Sans", 400)
+
+    assert_equal 400, library("missing", "fonts").face("Proof Sans").weight
+  end
+
+  def test_a_face_in_an_earlier_directory_comes_first
+    family("Proof Sans", 400, folder: "system")
+    family("Proof Sans", 400, folder: "user")
+    File.write(File.join(@folder, "user", "Proof Sans 400.ttf"), face_of("Proof Sans", 400).with(cap_height: 650).cast)
+
+    assert_in_delta 65.0, library("user", "system").face("Proof Sans").at(100).cap_height
+  end
+
+  def test_a_family_the_directories_lack_is_a_key_error
+    family("Proof Sans", 400)
+
+    assert_raises(KeyError) { library.face("Proof Serif") }
+  end
+
+  def test_a_style_the_gem_doesnt_know_is_a_key_error
+    family("Proof Sans", 400)
+
+    assert_raises(KeyError) { library.face("Proof Sans", style: :slanted) }
+  end
+
+  def test_an_italic_face_is_found_when_italic_is_asked_for
+    family("Proof Sans", 400, italic: [400])
+
+    assert_equal [400, true], chosen(400, style: :italic)
+  end
+
+  def test_an_oblique_face_is_an_italic_one
+    family("Proof Sans", 400, italic: [400])
+
+    assert_equal [400, true], chosen(400, style: :oblique)
+  end
+
+  def test_an_upright_face_stands_in_for_italic_in_a_family_without_italics
+    family("Proof Sans", 400, 700)
+
+    assert_equal [400, false], chosen(400, style: :italic)
+  end
+
+  def test_an_italic_face_stands_in_for_upright_in_a_family_of_italics
+    family("Proof Sans", italic: [400])
+
+    assert_equal [400, true], chosen(400)
+  end
+
+  def test_the_style_is_matched_before_the_weight
+    family("Proof Sans", 700, italic: [400])
+
+    assert_equal [400, true], chosen(700, style: :italic)
+  end
+
+  # CSS Fonts 4's font matching: a weight from 400 to 500 tries heavier
+  # weights up to 500, then lighter ones, then those heavier than 500.
+  def test_a_weight_from_400_to_500_takes_a_heavier_one_up_to_500_first
+    family("Proof Sans", 300, 500, 700)
+
+    assert_equal [500, false], chosen(400)
+  end
+
+  def test_a_weight_from_400_to_500_takes_a_lighter_one_before_one_past_500
+    family("Proof Sans", 300, 600)
+
+    assert_equal [300, false], chosen(450)
+  end
+
+  def test_a_weight_from_400_to_500_takes_one_past_500_last
+    family("Proof Sans", 600, 900)
+
+    assert_equal [600, false], chosen(400)
+  end
+
+  def test_a_weight_below_400_takes_a_lighter_one_first
+    family("Proof Sans", 200, 400)
+
+    assert_equal [200, false], chosen(300)
+  end
+
+  def test_a_weight_below_400_takes_a_heavier_one_when_none_is_lighter
+    family("Proof Sans", 500, 400)
+
+    assert_equal [400, false], chosen(300)
+  end
+
+  def test_a_weight_above_500_takes_a_heavier_one_first
+    family("Proof Sans", 500, 800)
+
+    assert_equal [800, false], chosen(600)
+  end
+
+  def test_a_weight_above_500_takes_a_lighter_one_when_none_is_heavier
+    family("Proof Sans", 300, 500)
+
+    assert_equal [500, false], chosen(600)
+  end
+
+  def test_a_library_looks_in_the_standard_directories_unless_told_otherwise = assert_equal Fount.const_get(:FontDirectories).standard.all, Fount::Library.new.directories
+end

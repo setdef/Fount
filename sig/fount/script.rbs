@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The script of each character of a text, by its OpenType tag, as a
+  # renderer chooses the features a face sets it with.
+  #
+  # Private to Fount: a caller can't name it.
+  module Script
+    # The tags of the scripts the gem tells apart, by the characters of
+    # each.
+    TAGS: Hash[String, Regexp]
+
+    # The characters of no script of their own.
+    COMMON: Regexp
+
+    # The tag of the default script.
+    DEFAULT: String
+
+    # The script of each character of +text+, in any encoding: its own,
+    # the default script for a script the gem doesn't tell apart, or for
+    # a character of no script, the script of the characters around it.
+    def self.each: (String text) -> Array[String]
+
+    # +scripts+, each nil the first script of them, or the default.
+    def self.filled: (Array[String?] scripts) -> Array[String]
+
+    # +scripts+, each nil the script before it, if there is one.
+    def self.forward: (Array[String?] scripts) -> Array[String?]
+
+    # The script of +char+, or nil for a character of no script.
+    def self.of: (String char) -> String?
+
+    # The tag of the script of +char+, a character of a script.
+    def self.tag: (String char) -> String
+  end
+end

@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # An index to location table in its long form, which holds each offset in 32 bits.
+  #
+  # Private to Fount: a caller can't name it.
+  class LongLocations < Data
+    include Locations
+
+    # The table whose bytes are +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The table's bytes.
+    attr_reader bytes: Bytes
+
+    # The offset of the description of the glyph at +index+.
+    def at: (Integer index) -> Integer
+  end
+end

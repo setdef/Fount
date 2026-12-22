@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The faces of the font files in some directories, found by family,
+  # weight, and style.
+  class Library
+    @directories: Array[String]
+
+    @listings: Array[Listing]?
+
+    @faces: Hash[Listing, Face]
+
+    # The faces in +directories+, by default the standard font
+    # directories of the system Ruby runs on. The first time a face is
+    # asked for, the library reads the names of every face in them, and
+    # it keeps what it read, and each face it gives.
+    def initialize: (?Array[String] directories) -> void
+
+    # The directories, in the order the library looks in them.
+    attr_reader directories: Array[String]
+
+    # The face of +family+, in any case, of +weight+, and in +style+,
+    # :normal, :italic, or :oblique, chosen as CSS Fonts 4's font matching
+    # chooses one: of the family's faces in that style, if it has any, or
+    # else of all of them, the face whose weight comes first in the order
+    # CSS tries weights. Of two faces alike, the one in an earlier
+    # directory. Gives the same Face each time it finds the same one.
+    # Raises KeyError when no face of the family is in the directories.
+    def face: (String family, ?weight: Integer, ?style: Symbol) -> Face
+
+    private def kept: (Listing listing) -> Face
+
+    private def listings: () -> Array[Listing]
+
+    private def fonts: () -> Array[String]
+  end
+end

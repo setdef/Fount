@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The pairs a pair adjustment subtable in format 1 adjusts that start
+  # with one glyph: each second glyph, and the pair's values.
+  #
+  # Private to Fount: a caller can't name it.
+  class PairSet < Data
+    # The set whose bytes are +bytes+, its values in +formats+.
+    def self.new: (Bytes bytes, ValueFormats formats) -> instance
+
+    def initialize: (Bytes bytes, ValueFormats formats) -> void
+
+    # The set's bytes.
+    attr_reader bytes: Bytes
+
+    # The formats of each pair's values.
+    attr_reader formats: ValueFormats
+
+    # How the set adjusts the pair whose second glyph is +second+, or nil
+    # for a glyph it lacks.
+    def adjustment: (Integer second) -> Adjustment?
+
+    private def values: (Integer index) -> Values
+
+    private def record: (Integer index) -> Integer
+
+    private def search: () -> GlyphSearch
+
+    private def records: () -> Bytes
+
+    private def stride: () -> Integer
+  end
+end

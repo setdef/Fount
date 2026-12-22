@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A face's horizontal metrics table, 'hmtx': how far each glyph moves
+  # the pen, its advance, in design units.
+  #
+  # Private to Fount: a caller can't name it.
+  class HorizontalMetrics < Data
+    # The table whose bytes are +bytes+, of which +count+ glyphs have
+    # advances of their own.
+    def self.new: (Bytes bytes, Integer count) -> instance
+
+    def initialize: (Bytes bytes, Integer count) -> void
+
+    # The table's bytes.
+    attr_reader bytes: Bytes
+
+    # How many glyphs have advances of their own: the long metrics.
+    attr_reader count: Integer
+
+    # The advance of each of +glyphs+.
+    def advances: (Array[Integer] glyphs) -> Array[Integer]
+
+    # The advance of +glyph+: its own, or the last of the long metrics'
+    # for a glyph past them.
+    def advance: (Integer glyph) -> Integer
+  end
+end

@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A kerning subtable's pairs in format 0: pairs of glyphs, sorted, and
+  # the kerning of each.
+  #
+  # Private to Fount: a caller can't name it.
+  class KernPairs < Data
+    # The pairs whose bytes, after the subtable's header, are +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The bytes of the pairs and the header before them.
+    attr_reader bytes: Bytes
+
+    # How many bytes the pairs and their header take up.
+    def size: () -> Integer
+
+    # The kerning of +pair+, a left glyph and the right glyph after it, in
+    # design units, or 0 for a pair the subtable doesn't kern.
+    def value: (Array[Integer] pair) -> Integer
+
+    private def found: (Integer key) -> Integer
+
+    private def index: (Integer key) -> Integer?
+
+    private def key_at: (Integer index) -> Integer
+
+    private def value_at: (Integer index) -> Integer
+
+    private def count: () -> Integer
+  end
+end

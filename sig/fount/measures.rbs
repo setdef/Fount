@@ -1,0 +1,60 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A face's measures at a size, as a Font gives them.
+  #
+  # Private to Fount: a caller can't name it.
+  class Measures < Data
+    # One em, as a 16.16 fixed-point number counts it.
+    FIXED: Float
+
+    # The measures of the face whose design-unit measures are +metrics+,
+    # at +size+.
+    def self.new: (Metrics metrics, Float | Integer size) -> instance
+
+    def initialize: (Metrics metrics, Float | Integer size) -> void
+
+    # The face's measures in its design units.
+    attr_reader metrics: Metrics
+
+    # The size, in any unit: how long an em is.
+    attr_reader size: Float | Integer
+
+    # How long an em is: the size.
+    def em: () -> Float
+
+    # How far the face reaches above its baseline: the face's ascender in
+    # its horizontal header, rounded to a 65536th of an em, as Core Text
+    # rounds it.
+    def ascent: () -> Float
+
+    # How far the face reaches below its baseline, as a positive number,
+    # rounded as #ascent is.
+    def descent: () -> Float
+
+    # The gap between one line's descent and the next line's ascent,
+    # rounded as #ascent is.
+    def line_gap: () -> Float
+
+    # How tall the face's capital letters stand on its baseline.
+    def cap_height: () -> Float
+
+    # How tall the face's lowercase letters without ascenders stand on
+    # its baseline.
+    def x_height: () -> Float
+
+    # How long a design unit is at the size: the size over the units in
+    # an em.
+    def scale: () -> Float
+
+    # +units+, in design units, as a measure of a line at the size,
+    # rounded to a 65536th of an em, as Core Text rounds one.
+    private def line: (Integer units) -> Float
+
+    # +units+ as a fraction of an em, rounded to a 65536th of an em.
+    private def fixed: (Integer units) -> Float
+
+    private def ems: (Integer | Float units) -> Float
+  end
+end

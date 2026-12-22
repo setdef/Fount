@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # One group of a GroupMapping: consecutive codes mapped to consecutive
+  # glyphs.
+  #
+  # Private to Fount: a caller can't name it.
+  class Group < Data
+    # How long a group's record is.
+    SIZE: Integer
+
+    # The group whose record is +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The group's record.
+    attr_reader bytes: Bytes
+
+    # The last code of the group.
+    def finish: () -> Integer
+
+    # The glyph of +code+, or 0, the missing glyph, for a code outside
+    # the group.
+    def glyph: (Integer code) -> Integer
+
+    private def start: () -> Integer
+
+    private def first: () -> Integer
+  end
+end

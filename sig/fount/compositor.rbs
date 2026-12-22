@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # What sets text in a face: it maps each character to its glyph, and
+  # gives each glyph its advance and the kerning after it, kerning each
+  # run of a script by that script's kerning.
+  #
+  # Private to Fount: a caller can't name it.
+  class Compositor < Data
+    # The compositor that sets text in the face whose tables are +tables+
+    # and whose kerning is +kerning+.
+    def self.new: (Tables tables, Kerning kerning) -> instance
+
+    def initialize: (Tables tables, Kerning kerning) -> void
+
+    # The face's tables.
+    attr_reader tables: Tables
+
+    # The face's kerning.
+    attr_reader kerning: Kerning
+
+    # +text+ set in the face.
+    def run: (String text) -> Run
+
+    private def glyphs: (String text) -> Array[Integer]
+
+    private def adjustments: (String text, Array[Integer] glyphs) -> Array[Integer]
+
+    private def kerned: (String script, Array[Integer] glyphs) -> Array[Integer]
+
+    private def advances: () -> HorizontalMetrics
+
+    private def lines: () -> HorizontalHeader
+  end
+end

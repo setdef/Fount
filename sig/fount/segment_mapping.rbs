@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A character map's subtable in format 4, segment mapping to delta
+  # values, which maps codes of Unicode's basic multilingual plane in
+  # segments of consecutive codes, each a Segment.
+  #
+  # Private to Fount: a caller can't name it.
+  class SegmentMapping < Data
+    # The subtable whose bytes are +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The subtable's bytes.
+    attr_reader bytes: Bytes
+
+    # The glyph of the character +code+, or 0, the missing glyph.
+    def glyph: (Integer code) -> Integer
+
+    # The last code of the segment at +index+.
+    def finish: (Integer index) -> Integer
+
+    # The first code of the segment at +index+.
+    def start: (Integer index) -> Integer
+
+    # +code+ plus the delta of the segment at +index+, modulo 65536.
+    def shifted: (Integer index, Integer code) -> Integer
+
+    # How far the glyph ID of the start of the segment at +index+ is from
+    # its range offset, in bytes, or 0 for a segment mapped by its delta
+    # alone.
+    def range_offset: (Integer index) -> Integer
+
+    # The glyph ID +offset+ bytes from the range offset of the segment at
+    # +index+.
+    def glyph_id: (Integer index, Integer offset) -> Integer
+
+    private def index: (Integer code) -> Integer
+
+    private def column: (Integer number, Integer index) -> Integer
+
+    private def cell: (Integer number, Integer index) -> Integer
+
+    private def count: () -> Integer
+
+    private def stride: () -> Integer
+  end
+end

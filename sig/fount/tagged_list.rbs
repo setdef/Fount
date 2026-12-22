@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A list of tables by tag, as a script list and a feature list are.
+  #
+  # Private to Fount: a caller can't name it.
+  class TaggedList < Data
+    # How long a record of a tag and an offset is.
+    RECORD: Integer
+
+    # The list whose bytes are +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The list's bytes.
+    attr_reader bytes: Bytes
+
+    # The first table tagged +tag+, or nil.
+    def find: (String tag) -> Bytes?
+
+    # The tag of the table at +index+.
+    def tag_at: (Integer index) -> String
+
+    # The table at +index+.
+    def table_at: (Integer index) -> Bytes
+
+    private def count: () -> Integer
+  end
+end

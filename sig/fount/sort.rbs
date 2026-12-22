@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # One glyph set in a Run, as a sort is one piece of metal type: how far
+  # it moves the pen, its advance, and the kerning after it, in design
+  # units.
+  #
+  # Private to Fount: a caller can't name it.
+  class Sort < Data
+    # The glyph that moves the pen +advance+, and +kerning+ more.
+    def self.new: (Integer advance, Integer kerning) -> instance
+
+    def initialize: (Integer advance, Integer kerning) -> void
+
+    # How far the glyph moves the pen.
+    attr_reader advance: Integer
+
+    # What the kerning after the glyph adds to its advance.
+    attr_reader kerning: Integer
+
+    # Where the pen is after the glyph is set at +pen+, at +scale+, the
+    # size of a design unit: moved by its advance scaled, and then by its
+    # kerning scaled.
+    def set: (Float pen, Float scale) -> Float
+  end
+end

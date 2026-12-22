@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # One of a lookup's subtables, of the lookup's type, or of the type an
+  # extension subtable gives.
+  #
+  # Private to Fount: a caller can't name it.
+  class LookupSubtable < Data
+    # The lookup type of pair adjustment positioning.
+    PAIR_POSITIONING: Integer
+
+    # The lookup type of extensions.
+    EXTENSION: Integer
+
+    # The subtable whose bytes are +bytes+ in a lookup of +type+, or the
+    # subtable an extension holds.
+    def self.of: (Integer type, Bytes bytes) -> LookupSubtable
+
+    # The subtable of +type+ whose bytes are +bytes+.
+    def self.new: (Integer type, Bytes bytes) -> instance
+
+    def initialize: (Integer type, Bytes bytes) -> void
+
+    # The subtable's lookup type.
+    attr_reader type: Integer
+
+    # The subtable's bytes.
+    attr_reader bytes: Bytes
+
+    # Whether it adjusts pairs.
+    def pairs?: () -> bool
+
+    # The subtable read as a pair adjustment.
+    def pairs: () -> (PairGlyphs | PairClasses)
+  end
+end

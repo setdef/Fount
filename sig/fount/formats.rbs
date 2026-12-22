@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A class of table read from its bytes.
+  interface _Reads[T]
+    # The table whose bytes are +bytes+.
+    def new: (Bytes bytes) -> T
+  end
+
+  # The formats of a kind of table: which class reads a table in each
+  # format, by the format number that starts it.
+  #
+  # Private to Fount: a caller can't name it.
+  class Formats[T] < Data
+    # The formats of a +table+ table, each read by a class of +classes+.
+    def self.new: [T] (String table, Hash[Integer, _Reads[T]] classes) -> Formats[T]
+
+    def initialize: (String table, Hash[Integer, _Reads[T]] classes) -> void
+
+    # What kind of table it is, for a message.
+    attr_reader table: String
+
+    # The class that reads each format.
+    attr_reader classes: Hash[Integer, _Reads[T]]
+
+    # The table whose bytes are +bytes+, read as its format says, or
+    # Malformed for a format it doesn't have.
+    def of: (Bytes bytes) -> T
+  end
+
+  # The formats of a coverage table: a list of glyphs, 1, or of ranges of
+  # them, 2.
+  #
+  # Private to Fount: a caller can't name it.
+  COVERAGE: Formats[GlyphList | CoveredRanges]
+
+  # The formats of a class definition table: a class for each of a range
+  # of glyphs, 1, or for each of a list of ranges, 2.
+  #
+  # Private to Fount: a caller can't name it.
+  CLASS_DEFINITION: Formats[ClassArray | ClassRanges]
+end

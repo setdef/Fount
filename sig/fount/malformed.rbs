@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A font file whose data can't be read as a font: one that holds no
+  # font, ends before its tables do, or lacks a table its face needs.
+  class Malformed < StandardError
+  end
+end

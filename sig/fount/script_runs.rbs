@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A text's runs of characters of one script each.
+  #
+  # Private to Fount: a caller can't name it.
+  class ScriptRuns < Data
+    # The runs of +text+.
+    def self.of: (String text) -> ScriptRuns
+
+    # The runs of the characters whose scripts are +scripts+.
+    def self.new: (Array[String] scripts) -> instance
+
+    def initialize: (Array[String] scripts) -> void
+
+    # The script of each character.
+    attr_reader scripts: Array[String]
+
+    # Each run's script, and the range of its characters' indices.
+    def each: () -> Array[[String, Range[Integer]]]
+
+    private def runs: () -> Array[Range[Integer]]
+
+    private def run: (Integer index) -> Range[Integer]
+
+    private def boundaries: () -> Array[Integer]
+
+    private def changes: () -> Array[Integer]
+
+    private def same?: (Integer index) -> bool
+
+    private def script_at: (Integer index) -> String
+  end
+end

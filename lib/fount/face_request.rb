@@ -1,0 +1,27 @@
+# frozen_string_literal: true
+
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  class FaceRequest < Data.define(:family, :weight, :style)
+    # The gem doesn't tell italic faces from oblique ones.
+    STYLES = { normal: false, italic: true, oblique: true }.freeze
+
+    def among(listings) = choice(named(listings)) || raise(KeyError, "no face of the family #{family}")
+
+    private def choice(named) =
+      # A family is narrowed to the faces of the style asked for, when it has
+      # any, before a weight is chosen, as CSS Fonts 4 says.
+      styled(named).min_by { WeightOrder.new(weight).rank(it.weight) }
+
+    private def styled(named) = of_style(named).then { it.empty? ? named : it }
+
+    private def of_style(named) = named.select { it.italic == italic? }
+
+    private def named(listings) = listings.select { it.family?(family) }
+
+    private def italic? = STYLES.fetch(style)
+  end
+  private_constant :FaceRequest
+end

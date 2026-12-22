@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A subtable that another may follow.
+  interface _Following
+    # The subtable after it.
+    def following: () -> _Following
+
+    # The subtable and those after it, +count+ in all.
+    def and_following: (Integer count) -> Array[untyped]
+  end
+
+  # How a kerning table's subtables follow one another: each starts where
+  # the one before it ends.
+  #
+  # Private to Fount: a caller can't name it.
+  module KernSubtables : _Following
+    # The subtable and those after it, +count+ in all.
+    def and_following: (Integer count) -> Array[untyped]
+  end
+end

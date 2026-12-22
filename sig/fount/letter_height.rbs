@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A face's cap height or x-height: the one its OS/2 table gives, or the
+  # top of the outline of a letter, as the OpenType specification sets
+  # the field for a face whose designer didn't.
+  #
+  # Private to Fount: a caller can't name it.
+  class LetterHeight < Data
+    # The height of the face whose tables are +tables+: +given+, or when
+    # that is 0, the top of the outline of +letter+.
+    def self.new: (Tables tables, Integer given, String letter) -> instance
+
+    def initialize: (Tables tables, Integer given, String letter) -> void
+
+    # The face's tables.
+    attr_reader tables: Tables
+
+    # The height its OS/2 table gives, or 0.
+    attr_reader given: Integer
+
+    # The letter whose outline stands in: H or x.
+    attr_reader letter: String
+
+    # The height, in design units: #given when it isn't 0, or else the
+    # top of #letter's outline, or 0 for a face without that letter, or
+    # without TrueType outlines.
+    def units: () -> Integer
+
+    private def outline_top: () -> Integer
+
+    private def lacks_letter?: () -> bool
+
+    private def glyph: () -> Integer
+
+    private def glyphs: () -> Array[Integer]
+  end
+end

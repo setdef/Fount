@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The formats of a pair adjustment subtable: pairs of glyphs, 1, or of
+  # classes of glyphs, 2.
+  #
+  # Private to Fount: a caller can't name it.
+  PAIR_ADJUSTMENT: Formats[PairGlyphs | PairClasses]
+end

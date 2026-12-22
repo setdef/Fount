@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A binary search of records sorted by the glyph each starts with.
+  #
+  # Private to Fount: a caller can't name it.
+  class GlyphSearch < Data
+    # The search of +count+ records of +bytes+, each +stride+ bytes long.
+    def self.new: (Bytes bytes, Integer count, Integer stride) -> instance
+
+    def initialize: (Bytes bytes, Integer count, Integer stride) -> void
+
+    # The records' bytes.
+    attr_reader bytes: Bytes
+
+    # How many records there are.
+    attr_reader count: Integer
+
+    # How long a record is.
+    attr_reader stride: Integer
+
+    # The index of the record of +glyph+, or nil when none has it.
+    def index: (Integer glyph) -> Integer?
+
+    private def position: (Integer glyph) -> Integer?
+
+    private def glyph_at: (Integer index) -> Integer
+  end
+end

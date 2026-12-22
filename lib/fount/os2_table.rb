@@ -1,0 +1,24 @@
+# frozen_string_literal: true
+
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  class OS2Table < Data.define(:bytes)
+    # The bits of fsSelection that say a face is italic, or oblique.
+    SLANTED = 0x0201
+
+    def weight = bytes.uint16_at(4)
+
+    def italic? = (bytes.uint16_at(62) & SLANTED).positive?
+
+    def x_height =
+      # The heights are in versions 2 and later of the table.
+      heights? ? bytes.int16_at(86) : 0
+
+    def cap_height = heights? ? bytes.int16_at(88) : 0
+
+    private def heights? = bytes.uint16_at(0) >= 2
+  end
+  private_constant :OS2Table
+end

@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A face's character to glyph index mapping table, 'cmap', read
+  # through the subtable that maps Unicode best: one in format 12, which
+  # maps Unicode's full repertoire, or else one in format 4, which maps
+  # its basic multilingual plane.
+  #
+  # Private to Fount: a caller can't name it.
+  class CharacterMap < Data
+    # How a face without a Unicode map in format 4 or 12 maps every
+    # character: to the missing glyph, 0.
+    UNMAPPED: Unmapped
+
+    # The table whose bytes are +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The table's bytes.
+    attr_reader bytes: Bytes
+
+    # The glyph of each character of +text+, in any encoding, and 0, the
+    # missing glyph, for each one the face lacks.
+    def glyphs: (String text) -> Array[Integer]
+
+    private def mapping: () -> (GroupMapping | SegmentMapping | Unmapped)
+
+    private def choice: () -> Subtable?
+
+    private def readable: () -> Array[Subtable]
+
+    private def unicode: () -> Array[EncodingRecord]
+  end
+end

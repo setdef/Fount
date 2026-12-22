@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # What a Library knows of a face it might find: where it is, and the
+  # names of its family, its weight, and its slant.
+  #
+  # Private to Fount: a caller can't name it.
+  class Listing < Data
+    # A listing of each face of the font file at +path+, or none for a file
+    # that can't be read as a font.
+    def self.all: (String path) -> Array[Listing]
+
+    # The listing of +face+, at +index+ of the font file at +path+.
+    def self.of: (Face face, String path, Integer index) -> Listing
+
+    # The listing of the face at +index+ of the font file at +path+, of
+    # the family +families+ names, of +weight+, italic when +italic+.
+    def self.new: (String path, Integer index, Array[String] families, Integer weight, bool italic) -> instance
+
+    def initialize: (String path, Integer index, Array[String] families, Integer weight, bool italic) -> void
+
+    # Where the font file is.
+    attr_reader path: String
+
+    # Where the face comes among the file's faces.
+    attr_reader index: Integer
+
+    # The names of the face's family.
+    attr_reader families: Array[String]
+
+    # The face's weight class.
+    attr_reader weight: Integer
+
+    # Whether the face is italic or oblique.
+    attr_reader italic: bool
+
+    # Whether +name+, in any case, is one of the face's families.
+    def family?: (String name) -> bool
+
+    # The face, read from its font file again.
+    def face: () -> Face
+  end
+end

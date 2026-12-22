@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # Which face of which typeface a face is: its family, its style, its
+  # weight, and whether it is italic, as its tables say.
+  #
+  # Private to Fount: a caller can't name it.
+  class Identity < Data
+    # The name IDs of a face's typographic family and family, in the
+    # order in which the gem reads them.
+    FAMILY: Array[Integer]
+
+    # The name IDs of a face's typographic subfamily and subfamily, in the
+    # order in which the gem reads them.
+    STYLE: Array[Integer]
+
+    # The identity of the face whose tables are +tables+.
+    def self.new: (Tables tables) -> instance
+
+    def initialize: (Tables tables) -> void
+
+    # The face's tables.
+    attr_reader tables: Tables
+
+    # The face's family: its typographic family, or else its family, in
+    # Unicode before Mac Roman and in English before other languages.
+    def family: () -> String
+
+    # The face's style, such as "Bold Italic": its typographic subfamily,
+    # or else its subfamily, chosen as #family is.
+    def style: () -> String
+
+    # Each name of the face's family: its typographic family names and
+    # family names, in every language and encoding the gem reads.
+    def families: () -> Array[String]
+
+    # Whether any of #families is +name+, in any case.
+    def family?: (String name) -> bool
+
+    # The face's weight class, from 1 to 1000: 400 is regular and 700
+    # bold. A face without an OS/2 table is bold, 700, or regular, 400, as
+    # its font header says.
+    def weight: () -> Integer
+
+    # Whether the face's OS/2 table says it is italic or oblique, its font
+    # header says it is italic, or its PostScript table gives it an
+    # italic angle.
+    def italic?: () -> bool
+
+    private def names: () -> NameTable
+
+    private def os2_table: () -> OS2Table?
+
+    private def header: () -> Header
+  end
+end

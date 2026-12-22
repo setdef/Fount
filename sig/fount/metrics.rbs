@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A face's measures, in its design units, of which #units_per_em make
+  # an em, as its tables give them. A Font gives them at a size.
+  class Metrics < Data
+    # The measures that the tables of +tables+ give.
+    private def self.new: (Tables tables) -> instance
+
+    def initialize: (Tables tables) -> void
+
+    # The face's tables.
+    private attr_reader tables: Tables
+
+    # How many design units make an em.
+    def units_per_em: () -> Integer
+
+    # How far the face reaches above its baseline.
+    def ascender: () -> Integer
+
+    # How far the face reaches below its baseline: a negative number.
+    def descender: () -> Integer
+
+    # The gap between one line's descent and the next line's ascent.
+    def line_gap: () -> Integer
+
+    # How tall the face's capital letters stand, as LetterHeight gives it
+    # for H.
+    def cap_height: () -> Integer
+
+    # How tall the face's lowercase letters without ascenders stand, as
+    # LetterHeight gives it for x.
+    def x_height: () -> Integer
+
+    private def header: () -> Header
+
+    private def lines: () -> HorizontalHeader
+
+    private def os2_table: () -> OS2Table?
+  end
+end

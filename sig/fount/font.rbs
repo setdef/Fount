@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A face at a size, as a font of metal type was: its measures in the
+  # unit of #size, which can be pixels, points, or any other.
+  class Font < Data
+    # The font whose measures at its size are +measures+, and whose
+    # widths +compositor+ sets.
+    private def self.new: (Measures measures, Compositor compositor) -> instance
+
+    def initialize: (Measures measures, Compositor compositor) -> void
+
+    # The face's measures at the font's size.
+    private attr_reader measures: Measures
+
+    # What sets text in the face, in design units: the advance of each of
+    # its characters' glyphs, and the kerning after each.
+    private attr_reader compositor: Compositor
+
+    # How long an em is: the size.
+    def em: () -> Float
+
+    # How far the font reaches above its baseline: the face's ascender
+    # in its horizontal header, rounded to a 65536th of an em, as Core
+    # Text rounds it.
+    def ascent: () -> Float
+
+    # How far the font reaches below its baseline, as a positive number,
+    # rounded as #ascent is.
+    def descent: () -> Float
+
+    # The gap between one line's descent and the next line's ascent,
+    # rounded as #ascent is.
+    def line_gap: () -> Float
+
+    # How tall the font's capital letters stand on its baseline: the cap
+    # height its OS/2 table gives, or the top of its H's outline when the
+    # table doesn't give one.
+    def cap_height: () -> Float
+
+    # How tall the font's lowercase letters without ascenders stand on
+    # its baseline: the x-height its OS/2 table gives, or the top of its
+    # x's outline when the table doesn't give one.
+    def x_height: () -> Float
+
+    # How wide +text+ is: the sum of its characters' advances and the
+    # kerning between each pair of them. A character the face lacks is as
+    # wide as the face's missing glyph.
+    def width: (String text) -> Float
+  end
+end

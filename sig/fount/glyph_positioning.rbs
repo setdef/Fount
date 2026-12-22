@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A face's glyph positioning table, 'GPOS': the kerning its features
+  # give each script.
+  #
+  # Private to Fount: a caller can't name it.
+  class GlyphPositioning < Data
+    # The scripts whose features stand in, in turn, for those of a script
+    # the table lacks.
+    FALLBACKS: Array[String]
+
+    # The tag of the kerning feature.
+    KERNING: String
+
+    # The table whose bytes are +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The table's bytes.
+    attr_reader bytes: Bytes
+
+    # The kerning of the script tagged +script+: the lookups of the
+    # kerning features of its default language system, or of the first of
+    # FALLBACKS the table has, when the table lacks the script. Nil when
+    # that language system has no kerning feature.
+    def kerning: (String script) -> PairKerning?
+
+    private def lookups: (Array[Integer] features) -> Array[PairLookup]
+
+    private def kerning_features: (String script) -> Array[Integer]?
+
+    private def kerning_in: (LanguageSystem system) -> Array[Integer]?
+
+    private def language_system: (String script) -> LanguageSystem?
+
+    private def script_table: (String script) -> Bytes?
+
+    private def scripts: () -> TaggedList
+
+    private def feature_list: () -> FeatureList
+
+    private def lookup_list: () -> LookupList
+  end
+end

@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A coverage table in format 1, which lists the glyphs it covers.
+  #
+  # Private to Fount: a caller can't name it.
+  class GlyphList < Data
+    # The table whose bytes are +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The table's bytes.
+    attr_reader bytes: Bytes
+
+    # The coverage index of +glyph+, or nil for a glyph it doesn't list.
+    def index: (Integer glyph) -> Integer?
+
+    private def search: () -> GlyphSearch
+  end
+end

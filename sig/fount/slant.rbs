@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # Whether a face is italic, as any of three of its tables says.
+  #
+  # Private to Fount: a caller can't name it.
+  class Slant < Data
+    # The slant of the face whose tables are +tables+.
+    def self.new: (Tables tables) -> instance
+
+    def initialize: (Tables tables) -> void
+
+    # The face's tables.
+    attr_reader tables: Tables
+
+    # Whether the face's OS/2 table says it is italic or oblique, its font
+    # header says it is italic, or its PostScript table gives it an
+    # italic angle.
+    def italic?: () -> bool
+
+    private def angled?: () -> bool
+
+    private def os2_table: () -> OS2Table?
+
+    private def header: () -> Header
+  end
+end

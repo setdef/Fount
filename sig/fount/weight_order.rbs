@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The order in which CSS Fonts 4's font matching tries a family's
+  # weights for #weight.
+  #
+  # Private to Fount: a caller can't name it.
+  class WeightOrder < Data
+    # The order for +weight+.
+    def self.new: (Integer weight) -> instance
+
+    def initialize: (Integer weight) -> void
+
+    # The weight asked for.
+    attr_reader weight: Integer
+
+    # Where +candidate+, a weight, comes in the order: a lower rank comes
+    # first.
+    def rank: (Integer candidate) -> [Integer, Integer]
+
+    private def tier: (Integer candidate) -> Integer
+
+    private def tiers: () -> Array[Range[Integer?]]
+
+    private def middle: () -> Array[Range[Integer?]]
+
+    private def outer: () -> Array[Range[Integer?]]
+  end
+end

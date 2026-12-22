@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/setdef/Cutter/4ff2b4ec7fa53dabe8ef020033dd1f4c6c790522/schema/cutter.schema.json
+
+# The settings of setdef/Cutter's version, release, and build cop workflows,
+# which .github/workflows/ci.yml and build-cop.yml call
+# (docs/reference/release.md and build-cop.md in Cutter, at the commit that
+# both pin).
+
+title: Fount
+
+# Cutter writes each release's version into these lines, in a commit on trunk,
+# before the run of that commit releases it, so that the tree of each tag
+# states its version. Bundler refuses a frozen install when Gemfile.lock and
+# the gemspec state different versions of the gem. The gemspec's line is
+# declared, since Cutter's gemspec kind reads single quotes and this gemspec
+# has double quotes.
+version-files:
+  - path: fount.gemspec
+    before: '.version = "'
+    after: '"'
+  - path: Gemfile.lock
+    kind: Gemfile.lock
+    name: fount
+
+# gate.yml gives each push a separate run, so its red run shows the build cop
+# which commit broke trunk, without a bisection.
+build-cop:
+  per-push-workflow: gate.yml

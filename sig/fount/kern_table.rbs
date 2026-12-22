@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A face's kerning table, 'kern', in OpenType's layout or Apple's: the
+  # pairs of glyphs its horizontal subtables in format 0 kern.
+  #
+  # Private to Fount: a caller can't name it.
+  class KernTable
+    @kerning: Hash[Array[Integer], Integer]
+
+    # The kerning of the table whose bytes are +bytes+.
+    def self.of: (Bytes bytes) -> KernTable
+
+    # The subtables of the table whose bytes are +bytes+.
+    def self.subtables: (Bytes bytes) -> Array[OpenTypeKernSubtable | AppleKernSubtable]
+
+    # The kerning of the pairs of +sets+, each added to the others. It
+    # keeps the kerning of each pair it has set.
+    def initialize: (Array[KernPairs] sets) -> void
+
+    # The pairs each subtable kerns.
+    attr_reader sets: Array[KernPairs]
+
+    # The kerning after each of +glyphs+: between it and the next, and 0
+    # after the last.
+    def adjustments: (Array[Integer] glyphs) -> Array[Integer]
+
+    private def kerning: (Array[Integer] pair) -> Integer
+  end
+end

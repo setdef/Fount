@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # How a pair adjustment adjusts a pair of glyphs' advances, and whether
+  # it sets the pair whole.
+  #
+  # Private to Fount: a caller can't name it.
+  class Adjustment < Data
+    # The adjustment of a pair a subtable doesn't adjust.
+    NONE: Adjustment
+
+    # The adjustment that adds +first+ to the first glyph's advance and
+    # +second+ to the second's, and sets the pair whole when +whole+.
+    def self.new: (Integer first, Integer second, bool whole) -> instance
+
+    def initialize: (Integer first, Integer second, bool whole) -> void
+
+    # What it adds to the first glyph's advance.
+    attr_reader first: Integer
+
+    # What it adds to the second glyph's advance.
+    attr_reader second: Integer
+
+    # Whether it sets the pair whole, so that the next pair starts after
+    # the second glyph.
+    attr_reader whole: bool
+
+    # Adds to the adjustments of the glyphs at +index+ and after it in
+    # +adjustments+, and answers #whole.
+    def add: (Array[Integer] adjustments, Integer index) -> bool
+  end
+end

@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A pair adjustment subtable: how it adjusts pairs of glyphs.
+  interface _PairAdjustment
+    # How the subtable adjusts +pair+, a glyph and the glyph after it, or
+    # nil for a pair it doesn't adjust.
+    def adjustment: (Array[Integer] pair) -> Adjustment?
+  end
+
+  # A lookup of pair adjustments: the subtables a lookup tries on each
+  # pair of glyphs, in turn.
+  #
+  # Private to Fount: a caller can't name it.
+  class PairLookup
+    @adjustments: Hash[Array[Integer], Adjustment]
+
+    # The lookup whose subtables are +subtables+. It keeps the adjustment
+    # of each pair it has tried.
+    def initialize: (Array[_PairAdjustment] subtables) -> void
+
+    # The lookup's subtables.
+    attr_reader subtables: Array[_PairAdjustment]
+
+    # +adjustments+, one for each of +glyphs+, with the lookup's added.
+    def apply: (Array[Integer] glyphs, Array[Integer] adjustments) -> Array[Integer]
+
+    private def pass: (Array[Integer] glyphs, Array[Integer] adjusted) -> bool
+
+    private def adjustment: (Array[Integer] pair) -> Adjustment
+
+    private def first_adjustment: (Array[Integer] pair) -> Adjustment
+  end
+end

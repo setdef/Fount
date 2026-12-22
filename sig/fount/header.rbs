@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A face's font header table, 'head'.
+  #
+  # Private to Fount: a caller can't name it.
+  class Header < Data
+    # The table whose bytes are +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The table's bytes.
+    attr_reader bytes: Bytes
+
+    # The bit of macStyle that says a face is italic.
+    ITALIC: Integer
+
+    # How many units the face's em is divided into, its design units.
+    def units_per_em: () -> Integer
+
+    # Whether its macStyle says the face is italic.
+    def italic?: () -> bool
+
+    # The bit of macStyle that says a face is bold.
+    BOLD: Integer
+
+    # The weight its macStyle says: 700 for a bold face, and 400 for
+    # another.
+    def weight: () -> Integer
+
+    # Whether the face's index to location table is in its long form.
+    def long_offsets?: () -> bool
+  end
+end

@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # Glyphs set in a line, in design units: how far each moves the pen,
+  # its advance, and the kerning after it.
+  #
+  # Private to Fount: a caller can't name it.
+  class Run < Data
+    # The run of glyphs whose advances are +advances+ and whose kerning is
+    # +kerning+, one of each for each glyph.
+    def self.new: (Array[Integer] advances, Array[Integer] kerning) -> instance
+
+    def initialize: (Array[Integer] advances, Array[Integer] kerning) -> void
+
+    # Each glyph's advance.
+    attr_reader advances: Array[Integer]
+
+    # The kerning after each glyph: what it adds to the glyph's advance.
+    attr_reader kerning: Array[Integer]
+
+    # How wide the run is at +scale+, the size of a design unit: where the
+    # pen ends up after each glyph is set in turn from 0.
+    def width: (Float scale) -> Float
+
+    private def sorts: () -> Array[Sort]
+  end
+end

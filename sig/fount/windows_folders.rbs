@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The folders where Windows keeps the fonts installed on it, for every
+  # user and for one.
+  #
+  # Private to Fount: a caller can't name it.
+  class WindowsFolders < Data
+    # The folders for the user whose home is +home+ and whose environment
+    # is +environment+.
+    def self.new: (String home, Hash[String, String] environment) -> instance
+
+    def initialize: (String home, Hash[String, String] environment) -> void
+
+    # The user's home directory.
+    attr_reader home: String
+
+    # The user's environment variables.
+    attr_reader environment: Hash[String, String]
+
+    # The Fonts folder of the Windows folder, which +WINDIR+ or else
+    # +SYSTEMROOT+ gives, and the user's own under +LOCALAPPDATA+, with the
+    # variables' names in any case.
+    def all: () -> Array[String]
+
+    private def windows_folder: () -> String
+
+    private def local_data: () -> String
+
+    # The environment with its names in capitals, since Windows treats
+    # them without regard to case.
+    private def variables: () -> Hash[String, String]
+  end
+end
