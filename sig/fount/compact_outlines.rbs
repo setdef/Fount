@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A face's outlines in the compact font format.
+  #
+  # Private to Fount: a caller can't name it.
+  class CompactOutlines < Data
+    # The outlines of +glyphs+.
+    def self.new: (CompactGlyphs glyphs) -> instance
+
+    def initialize: (CompactGlyphs glyphs) -> void
+
+    # The glyphs outlined.
+    attr_reader glyphs: CompactGlyphs
+
+    # How far the outline of +glyph+ reaches above the baseline: its highest
+    # control point, rounded up to a design unit, or 0 for a glyph without an
+    # outline. Malformed when Fount can't follow the glyph's program.
+    def top: (Integer glyph) -> Integer
+
+    # Unsupported, whatever the glyph.
+    def outline: (Integer _glyph, Float _scale) -> bot
+
+    private def heights: (Integer glyph) -> Array[Integer]
+  end
+end

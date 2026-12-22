@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Breaking:** `Fount::Face#family` and `Fount::Face#style` take the Macintosh's English name before a Windows name in another language, so they can return a different name than in 0.2.0: for the style of Thonburi Bold on macOS, "Bold" where 0.2.0 gives "粗體".
+- `Fount::Font` and `Fount::Metrics` give the cap height and x-height of a face in CFF outlines whose `OS/2` table lacks them, from the tops of its H and x, where they gave 0. They raise `Fount::Malformed` when they can't follow those outlines.
 
 ## [0.2.0] - 2026-12-22
 

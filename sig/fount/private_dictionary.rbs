@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # What the programs of some of a font's glyphs share, which the
+  # specifications of the compact font format call a Private DICT. Fount reads
+  # only the subroutines from it, since the rest is for hints.
+  #
+  # Private to Fount: a caller can't name it.
+  class PrivateDictionary < Data
+    # The operator that says how long a private dictionary is, and where.
+    PRIVATE: Integer
+
+    # The operator that says where the subroutines are.
+    SUBROUTINES: Integer
+
+    # The private dictionary that +owner+, a font dictionary of +font+ or its
+    # top one, says it has.
+    def self.new: (CompactFont font, CompactDictionary owner) -> instance
+
+    def initialize: (CompactFont font, CompactDictionary owner) -> void
+
+    # The font.
+    attr_reader font: CompactFont
+
+    # The dictionary that says where this one is.
+    attr_reader owner: CompactDictionary
+
+    # The subroutines, or an empty index when there are none.
+    def subroutines: () -> ObjectIndex
+
+    private def index: (Integer offset) -> ObjectIndex
+
+    private def entries: () -> CompactDictionary
+
+    private def code: () -> String
+
+    private def size: () -> Integer
+
+    private def start: () -> Integer
+  end
+end

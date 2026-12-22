@@ -25,7 +25,7 @@ module Fount
 
     # The height, in design units: #given when it isn't 0, or else the
     # top of #letter's outline, or 0 for a face without that letter, or
-    # without TrueType outlines.
+    # without outlines that Fount reads.
     def units: () -> Integer
 
     private def outline_top: () -> Integer

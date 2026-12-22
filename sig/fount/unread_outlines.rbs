@@ -3,7 +3,7 @@
 
 module Fount
   # The outlines of a face whose format of outline the gem doesn't read,
-  # such as CFF.
+  # such as CFF2.
   #
   # Private to Fount: a caller can't name it.
   class UnreadOutlines < Data

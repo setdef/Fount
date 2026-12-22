@@ -19,8 +19,10 @@ module Fount
   # Private to Fount: a caller can't name it.
   module Outlines
     # The outlines of the face whose tables are +tables+: its TrueType
-    # outlines, or UnreadOutlines for a face without them, such as one in
-    # CFF outlines.
+    # outlines, or else its CFF outlines, or UnreadOutlines for a face
+    # without either, such as one in CFF2 outlines.
     def self.of: (Tables tables) -> _Outlined
+
+    private def self.compact: (Tables tables) -> _Outlined
   end
 end

@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The glyphs of a font in the compact font format, by the programs that draw
+  # them.
+  #
+  # Private to Fount: a caller can't name it.
+  class CompactGlyphs < Data
+    # The operator that says where the glyphs' charstrings are.
+    CHARSTRINGS: Integer
+
+    # The glyphs of +font+.
+    def self.of: (CompactFont font) -> CompactGlyphs
+
+    # The glyphs of +font+, whose top dictionary is +top_dictionary+.
+    def self.new: (CompactFont font, CompactDictionary top_dictionary) -> instance
+
+    def initialize: (CompactFont font, CompactDictionary top_dictionary) -> void
+
+    # The font.
+    attr_reader font: CompactFont
+
+    # The font's top dictionary.
+    attr_reader top_dictionary: CompactDictionary
+
+    # The contours of +glyph+, as GlyphProgram#contours gives them. Malformed
+    # when Fount can't follow the glyph's program.
+    def contours: (Integer glyph) -> Array[Array[stroke]]
+
+    private def charstrings: () -> ObjectIndex
+
+    private def limit: () -> RunLimit
+
+    private def subroutines: (Integer glyph) -> Hash[Symbol, Subroutines]
+
+    private def private_dictionary: (Integer glyph) -> PrivateDictionary
+
+    private def font_dictionary: (Integer glyph) -> CompactDictionary
+  end
+end

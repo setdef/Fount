@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # Which of a font's font dictionaries each glyph has, which the
+  # specifications of the compact font format call an FDSelect.
+  #
+  # Private to Fount: a caller can't name it.
+  class FontSelection < Data
+    # What reads a glyph's font dictionary in each form, by its number.
+    FORMS: Hash[Integer, ^(Bytes bytes, Integer glyph) -> Integer]
+
+    # The selection that +bytes+ start with.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The selection's bytes.
+    attr_reader bytes: Bytes
+
+    # The number of the font dictionary of +glyph+.
+    def font: (Integer glyph) -> Integer
+
+    private def form: () -> (^(Bytes bytes, Integer glyph) -> Integer)
+  end
+end

@@ -8,6 +8,9 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class ObjectIndex < Data
+    # An index without objects.
+    EMPTY: ObjectIndex
+
     # The index that +bytes+ start with, whose count takes up +count_width+
     # bytes: 2 in a 'CFF ' table, and 4 in a 'CFF2' table.
     def self.new: (Bytes bytes, Integer count_width) -> instance

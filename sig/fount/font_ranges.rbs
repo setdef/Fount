@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A selection of font dictionaries for ranges of glyphs.
+  #
+  # Private to Fount: a caller can't name it.
+  class FontRanges < Data
+    # The selection that +bytes+ start with, after the number of its form. A
+    # glyph's number takes up +glyph_width+ bytes, and that of a font
+    # dictionary +font_width+.
+    def self.new: (Bytes bytes, Integer glyph_width, Integer font_width) -> instance
+
+    def initialize: (Bytes bytes, Integer glyph_width, Integer font_width) -> void
+
+    # The selection's bytes.
+    attr_reader bytes: Bytes
+
+    # How many bytes a glyph's number takes up, and the count of ranges.
+    attr_reader glyph_width: Integer
+
+    # How many bytes a font dictionary's number takes up.
+    attr_reader font_width: Integer
+
+    # The number of the font dictionary of +glyph+, or Malformed when no range
+    # has it.
+    def font: (Integer glyph) -> Integer
+
+    private def index: (Integer glyph) -> Integer
+
+    private def finish: (Integer index) -> Integer
+
+    private def start: (Integer index) -> Integer
+
+    private def stride: () -> Integer
+
+    private def count: () -> Integer
+
+    private def number: (Integer offset, Integer width) -> Integer
+  end
+end

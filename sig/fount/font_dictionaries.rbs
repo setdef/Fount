@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The dictionary that says where a glyph's private dictionary is. A font
+  # keyed by character identifiers (CID) has several, each for some of its
+  # glyphs. In another font, it's the top dictionary.
+  #
+  # Private to Fount: a caller can't name it.
+  class FontDictionaries < Data
+    # The operator that says where the font dictionaries are.
+    FONTS: Integer
+
+    # The operator that says where the FontSelection is.
+    SELECTION: Integer
+
+    # The dictionaries of +font+, whose top dictionary is +top+.
+    def self.new: (CompactFont font, CompactDictionary top) -> instance
+
+    def initialize: (CompactFont font, CompactDictionary top) -> void
+
+    # The font.
+    attr_reader font: CompactFont
+
+    # The font's top dictionary.
+    attr_reader top: CompactDictionary
+
+    # The dictionary of +glyph+.
+    def of: (Integer glyph) -> CompactDictionary
+
+    private def selected: (Integer glyph) -> CompactDictionary
+
+    private def fonts: () -> ObjectIndex
+
+    private def selection: () -> FontSelection
+
+    private def from: (Integer offset) -> Bytes
+  end
+end
