@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class RecordedContour < Data.define(:points)
+  class TrueTypeContour < Data.define(:points)
     def contour = Contour.new(points, Path.new(path).segments)
 
     private def path = complete.first.on_curve? ? complete : complete.rotate(-1)
@@ -13,5 +13,5 @@ module Fount
 
     private def pairs = [points.last, *points].each_cons(2).to_a
   end
-  private_constant :RecordedContour
+  private_constant :TrueTypeContour
 end

@@ -6,7 +6,7 @@ module Fount
   # leaves implied.
   #
   # Private to Fount: a caller can't name it.
-  class RecordedContour < Data
+  class TrueTypeContour < Data
     # The contour whose recorded points are +points+, at least 1.
     def self.new: (Array[Point] points) -> instance
 
