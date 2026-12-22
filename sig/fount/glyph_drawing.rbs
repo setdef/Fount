@@ -20,7 +20,7 @@ module Fount
 
     # Draws what +operator+ says with every operand, or raises Malformed for
     # an operator that doesn't draw.
-    def draw: (Integer operator) -> void
+    def perform: (Integer operator) -> void
 
     # Declares the stem hints that the operands give.
     def hint: () -> void

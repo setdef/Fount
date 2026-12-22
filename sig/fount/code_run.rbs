@@ -7,7 +7,8 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class CodeRun < Data
-    # What the run does at each operator that doesn't draw.
+    # What the run does at each operator that says what runs next, or what
+    # to skip.
     CONTROLS: Hash[Integer, Symbol]
 
     # The run of the code at +cursor+ as a piece of +program+.

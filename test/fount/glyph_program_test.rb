@@ -66,6 +66,57 @@ class GlyphProgramTest < Minitest::Test
     define_method(:"test_#{name.tr(' ', '_')}_is_malformed") { assert_malformed program, local: [[-107, :callsubr]] }
   end
 
+  # Each operator that calculates, after its operands, and the length of the
+  # line that is drawn with what it leaves. Numbers left before it are lines
+  # by turns.
+  {
+    "and of two numbers" => [[3, 4, :and], [1]],
+    "and with 0" => [[3, 0, :and], [0]],
+    "or of 0 and a number" => [[0, 4, :or], [1]],
+    "or of zeros" => [[0, 0, :or], [0]],
+    "not of a number" => [[3, :not], [0]],
+    "not of 0" => [[0, :not], [1]],
+    "abs" => [[-3.5, :abs], [3.5]],
+    "add" => [[3, 4.5, :add], [7.5]],
+    "sub" => [[3, 4.5, :sub], [-1.5]],
+    "div" => [[3, 4, :div], [0.75]],
+    "neg" => [[3, :neg], [-3]],
+    "eq of equal numbers" => [[3, 3, :eq], [1]],
+    "eq of others" => [[3, 4, :eq], [0]],
+    "drop" => [[3, 4, :drop], [3]],
+    "ifelse of a lesser number and a greater" => [[5, 6, 1, 2, :ifelse], [5]],
+    "ifelse of equal numbers" => [[5, 6, 2, 2, :ifelse], [5]],
+    "ifelse of a greater number and a lesser" => [[5, 6, 2, 1, :ifelse], [6]],
+    "random" => [[:random], [1]],
+    "mul" => [[3, -1.5, :mul], [-4.5]],
+    "sqrt" => [[2.25, :sqrt], [1.5]],
+    "dup" => [[3, :dup], [3, 3]],
+    "exch" => [[3, 4, :exch], [4, 3]],
+    "index" => [[5, 6, 7, 1, :index], [5, 6, 7, 6]],
+    "index below 0" => [[5, 6, 7, -2, :index], [5, 6, 7, 7]],
+    "roll up" => [[5, 6, 7, 3, 1, :roll], [7, 5, 6]],
+    "roll down" => [[4, 5, 6, 7, 3, -1, :roll], [4, 6, 7, 5]],
+    "put and get" => [[8, 31, :put, 31, :get], [8]],
+    "get of a place nothing is put in" => [[31, :get], [0]],
+  }.each do |name, (program, left)|
+    define_method(:"test_#{name.tr(' ', '_')}") { assert_equal points([*left, :hlineto]), points([*program, :hlineto]) }
+  end
+
+  {
+    "a division by 0" => [1, 0, :div],
+    "a square root of a number below 0" => [-1, :sqrt],
+    "a number too large to store" => [30_000, 30_000, :add],
+    "a product too large to store" => [300, 300, :mul],
+    "an addition without two numbers" => [1, :add],
+    "a roll of more numbers than there are" => [1, 2, 3, 1, :roll],
+    "a roll of a number of numbers below 0" => [1, 2, -1, 1, :roll],
+    "an index of more numbers than there are" => [1, 2, 2, :index],
+    "a place past the last" => [1, 32, :put],
+    "a place before the first" => [-1, :get],
+  }.each do |name, program|
+    define_method(:"test_#{name.tr(' ', '_')}_is_malformed") { assert_malformed program }
+  end
+
   private def nest(depth) = (1...depth).map { [it - 107, :callsubr] } << LINE
 
   # The points of each contour that +program+ draws, in design units.

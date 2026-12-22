@@ -34,7 +34,32 @@ class Charstring < Data.define(:tokens)
   }.freeze
 
   # The operators whose first byte is 12, by their second.
-  ESCAPED = { hflex: 34, flex: 35, hflex1: 36, flex1: 37 }.freeze
+  ESCAPED = {
+    and: 3,
+    or: 4,
+    not: 5,
+    abs: 9,
+    add: 10,
+    sub: 11,
+    div: 12,
+    neg: 14,
+    eq: 15,
+    drop: 18,
+    put: 20,
+    get: 21,
+    ifelse: 22,
+    random: 23,
+    mul: 24,
+    sqrt: 26,
+    dup: 27,
+    exch: 28,
+    index: 29,
+    roll: 30,
+    hflex: 34,
+    flex: 35,
+    hflex1: 36,
+    flex1: 37,
+  }.freeze
 
   def cast = tokens.map { __send__(:"cast_#{it.class.name.downcase}", it) }.join
 

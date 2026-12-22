@@ -13,7 +13,7 @@ module Fount
       @hints = 0
     end
 
-    def draw(operator) = PathOperators.perform(operator, stack.take, @pen)
+    def perform(operator) = PathOperators.perform(operator, stack.take, @pen)
 
     def hint =
       # A stem hint has two operands. An odd one is the glyph's width.

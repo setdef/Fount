@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The operators of a charstring that choose a number.
+  #
+  # Private to Fount: a caller can't name it.
+  class Choices < Data
+    # The method for each operator: ifelse and random.
+    OPERATORS: Hash[Integer, Symbol]
+
+    # The operators for +stack+.
+    def self.new: (OperandStack stack) -> instance
+
+    def initialize: (OperandStack stack) -> void
+
+    # The operands.
+    attr_reader stack: OperandStack
+
+    # Pushes the number that +operator+ chooses. For ifelse, it's the first of
+    # two operands when the two after them are equal or in ascending order, and
+    # otherwise the second. Malformed when there are too few.
+    def perform: (Integer operator) -> void
+
+    private def of_two: () -> Integer
+
+    private def ordered?: () -> bool
+
+    private def pair: () -> Array[Integer]
+
+    private def random: () -> Integer
+  end
+end

@@ -10,10 +10,10 @@ module Fount
     def self.of: (Hash[Symbol, Subroutines] subroutines, RunLimit limit) -> GlyphProgram
 
     # A program that calls +subroutines+, within +limit+, and draws in
-    # +drawing+.
-    def self.new: (Hash[Symbol, Subroutines] subroutines, RunLimit limit, GlyphDrawing drawing) -> instance
+    # +drawing+, by +performers+.
+    def self.new: (Hash[Symbol, Subroutines] subroutines, RunLimit limit, GlyphDrawing drawing, Performers performers) -> instance
 
-    def initialize: (Hash[Symbol, Subroutines] subroutines, RunLimit limit, GlyphDrawing drawing) -> void
+    def initialize: (Hash[Symbol, Subroutines] subroutines, RunLimit limit, GlyphDrawing drawing, Performers performers) -> void
 
     # The subroutines it may call: the :local ones, of the glyph's font
     # dictionary, and the :global ones, of the whole font.
@@ -25,6 +25,9 @@ module Fount
     # What it has drawn.
     attr_reader drawing: GlyphDrawing
 
+    # Who does each operator that doesn't say what runs next.
+    attr_reader performers: Performers
+
     # The contours that the charstring +code+ draws, in 65,536ths of a design
     # unit, as Pen#contours gives them. Malformed when Fount can't follow it
     # within #limit.
@@ -34,8 +37,11 @@ module Fount
     # last operand.
     def call: (Symbol kind) -> void
 
-    private def run: (String code) -> void
+    # Does what +operator+ says, or raises Malformed when it can't.
+    def perform: (Integer operator) -> void
 
-    private def number: () -> Integer
+    private def subroutine: (Symbol kind) -> String
+
+    private def run: (String code) -> void
   end
 end

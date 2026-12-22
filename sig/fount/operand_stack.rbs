@@ -12,14 +12,30 @@ module Fount
     # The most operands there may be at once.
     LIMIT: Integer
 
+    # The operands there may be: numbers of 32 bits.
+    NUMBERS: Range[Integer]
+
     # An empty stack.
     def initialize: () -> void
 
-    # Puts +operand+ last, or raises Malformed when the stack is full.
+    # Puts +operand+ last, or raises Malformed when the stack is full, or when
+    # it is too large.
     def push: (Integer operand) -> Array[Integer]
 
     # Takes the last operand off, or raises Malformed when there is none.
     def pop: () -> Integer
+
+    # Takes off the last operand of a charstring, which counts 65,536ths, as a
+    # whole number, rounded down.
+    def whole: () -> Integer
+
+    # Takes the last +count+ operands off, from the first of them to the last,
+    # or raises Malformed when there are fewer.
+    def last: (Integer count) -> Array[Integer]
+
+    # The operand with +depth+ others after it, which stays on the stack, or
+    # Malformed when there is none.
+    def peek: (Integer depth) -> Integer
 
     # Every operand, from the first to the last, which leaves the stack
     # empty.

@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The operators of a charstring that leave its operands in another order or
+  # number.
+  #
+  # Private to Fount: a caller can't name it.
+  class Rearrangement < Data
+    # The method for each operator: drop, dup, exch, index, and roll.
+    OPERATORS: Hash[Integer, Symbol]
+
+    # The operators for +stack+.
+    def self.new: (OperandStack stack) -> instance
+
+    def initialize: (OperandStack stack) -> void
+
+    # The operands.
+    attr_reader stack: OperandStack
+
+    # Does what +operator+ says, or raises Malformed when there are too few
+    # operands.
+    def perform: (Integer operator) -> void
+
+    private def drop: () -> void
+
+    private def duplicate: () -> void
+
+    private def exchange: () -> void
+
+    private def index: () -> void
+
+    private def roll: () -> void
+
+    private def copy: (Integer depth) -> void
+
+    private def turn: (Integer places) -> void
+
+    private def counted: () -> Array[Integer]
+
+    private def push: (Array[Integer] numbers) -> void
+  end
+end

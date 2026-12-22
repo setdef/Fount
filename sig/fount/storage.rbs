@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The operators of a charstring that store its numbers while it runs, and get
+  # them back.
+  #
+  # Private to Fount: a caller can't name it.
+  class Storage < Data
+    # The method for each operator: put and get.
+    OPERATORS: Hash[Integer, Symbol]
+
+    # The places that a number may be stored in.
+    PLACES: Range[Integer]
+
+    # Storage for the operands of +stack+, with 0 in every place.
+    def self.of: (OperandStack stack) -> Storage
+
+    # Storage for the operands of +stack+ that holds +numbers+.
+    def self.new: (OperandStack stack, Array[Integer] numbers) -> instance
+
+    def initialize: (OperandStack stack, Array[Integer] numbers) -> void
+
+    # The operands.
+    attr_reader stack: OperandStack
+
+    # The numbers stored, by place.
+    attr_reader numbers: Array[Integer]
+
+    # Stores or gets a number, as +operator+ says, or raises Malformed when the
+    # last operand is a place that doesn't exist.
+    def perform: (Integer operator) -> void
+
+    private def put: () -> void
+
+    private def get: () -> void
+
+    private def place: () -> Integer
+  end
+end

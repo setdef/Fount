@@ -4,19 +4,21 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class GlyphProgram < Data.define(:subroutines, :limit, :drawing)
-    def self.of(subroutines, limit) = new(subroutines, limit, GlyphDrawing.new)
+  class GlyphProgram < Data.define(:subroutines, :limit, :drawing, :performers)
+    def self.of(subroutines, limit) = GlyphDrawing.new.then { new(subroutines, limit, it, Performers.of(it)) }
 
     def contours(code)
       catch(:finished) { run(code) }
       drawing.contours
     end
 
-    def call(kind) = run(subroutines.fetch(kind)[number])
+    def call(kind) = run(subroutine(kind))
+
+    def perform(operator) = performers.perform(operator)
+
+    private def subroutine(kind) = subroutines.fetch(kind)[drawing.stack.whole]
 
     private def run(code) = limit.run(code) { CodeRun.new(self, Cursor.new(it)).steps }
-
-    private def number = drawing.stack.pop / FixedNumbers::ONE
   end
   private_constant :GlyphProgram
 end

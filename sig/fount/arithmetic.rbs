@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # What does some of the operators of a glyph's program.
+  interface _Performer
+    # Does what +operator+ says, or raises Malformed when it can't.
+    def perform: (Integer operator) -> void
+  end
+
+  # The operators of a charstring that make one number of the last one or two,
+  # each counted in 65,536ths, as FixedNumbers has them.
+  #
+  # Private to Fount: a caller can't name it.
+  class Arithmetic < Data
+    # The number 1.
+    ONE: Integer
+
+    # not, abs, neg, and sqrt.
+    ON_ONE: Hash[Integer, ^(Integer number) -> Integer]
+
+    # and, or, add, sub, div, eq, and mul.
+    ON_TWO: Hash[Integer, ^(Integer first, Integer second) -> Integer]
+
+    # All of those operators.
+    OPERATORS: Array[Integer]
+
+    # Arithmetic on the operands of +stack+.
+    def self.new: (OperandStack stack) -> instance
+
+    def initialize: (OperandStack stack) -> void
+
+    # The operands.
+    attr_reader stack: OperandStack
+
+    # Puts what +operator+ makes of the last operands in their place, or raises
+    # Malformed when there are too few, or no number of 32 bits is the result.
+    def perform: (Integer operator) -> void
+
+    private def result: (Integer operator, Integer last) -> Integer
+
+    private def of_two: (Integer operator, Integer second) -> Integer
+  end
+end
