@@ -15,6 +15,9 @@ module Fount
     # The path's points, in order.
     attr_reader points: Array[Point]
 
+    # The contour whose recorded points are all of the path's.
+    def contour: () -> Contour
+
     # The path's lines and curves: a line between two points in a row on
     # the curve, and a curve between two with control points between them.
     def segments: () -> Array[Line | Curve]

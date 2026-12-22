@@ -48,8 +48,6 @@ class CompactHeightsTest < Minitest::Test
     define_method(:"test_#{name.tr(' ', '_')}_is_malformed") { assert_raises(Fount::Malformed) { keyed(selection).cap_height } }
   end
 
-  def test_the_outline_itself_is_unsupported = assert_raises(Fount::Unsupported) { face(Foundry.new(glyphs: { "H" => 600 }, compact: CompactFont.new(charstrings: { "H" => STEM }))).outline("H") }
-
   def test_a_table_of_another_major_version_is_malformed = assert_raises(Fount::Malformed) { measured({ "H" => STEM }, major: 2).cap_height }
 
   def test_a_table_that_doesnt_say_where_its_programs_are_is_malformed = assert_raises(Fount::Malformed) { measured({ "H" => STEM }, top_entries: { CompactFont::CHARSTRINGS => [] }).cap_height }

@@ -16,11 +16,16 @@ module Fount
 
     # How far the outline of +glyph+ reaches above the baseline: its highest
     # control point, rounded up to a design unit, or 0 for a glyph without an
-    # outline. Malformed when Fount can't follow the glyph's program.
+    # outline, or one whose outline Fount doesn't read. Malformed when Fount can't follow the glyph's program.
     def top: (Integer glyph) -> Integer
 
-    # Unsupported, whatever the glyph.
-    def outline: (Integer _glyph, Float _scale) -> bot
+    # The outline of +glyph+, with each design unit +scale+ long. Malformed
+    # when Fount can't follow the glyph's program.
+    def outline: (Integer glyph, Float scale) -> Outline
+
+    private def contours: (Integer glyph, Transform transform) -> Array[Contour]
+
+    private def drawn: (Integer glyph) -> Array[Array[Point]]
 
     private def heights: (Integer glyph) -> Array[Integer]
   end

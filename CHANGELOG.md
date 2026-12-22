@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fount::Unsupported` is raised for the outline of a face without TrueType outlines, such as one in CFF outlines.
 - `Fount::Library#face` takes `width:`, one of CSS's keywords from `:ultra_condensed` to `:ultra_expanded`, and matches it before the style and the weight, as CSS Fonts 4's font matching does: `library.face("Papyrus", width: :condensed)` gives Papyrus Condensed on macOS.
 
+- `Fount::Face#outline` and `Fount::Font#outline` read CFF outlines too, such as those of Hiragino Sans on macOS. Their curves are cubic, with two control points each, and their `Fount::Outline#fill_rule` is `:even_odd`.
+
 ### Fixed
 
 - **Breaking:** `Fount::Face#family` and `Fount::Face#style` take the Macintosh's English name before a Windows name in another language, so they can return a different name than in 0.2.0: for the style of Thonburi Bold on macOS, "Bold" where 0.2.0 gives "粗體".

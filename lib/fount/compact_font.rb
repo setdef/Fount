@@ -10,6 +10,8 @@ module Fount
     # How many bytes the count of an index takes up.
     COUNT_WIDTH = 2
 
+    def fill_rule = :even_odd
+
     def dictionary = CompactDictionary.read(dictionaries[0])
 
     def subroutines =

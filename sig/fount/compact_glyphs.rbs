@@ -24,6 +24,9 @@ module Fount
     # The font's top dictionary.
     attr_reader top_dictionary: CompactDictionary
 
+    # The rule that the glyphs' contours are filled by.
+    def fill_rule: () -> (:nonzero | :even_odd)
+
     # The contours of +glyph+, as GlyphProgram#contours gives them. Malformed
     # when Fount can't follow the glyph's program.
     def contours: (Integer glyph) -> Array[Array[stroke]]

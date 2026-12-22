@@ -5,6 +5,8 @@
 
 module Fount
   class Path < Data.define(:points)
+    def contour = Contour.new(points, segments)
+
     def segments = joined(ends.each)
 
     private def joined(following) = stretches.map { Stretch.new(it, following.next).segment }

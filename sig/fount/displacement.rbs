@@ -30,6 +30,12 @@ module Fount
     # This displacement and then +other+.
     def +: (Displacement other) -> Displacement
 
+    # The point this far from the origin, on the curve.
+    def on_curve: () -> Point
+
+    # The point this far from the origin, a control point.
+    def off_curve: () -> Point
+
     # The displacement that undoes the lesser of #across and #up, and goes
     # +length+ along the axis of the greater, or upward when they are equal.
     def undone_but: (Integer length) -> Displacement

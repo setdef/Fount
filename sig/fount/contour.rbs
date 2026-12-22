@@ -15,6 +15,9 @@ module Fount
     # Two control points in a row of a TrueType outline imply a point on the
     # curve halfway between them, which the font file doesn't record. It
     # isn't among these points, and #segments end and start at it.
+    #
+    # A CFF outline can record a contour's first point again as its last. It
+    # is among these points once.
     attr_reader points: Array[Point]
 
     # The lines and curves that make the contour, in the direction of

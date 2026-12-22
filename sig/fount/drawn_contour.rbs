@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A contour as a compact glyph's program draws it, which starts where the
+  # program moves the pen to.
+  #
+  # Private to Fount: a caller can't name it.
+  class DrawnContour < Data
+    # The contour of +strokes+, as Pen#contours gives them.
+    def self.new: (Array[stroke] strokes) -> instance
+
+    def initialize: (Array[stroke] strokes) -> void
+
+    # The contour's first point, alone, and then its strokes.
+    attr_reader strokes: Array[stroke]
+
+    # The contour's points, in the unit of #strokes, without the last when that
+    # is the first again.
+    def points: () -> Array[Point]
+
+    private def closed?: () -> bool
+
+    private def drawn: () -> Array[Point]
+  end
+end

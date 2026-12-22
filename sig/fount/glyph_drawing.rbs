@@ -15,6 +15,9 @@ module Fount
     # The operands that no operator has taken yet.
     attr_reader stack: OperandStack
 
+    # How many operands compose an accented letter at the end of a program.
+    ACCENT: Integer
+
     # A drawing without operands, contours, or hints.
     def initialize: () -> void
 
@@ -27,6 +30,10 @@ module Fount
 
     # How many bytes a mask of the hints declared so far takes up.
     def mask_width: () -> Integer
+
+    # Ends the program, or raises Unsupported when its operands compose an
+    # accented letter.
+    def finish: () -> bot
 
     # The contours, as Pen#contours gives them.
     def contours: () -> Array[Array[stroke]]

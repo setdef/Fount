@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  # A face whose outlines are in a format Fount doesn't read, such as CFF
-  # or bitmaps. Its other measures can still be read.
+  # A face whose outlines are in a format Fount doesn't read, such as CFF2 or
+  # bitmaps, or a glyph that a CFF font composes of two others as Type 1 fonts
+  # did. The face's other measures can still be read.
   class Unsupported < StandardError
   end
 end

@@ -13,6 +13,10 @@ module Fount
 
     def +(other) = Displacement.new(across + other.across, up + other.up)
 
+    def on_curve = Point.new(across, up, true)
+
+    def off_curve = Point.new(across, up, false)
+
     def undone_but(length) = steep? ? with(across: -across, up: length) : with(across: length, up: -up)
 
     private def steep? = up.abs >= across.abs

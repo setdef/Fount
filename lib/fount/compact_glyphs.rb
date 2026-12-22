@@ -11,6 +11,8 @@ module Fount
 
     def self.of(font) = new(font, font.dictionary)
 
+    def fill_rule = font.fill_rule
+
     def contours(glyph) = GlyphProgram.of(subroutines(glyph), limit).contours(charstrings[glyph])
 
     private def charstrings = font.index(top_dictionary.offset(CHARSTRINGS))

@@ -32,7 +32,7 @@ module Fount
 
     private def leave = cursor.finish
 
-    private def finish = throw(:finished)
+    private def finish = drawing.finish
   end
   private_constant :CodeRun
 end
