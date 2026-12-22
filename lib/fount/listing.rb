@@ -12,7 +12,7 @@ module Fount
       []
     end
 
-    def self.of(identity, path, index) = new(path, index, identity.families, identity.weight, identity.width, identity.italic?)
+    def self.of(identity, path, index) = new(path, index, identity.names.families, identity.weight, identity.width, identity.italic?)
 
     def family?(name) = families.any? { it.casecmp?(name) }
 

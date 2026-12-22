@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # What a face's naming table calls the face: its family and its style.
+  #
+  # Private to Fount: a caller can't name it.
+  class FaceNames < Data
+    # The name IDs of a face's typographic family and family, in the
+    # order in which the gem reads them.
+    FAMILY: Array[Integer]
+
+    # The name IDs of a face's typographic subfamily and subfamily, in the
+    # order in which the gem reads them.
+    STYLE: Array[Integer]
+
+    # The names in the naming table +table+.
+    def self.new: (NameTable table) -> instance
+
+    def initialize: (NameTable table) -> void
+
+    # The face's naming table.
+    attr_reader table: NameTable
+
+    # The face's family: its typographic family, or else its family, in
+    # the order of NameLocale#rank.
+    def family: () -> String
+
+    # The face's style, such as "Bold Italic": its typographic subfamily,
+    # or else its subfamily, chosen as #family is.
+    def style: () -> String
+
+    # Each name of the face's family: its typographic family names and
+    # family names, in every language and encoding the gem reads.
+    def families: () -> Array[String]
+
+    # Whether any of #families is +name+, in any case.
+    def family?: (String name) -> bool
+  end
+end

@@ -13,13 +13,13 @@ module Fount
 
     def metrics = tables.metrics
 
-    def family = identity.family
+    def family = names.family
 
-    def style = identity.style
+    def style = names.style
 
-    def families = identity.families
+    def families = names.families
 
-    def family?(name) = identity.family?(name)
+    def family?(name) = names.family?(name)
 
     def weight = identity.weight
 
@@ -28,5 +28,7 @@ module Fount
     private def compositor = Compositor.new(tables, kerning)
 
     private def identity = Identity.new(tables)
+
+    private def names = identity.names
   end
 end

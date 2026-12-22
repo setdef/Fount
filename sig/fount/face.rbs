@@ -54,5 +54,7 @@ module Fount
     private def compositor: () -> Compositor
 
     private def identity: () -> Identity
+
+    private def names: () -> FaceNames
   end
 end
