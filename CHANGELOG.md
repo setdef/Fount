@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- A font collection whose faces share their tables no longer makes Fount read them again, and keep another copy, for each face, so a crafted collection of 133 KB can't keep `Fount::Library#face` busy for 40 seconds or use up 550 MB of your program's memory. A file whose tables overlap so much that they add up to more than twice its size is malformed: the library passes it over, and `Fount::FontFile#faces` or the methods of its faces raise `Fount::Malformed`.
+- `Fount::Font#width` raises `Fount::Malformed` for a kerning table that has a subtable of 0 bytes, or of fewer than its header takes up, before another. It raised `SystemStackError`, which a program that rescues `StandardError` doesn't rescue, so a crafted file of a few hundred bytes could end your program. A long run of sound subtables raised it too, and is read now.
+
+## [0.4.0] - 2026-12-22
+
 ### Added
 
 - `Fount::Face#width` gives a face's width as one of the keywords that `Fount::Library#face` takes, such as `:condensed`, so you can tell whether you got the width you asked for.
@@ -28,8 +35,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `Fount::Malformed` is raised for a CFF or CFF2 glyph whose charstring or a subroutine is longer than 65,535 bytes, or that runs more than 655,350 bytes in all, counting a subroutine each time it's called. The limit on a glyph no longer grows with the size of its font file, by which a large crafted file could make one outline take far more time and memory than any real glyph does.
 - Names in a font file that share one long string, or whose strings overlap, no longer make Fount copy the string for each name, so a crafted file of 77 KB can't use up 100 MB of your program's memory when `Fount::Library` looks for a face or you ask a `Fount::Face` for its names. A file whose family names, or style names, add up to more than its whole naming table is malformed: the library passes it over, and the face raises `Fount::Malformed`.
-- A font collection whose faces share their tables no longer makes Fount read them again, and keep another copy, for each face, so a crafted collection of 133 KB can't keep `Fount::Library#face` busy for 40 seconds or use up 550 MB of your program's memory. A file whose tables overlap so much that they add up to more than twice its size is malformed: the library passes it over, and `Fount::FontFile#faces` or the methods of its faces raise `Fount::Malformed`.
-- `Fount::Font#width` raises `Fount::Malformed` for a kerning table that has a subtable of 0 bytes, or of fewer than its header takes up, before another. It raised `SystemStackError`, which a program that rescues `StandardError` doesn't rescue, so a crafted file of a few hundred bytes could end your program. A long run of sound subtables raised it too, and is read now.
 
 ## [0.3.0] - 2026-12-22
 
@@ -70,7 +75,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fount::Face#metrics` gives a face's measures in its design units.
 - `Fount::Malformed` is raised for a file that can't be read as a font.
 
-[Unreleased]: https://github.com/setdef/Fount/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/setdef/Fount/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/setdef/Fount/releases/tag/v0.4.0
 [0.3.0]: https://github.com/setdef/Fount/releases/tag/v0.3.0
 [0.2.0]: https://github.com/setdef/Fount/releases/tag/v0.2.0
 [0.1.0]: https://github.com/setdef/Fount/releases/tag/v0.1.0
