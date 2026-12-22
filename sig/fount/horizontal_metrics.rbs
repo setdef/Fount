@@ -27,11 +27,14 @@ module Fount
     def advances: (Array[Integer] glyphs) -> Array[Integer]
 
     # The advance of +glyph+: its own, or the last of the long metrics'
-    # for a glyph past them.
+    # for a glyph past them. Raises Malformed when there are no long
+    # metrics.
     def advance: (Integer glyph) -> Integer
 
     # The left side bearing of +glyph+.
     def bearing: (Integer glyph) -> Integer
+
+    private def last: () -> Integer
 
     private def advances_through: (Integer glyph) -> Integer
   end

@@ -19,6 +19,8 @@ class WidthTest < Minitest::Test
 
   def test_a_glyph_past_the_long_metrics_is_as_wide_as_the_last_of_them = assert_in_delta 120.0, face(Foundry.new(glyphs: { "A" => 600, "V" => 600 }, long_metrics: 2)).at(100).width("AV")
 
+  def test_a_face_that_gives_no_glyph_an_advance_is_malformed = assert_raises(Fount::Malformed) { face(AV.with(long_metrics: 0)).at(100).width("AV") }
+
   def test_a_map_through_its_glyph_id_array_maps_each_character = assert_in_delta 118.0, face(AV.with(cmaps: [[3, 1, :array]])).at(100).width("AV")
 
   def test_a_code_in_a_segment_that_its_glyph_id_array_maps_to_nothing_is_the_missing_glyph = assert_in_delta 110.0, face(Foundry.new(glyphs: { "A" => 600, "C" => 650 }, cmaps: [[3, 1, :array]])).at(100).width("AB")

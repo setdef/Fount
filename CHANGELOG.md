@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `Fount::Library#face` takes one of CSS's generic families as a Symbol, such as `:system_ui` or `:monospace`, and gives a face of a family that stands for it on your system. A String is still a family's name.
 
+### Fixed
+
+- `Fount::Font#width` raises `Fount::Malformed` for a face whose horizontal metrics have no advances, where it gave a number read from the wrong place in the font file.
+
 ### Security
 
 - A font collection whose faces share their tables no longer makes Fount read them again, and keep another copy, for each face, so a crafted collection of 133 KB can't keep `Fount::Library#face` busy for 40 seconds or use up 550 MB of your program's memory. A file whose tables overlap so much that they add up to more than twice its size is malformed: the library passes it over, and `Fount::FontFile#faces` or the methods of its faces raise `Fount::Malformed`.
