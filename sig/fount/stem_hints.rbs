@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The stem hints that a glyph's program has declared so far, which say where
+  # the stems of the glyph are. Fount doesn't fit outlines to pixels, so it
+  # counts them only to know how long their masks are.
+  #
+  # Private to Fount: a caller can't name it.
+  class StemHints
+    @count: Integer
+
+    # No stem hints.
+    def initialize: () -> void
+
+    # Counts the hints that +operands+ declare, after the glyph's width when
+    # that is among them.
+    def declare: (Array[Integer] operands) -> void
+
+    # How many bytes a mask of the hints declared so far takes up.
+    def mask_width: () -> Integer
+  end
+end

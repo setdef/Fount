@@ -30,6 +30,8 @@ module Fount
 
     private def drawing: () -> GlyphDrawing
 
+    private def hints: () -> StemHints
+
     private def hint: () -> void
 
     private def skip_mask: () -> void

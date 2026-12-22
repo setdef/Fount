@@ -17,13 +17,15 @@ module Fount
 
     private def drawing = program.drawing
 
-    private def hint = drawing.hint
+    private def hints = drawing.hints
+
+    private def hint = hints.declare(drawing.stack.take)
 
     private def skip_mask
       # The operator that declares the last stem hints may be left out before a
       # mask.
       hint
-      cursor.take(drawing.mask_width)
+      cursor.take(hints.mask_width)
     end
 
     private def call_local = program.call(:local)

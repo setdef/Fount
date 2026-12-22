@@ -3,17 +3,17 @@
 
 module Fount
   # What a glyph's program has made so far: the operands that no operator has
-  # taken yet, its contours, and how many stem hints it has declared. Fount doesn't fit outlines to pixels, so it counts
-  # the hints only to know how long their masks are.
+  # taken yet, its stem hints, and its contours.
   #
   # Private to Fount: a caller can't name it.
   class GlyphDrawing
     @pen: Pen
 
-    @hints: Integer
-
     # The operands that no operator has taken yet.
     attr_reader stack: OperandStack
+
+    # The stem hints declared so far.
+    attr_reader hints: StemHints
 
     # How many operands compose an accented letter at the end of a program.
     ACCENT: Integer
@@ -24,12 +24,6 @@ module Fount
     # Draws what +operator+ says with every operand, or raises Malformed for
     # an operator that doesn't draw.
     def perform: (Integer operator) -> void
-
-    # Declares the stem hints that the operands give.
-    def hint: () -> void
-
-    # How many bytes a mask of the hints declared so far takes up.
-    def mask_width: () -> Integer
 
     # Ends the program, or raises Unsupported when its operands compose an
     # accented letter.
