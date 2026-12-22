@@ -2,44 +2,28 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  # A face asked for by family, weight, and style, chosen as CSS Fonts
-  # 4's font matching chooses one.
+  # A face asked for by family and traits, chosen as CSS Fonts 4's font
+  # matching chooses one.
   #
   # Private to Fount: a caller can't name it.
   class FaceRequest < Data
-    # Whether each style asks for an italic face.
-    STYLES: Hash[Symbol, bool]
+    # The request for a face of +family+ with +traits+.
+    def self.new: (String family, FaceTraits traits) -> instance
 
-    # The request for a face of +family+, of +weight+, in +style+.
-    def self.new: (String family, Integer weight, Symbol style) -> instance
-
-    def initialize: (String family, Integer weight, Symbol style) -> void
+    def initialize: (String family, FaceTraits traits) -> void
 
     # The family's name, in any case.
     attr_reader family: String
 
-    # The weight asked for.
-    attr_reader weight: Integer
-
-    # The style asked for: :normal, :italic, or :oblique.
-    attr_reader style: Symbol
+    # The traits asked of the family's faces.
+    attr_reader traits: FaceTraits
 
     # The listing of +listings+ that best matches the request. Raises KeyError
-    # when none is of the family, or for a style STYLES lacks.
+    # when none is of the family, or for a style the traits don't know.
     def among: (Array[Listing] listings) -> Listing
 
     private def choice: (Array[Listing] named) -> Listing?
 
-    private def order: (Listing listing) -> [[Integer, Integer], [Integer, Integer]]
-
-    private def narrowed: (Array[Listing] named) -> Array[Listing]
-
-    private def styled: (Array[Listing] named) -> Array[Listing]
-
-    private def of_style: (Array[Listing] named) -> Array[Listing]
-
     private def named: (Array[Listing] listings) -> Array[Listing]
-
-    private def italic?: () -> bool
   end
 end

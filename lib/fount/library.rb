@@ -13,7 +13,7 @@ module Fount
       @faces = {}
     end
 
-    def face(family, weight: 400, style: :normal) = kept(FaceRequest.new(family, weight, style).among(listings))
+    def face(family, **traits) = kept(FaceRequest.new(family, FaceTraits.new(**traits)).among(listings))
 
     private def kept(listing) = @faces.fetch(listing) { @faces[listing] = listing.face }
 
