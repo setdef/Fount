@@ -103,6 +103,8 @@ class PositioningTest < Minitest::Test
   # before it.
   def test_features_whose_lookups_overlap_are_malformed = assert_raises(Fount::Malformed) { kerned(SharedPositioning.new(features: Array.new(50) { 302 + (2 * it) }, feature_list: [100].pack("n") * 200, lookups: [204] * 101, lookup_list: "\0" * 6)).width("AV") }
 
+  def test_lookups_whose_subtables_overlap_are_malformed = assert_raises(Fount::Malformed) { kerned(SharedPositioning.new(features: [8], feature_list: [0, 50, *0...50].pack("n*"), lookups: Array.new(50) { 102 + (2 * it) }, lookup_list: [100].pack("n") * 200)).width("AV") }
+
   def test_the_kerning_table_doesnt_kern_a_face_whose_positioning_kerns = assert_in_delta 97.0, kerned(Positioning.new(lookups: [AV]), kern: [{ "AV" => -50 }]).width("AV")
 
   def test_the_kerning_table_kerns_a_face_whose_positioning_doesnt = assert_in_delta 95.0, kerned(Positioning.new(features: [["mark", [0]]], lookups: [AV]), kern: [{ "AV" => -50 }]).width("AV")

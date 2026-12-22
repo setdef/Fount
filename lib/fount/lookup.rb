@@ -7,9 +7,15 @@ module Fount
   class Lookup < Data.define(:bytes)
     def pairs = PairLookup.new(subtables.select(&:pairs?).map(&:pairs))
 
+    def start = subtable_list.start
+
+    def size = subtable_list.size
+
     private def subtables = offsets.map { LookupSubtable.of(type, bytes.from(it)) }
 
-    private def offsets = bytes.uint16s_at(6, bytes.uint16_at(4))
+    private def offsets = subtable_list.numbers.uniq
+
+    private def subtable_list = NumberList.new(bytes, 4)
 
     private def type = bytes.uint16_at(0)
   end

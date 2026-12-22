@@ -45,6 +45,18 @@ class ReadingKerningTest < Minitest::Test
     assert_predicate CountedReads.reads, :positive?
   end
 
+  # Each of 100 features has the same 100 lookups, and each lookup has the
+  # same 100 subtables, so reading each apart takes tens of thousands of reads.
+  def test_a_face_reads_the_features_and_lookups_that_share_a_place_once
+    pairs = GlyphPairs.new(pairs: { "AV" => -30 }).cast(LETTERS.codes)
+    shared = SharedPositioning.new(features: [602] * 100, feature_list: [0, 100, *0...100].pack("n*"), lookups: [202] * 100, lookup_list: [2, 0, 100, *[206] * 100].pack("n*") + pairs)
+    face = face(LETTERS.with(gpos: shared))
+    watch("GPOS", face)
+
+    assert_in_delta(-1820.0, face.at(1000).width("AV"))
+    assert_operator CountedReads.reads, :<, 3000
+  end
+
   private def assert_no_rereads(table, foundry)
     face = face(foundry)
     watch(table, face)

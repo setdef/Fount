@@ -14,7 +14,7 @@ module Fount
 
     def kerning(script) = kerning_features(script)&.then { |features| PairKerning.new(lookups(features)) }
 
-    private def lookups(features) = feature_list.lookups(features).map { lookup_list.pairs(it) }
+    private def lookups(features) = lookup_list.pairs(feature_list.lookups(features))
 
     private def kerning_features(script) = language_system(script)&.then { kerning_in(it) }
 

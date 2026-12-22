@@ -14,9 +14,15 @@ module Fount
     # The list's bytes.
     attr_reader bytes: Bytes
 
-    # The subtables that adjust pairs of the lookup at +index+.
-    def pairs: (Integer index) -> PairLookup
+    # The subtables that adjust pairs of the lookup at each of +indices+: the
+    # same PairLookup for each index of the same lookup. Raises Malformed as
+    # NumberList.distinct does.
+    def pairs: (Array[Integer] indices) -> Array[PairLookup]
 
-    private def lookup: (Integer index) -> Bytes
+    private def read: (Array[Lookup] lookups) -> Array[PairLookup]
+
+    private def shared: (Array[Lookup] lookups) -> Hash[Integer, PairLookup]
+
+    private def lookup: (Integer index) -> Lookup
   end
 end

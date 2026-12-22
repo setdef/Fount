@@ -14,12 +14,20 @@ module Fount
     # The lookup's bytes.
     attr_reader bytes: Bytes
 
-    # The lookup's subtables that adjust pairs.
+    # The lookup's subtables that adjust pairs, each once.
     def pairs: () -> PairLookup
+
+    # Where the lookup starts.
+    def start: () -> Integer
+
+    # How many bytes its list of subtables takes up.
+    def size: () -> Integer
 
     private def subtables: () -> Array[LookupSubtable]
 
     private def offsets: () -> Array[Integer]
+
+    private def subtable_list: () -> NumberList
 
     private def type: () -> Integer
   end
