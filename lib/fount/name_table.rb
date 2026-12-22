@@ -5,12 +5,12 @@
 
 module Fount
   class NameTable < Data.define(:bytes)
-    def strings(*ids) = ranked(ids).map { it.string(storage) }
+    def strings(*ids) = ranked(ids).group_by(&:id).transform_values { |records| records.map { it.string(storage) } }
 
     private def ranked(ids) =
       # sort_by may reorder records that rank alike, so each one's place in
       # the table ranks it too.
-      named(ids).sort_by.with_index { |record, place| [record.rank(ids), place] }
+      named(ids).sort_by.with_index { |record, place| [record.rank, place] }
 
     private def named(ids) = records(ids).select(&:readable?)
 

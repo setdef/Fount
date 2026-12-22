@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class FaceNames < Data.define(:table)
+  class FaceNames < Data.define(:strings)
     # Name IDs 16 and 17 are a face's typographic family and subfamily,
     # and 1 and 2 its family and subfamily, which a face of a family of
     # more than four styles names differently.
@@ -16,17 +16,21 @@ module Fount
     # specification links into one family, in either of its words for them.
     BASIC_STYLES = ["regular", "italic", "oblique", "bold", "bold italic", "bold oblique"].freeze
 
-    def family = table.strings(*FAMILY).first.to_s
+    def self.of(table) = new(table.strings(*FAMILY, *STYLE))
 
-    def style = table.strings(*STYLE).first.to_s
+    def family = named(*FAMILY).first.to_s
 
-    def families = table.strings(*FAMILY).uniq
+    def style = named(*STYLE).first.to_s
+
+    def families = named(*FAMILY).uniq
 
     def family?(name) = families.any? { it.casecmp?(name) }
 
-    def linked_families = table.strings(1).uniq
+    def linked_families = named(1).uniq
 
-    def basic_style? = table.strings(2).any? { BASIC_STYLES.include?(it.downcase) }
+    def basic_style? = named(2).any? { BASIC_STYLES.include?(it.downcase) }
+
+    private def named(*ids) = ids.flat_map { strings.fetch(it, []) }
   end
   private_constant :FaceNames
 end

@@ -30,9 +30,12 @@ module Fount
     # Whether the record is in a locale the gem reads.
     def readable?: () -> bool
 
-    # Where the record comes among those of +ids+: by where its ID comes
-    # in +ids+, and then by its locale's NameLocale#rank.
-    def rank: (Array[Integer] ids) -> [Integer, Integer]
+    # Where the record comes among those of its ID: its locale's
+    # NameLocale#rank.
+    def rank: () -> Integer
+
+    # The record's name ID.
+    def id: () -> Integer
 
     # The record's string, from the table's +storage+, in UTF-8.
     def string: (Bytes storage) -> String
@@ -40,7 +43,5 @@ module Fount
     private def raw: (Bytes storage) -> String
 
     private def locale: () -> NameLocale
-
-    private def id: () -> Integer
   end
 end

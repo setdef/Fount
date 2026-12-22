@@ -17,10 +17,9 @@ module Fount
 
     def readable? = locale.readable?
 
-    def rank(ids) =
-      # Strings of the first ID come before those of the others, and a
-      # string of an ID not among them after them all.
-      [ids.index(id) || ids.size, locale.rank]
+    def rank = locale.rank
+
+    def id = bytes.uint16_at(6)
 
     def string(storage) = locale.decode(raw(storage))
 
@@ -29,8 +28,6 @@ module Fount
     private def locale =
       # A record starts with its platform, its encoding, and its language.
       NameLocale.new(bytes)
-
-    private def id = bytes.uint16_at(6)
   end
   private_constant :NameRecord
 end

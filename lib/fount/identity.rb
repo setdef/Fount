@@ -5,7 +5,7 @@
 
 module Fount
   class Identity < Data.define(:tables)
-    def names = FaceNames.new(NameTable.new(tables["name"]))
+    def names = FaceNames.of(NameTable.new(tables["name"]))
 
     def weight = os2_table&.weight || header.weight
 

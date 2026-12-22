@@ -15,10 +15,11 @@ module Fount
     # The table's bytes.
     attr_reader bytes: Bytes
 
-    # Each string of the name +ids+ in an encoding the gem reads, those of
-    # the first ID first, and of each, in the order of NameLocale#rank.
-    # Strings that rank alike come in the order of the table's records.
-    def strings: (*Integer ids) -> Array[String]
+    # The strings of each of the name +ids+ in an encoding the gem reads,
+    # by ID, each ID's in the order of NameLocale#rank. Strings that rank
+    # alike come in the order of the table's records. An ID without such a
+    # string has no key.
+    def strings: (*Integer ids) -> Hash[Integer, Array[String]]
 
     private def ranked: (Array[Integer] ids) -> Array[NameRecord]
 
