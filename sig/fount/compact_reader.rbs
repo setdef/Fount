@@ -30,7 +30,7 @@ module Fount
 
     private def step: (Integer first, OperandStack stack) { (Integer operator) -> void } -> void
 
-    private def number: (Integer first) -> (Integer | Float)
+    private def number: (Integer first) -> Integer
 
     private def operator: (Integer first) -> Integer
   end

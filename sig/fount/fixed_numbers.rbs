@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The numbers of a charstring, each counted in 65,536ths, so that a number
+  # with a fraction is a whole number of them.
+  #
+  # Private to Fount: a caller can't name it.
+  module FixedNumbers
+    # The number 1.
+    ONE: Integer
+
+    # The forms of number that a dictionary has too, by first byte.
+    WHOLE: Hash[Integer, number_form]
+
+    # The form of number that each first byte says.
+    FORMS: Hash[Integer, number_form]
+  end
+end

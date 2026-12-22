@@ -4,7 +4,7 @@
 module Fount
   # What reads a number of a dictionary or a charstring, whose first byte is
   # +first+, and whose other bytes are at +cursor+.
-  type number_form = ^(Integer first, Cursor cursor) -> (Integer | Float)
+  type number_form = ^(Integer first, Cursor cursor) -> Integer
 
   # The forms of number that both a dictionary and a charstring have. A
   # number's first byte says which form it is in.

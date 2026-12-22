@@ -13,6 +13,8 @@ module Fount
 
     def push(operand) = (@operands.size < LIMIT) ? @operands.push(operand) : raise(Malformed, "a program has more than #{LIMIT} operands at once")
 
+    def pop = @operands.pop || raise(Malformed, "a program lacks an operand")
+
     def take = @operands.shift(@operands.size)
   end
   private_constant :OperandStack

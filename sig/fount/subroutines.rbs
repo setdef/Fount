@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The subroutines of a font, or of one of its font dictionaries, by the
+  # numbers that charstrings call them by.
+  #
+  # Private to Fount: a caller can't name it.
+  class Subroutines < Data
+    # The subroutines whose code is in +index+.
+    def self.new: (ObjectIndex index) -> instance
+
+    def initialize: (ObjectIndex index) -> void
+
+    # The index of the subroutines' code.
+    attr_reader index: ObjectIndex
+
+    # The code of the subroutine that charstrings call by +number+, or
+    # Malformed when there is no such subroutine.
+    def []: (Integer number) -> String
+
+    private def bias: () -> Integer
+  end
+end

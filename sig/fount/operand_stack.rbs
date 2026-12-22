@@ -7,7 +7,7 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class OperandStack
-    @operands: Array[Integer | Float]
+    @operands: Array[Integer]
 
     # The most operands there may be at once.
     LIMIT: Integer
@@ -16,10 +16,13 @@ module Fount
     def initialize: () -> void
 
     # Puts +operand+ last, or raises Malformed when the stack is full.
-    def push: (Integer | Float operand) -> Array[Integer | Float]
+    def push: (Integer operand) -> Array[Integer]
+
+    # Takes the last operand off, or raises Malformed when there is none.
+    def pop: () -> Integer
 
     # Every operand, from the first to the last, which leaves the stack
     # empty.
-    def take: () -> Array[Integer | Float]
+    def take: () -> Array[Integer]
   end
 end

@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The run of one piece of a glyph's program: its charstring, or a subroutine
+  # that it calls.
+  #
+  # Private to Fount: a caller can't name it.
+  class CodeRun < Data
+    # What the run does at each operator that doesn't draw.
+    CONTROLS: Hash[Integer, Symbol]
+
+    # The run of the code at +cursor+ as a piece of +program+.
+    def self.new: (GlyphProgram program, Cursor cursor) -> instance
+
+    def initialize: (GlyphProgram program, Cursor cursor) -> void
+
+    # The program that the code is a piece of.
+    attr_reader program: GlyphProgram
+
+    # Where the run is in the code.
+    attr_reader cursor: Cursor
+
+    # Does what each operator says, up to the end of the code, or until it
+    # leaves.
+    def steps: () -> void
+
+    private def step: (Integer operator) -> void
+
+    private def drawing: () -> GlyphDrawing
+
+    private def hint: () -> void
+
+    private def skip_mask: () -> void
+
+    private def call_local: () -> void
+
+    private def call_global: () -> void
+
+    private def leave: () -> void
+
+    private def finish: () -> void
+  end
+end

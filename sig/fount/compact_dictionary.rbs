@@ -17,15 +17,15 @@ module Fount
     def self.read: (String code) -> CompactDictionary
 
     # The entries that +reader+ reads, through +stack+.
-    def self.entries: (CompactReader reader, OperandStack stack) -> Hash[Integer, Array[Integer | Float]]
+    def self.entries: (CompactReader reader, OperandStack stack) -> Hash[Integer, Array[Integer]]
 
     # The dictionary of +entries+: operands by their operator.
-    def self.new: (Hash[Integer, Array[Integer | Float]] entries) -> instance
+    def self.new: (Hash[Integer, Array[Integer]] entries) -> instance
 
-    def initialize: (Hash[Integer, Array[Integer | Float]] entries) -> void
+    def initialize: (Hash[Integer, Array[Integer]] entries) -> void
 
     # The operands of each entry, by its operator.
-    attr_reader entries: Hash[Integer, Array[Integer | Float]]
+    attr_reader entries: Hash[Integer, Array[Integer]]
 
     # Whether there is an entry for +operator+.
     def key?: (Integer operator) -> bool

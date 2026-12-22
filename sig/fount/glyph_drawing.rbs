@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # What a glyph's program has made so far: the operands that no operator has
+  # taken yet, its contours, and how many stem hints it has declared. Fount doesn't fit outlines to pixels, so it counts
+  # the hints only to know how long their masks are.
+  #
+  # Private to Fount: a caller can't name it.
+  class GlyphDrawing
+    @pen: Pen
+
+    @hints: Integer
+
+    # The operands that no operator has taken yet.
+    attr_reader stack: OperandStack
+
+    # A drawing without operands, contours, or hints.
+    def initialize: () -> void
+
+    # Draws what +operator+ says with every operand, or raises Malformed for
+    # an operator that doesn't draw.
+    def draw: (Integer operator) -> void
+
+    # Declares the stem hints that the operands give.
+    def hint: () -> void
+
+    # How many bytes a mask of the hints declared so far takes up.
+    def mask_width: () -> Integer
+
+    # The contours, as Pen#contours gives them.
+    def contours: () -> Array[Array[stroke]]
+  end
+end

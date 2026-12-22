@@ -27,5 +27,8 @@ module Fount
 
     # The next +count+ bytes, or Malformed when there are fewer.
     def take: (Integer count) -> String
+
+    # Moves past the last byte.
+    def finish: () -> void
   end
 end

@@ -25,6 +25,8 @@ module Fount
       @at += count
       taken
     end
+
+    def finish = @at = @code.bytesize
   end
   private_constant :Cursor
 end
