@@ -13,6 +13,8 @@ module Fount
 
     def self.of(width) = new(WIDTHS.fetch(width))
 
+    def self.keyword(width_class) = WIDTHS.invert.fetch(width_class.clamp(1, WIDTHS.size))
+
     private def rank(listing) =
       # CSS Fonts 4 orders the widths to try. For a width up to normal, they
       # are narrower widths and then wider ones, and for a wider width, wider

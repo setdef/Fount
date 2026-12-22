@@ -15,6 +15,10 @@ module Fount
     # The order for +width+, one of WIDTHS. Raises KeyError for any other.
     def self.of: (Symbol width) -> WidthOrder
 
+    # The one of WIDTHS for +width_class+, or for the nearest class that has
+    # one.
+    def self.keyword: (Integer width_class) -> Symbol
+
     # The order for the width class +width+.
     def self.new: (Integer width) -> instance
 

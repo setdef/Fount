@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fount::Face#outline` and `Fount::Font#outline` give the outline of a character's glyph, in design units or at the font's size, as a `Fount::Outline` of contours. `Fount::Contour#points` are the points the font file records, and `Fount::Contour#segments` are the lines and curves they make. They read TrueType outlines.
 - `Fount::Unsupported` is raised for the outline of a face without TrueType outlines, such as one in CFF outlines.
 - `Fount::Library#face` takes `width:`, one of CSS's keywords from `:ultra_condensed` to `:ultra_expanded`, and matches it before the style and the weight, as CSS Fonts 4's font matching does: `library.face("Papyrus", width: :condensed)` gives Papyrus Condensed on macOS.
+- `Fount::Face#width` gives a face's width as one of the keywords that `Fount::Library#face` takes, such as `:condensed`, so you can tell whether you got the width you asked for.
 
 - `Fount::Face#outline` and `Fount::Font#outline` read CFF outlines too, such as those of Hiragino Sans on macOS. Their curves are cubic, with two control points each, and their `Fount::Outline#fill_rule` is `:even_odd`.
 

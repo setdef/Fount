@@ -75,6 +75,16 @@ class FaceTest < Minitest::Test
 
   def test_a_faces_weight_is_its_weight_class = assert_equal 600, face(DEMI).weight
 
+  def test_a_faces_width_is_the_keyword_for_its_width_class
+    keywords = %i[ultra_condensed extra_condensed condensed semi_condensed normal semi_expanded expanded extra_expanded ultra_expanded]
+
+    assert_equal(keywords, (1..9).map { face(Foundry.new(width: it)).width })
+  end
+
+  def test_a_width_class_without_a_keyword_gives_the_nearest_keyword = assert_equal %i[ultra_condensed ultra_expanded ultra_expanded], [0, 10, 0xFFFF].map { face(Foundry.new(width: it)).width }
+
+  def test_a_face_without_an_os2_table_is_of_normal_width = assert_equal :normal, unmeasured(Foundry.new).width
+
   def test_a_face_is_upright_by_default = refute_predicate face, :italic?
 
   def test_a_face_is_italic_when_its_selection_says_so = assert_predicate face(Foundry.new(fs_selection: 0x0001)), :italic?

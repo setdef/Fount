@@ -83,6 +83,13 @@ module Fount
     # takes names in, and from that name's first such word.
     def weight: () -> Integer
 
+    # The face's width, as one of the keywords that Library#face takes, from
+    # :ultra_condensed to :ultra_expanded. Each stands for a width class of
+    # the face's OS/2 table, from 1 to 9, as Library#face lists them. A class
+    # below 1 gives :ultra_condensed, and one above 9 gives :ultra_expanded.
+    # A face without an OS/2 table is :normal.
+    def width: () -> Symbol
+
     # Whether the face is italic or oblique: its OS/2 table or its font
     # header says so, its italic angle isn't 0, or one of its style names
     # has the word Italic, Oblique, Inclined, or Slanted. The style names

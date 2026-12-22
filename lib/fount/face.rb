@@ -25,6 +25,8 @@ module Fount
 
     def weight = identity.weight
 
+    def width = WidthOrder.keyword(identity.width)
+
     def italic? = identity.italic?
 
     private def compositor = Compositor.new(tables, kerning)
