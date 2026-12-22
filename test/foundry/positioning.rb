@@ -123,3 +123,16 @@ class SingleAdjustment < Data.define(:subtable)
 
   def cast(codes) = subtable.cast(codes)
 end
+
+# A glyph positioning table whose features, and whose lookups, can be in the
+# same place or overlap. Latin's default language system has a kerning feature
+# at each of the offsets +features+ from the feature list's start, +feature_list+
+# is what follows the list's records, and so for the +lookups+ and the
+# +lookup_list+.
+class SharedPositioning < Data.define(:features, :feature_list, :lookups, :lookup_list)
+  def cast(_codes)
+    scripts = [1, "latn", 8, 4, 0, 0, 0xFFFF, features.size, *(0...(features.size))].pack("na4n*")
+    listed = [features.size, *features.flat_map { ["kern", it] }].pack("n#{'a4n' * features.size}") + feature_list
+    [1, 0, 10, 10 + scripts.bytesize, 10 + scripts.bytesize + listed.bytesize].pack("n5") + scripts + listed + [lookups.size, *lookups].pack("n*") + lookup_list
+  end
+end

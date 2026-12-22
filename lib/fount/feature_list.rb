@@ -5,11 +5,13 @@
 
 module Fount
   class FeatureList < Data.define(:bytes)
-    def lookups(features) = features.flat_map { lookups_of(it) }.uniq.sort
+    def lookups(features) = lists(features).flat_map(&:numbers).uniq.sort
 
     def tagged(features, tag) = features.select { list.tag_at(it) == tag }
 
-    private def lookups_of(feature) = list.table_at(feature).then { it.uint16s_at(4, it.uint16_at(2)) }
+    private def lists(features) = NumberList.distinct(features.map { lookups_of(it) }, bytes)
+
+    private def lookups_of(feature) = NumberList.new(list.table_at(feature), 2)
 
     private def list = TaggedList.new(bytes)
   end

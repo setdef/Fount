@@ -15,13 +15,15 @@ module Fount
     attr_reader bytes: Bytes
 
     # The indices of the lookups of +features+, each once, in the order
-    # of the lookup list.
+    # of the lookup list. Raises Malformed as NumberList.distinct does.
     def lookups: (Array[Integer] features) -> Array[Integer]
 
     # Those of +features+ tagged +tag+.
     def tagged: (Array[Integer] features, String tag) -> Array[Integer]
 
-    private def lookups_of: (Integer feature) -> Array[Integer]
+    private def lists: (Array[Integer] features) -> Array[NumberList]
+
+    private def lookups_of: (Integer feature) -> NumberList
 
     private def list: () -> TaggedList
   end

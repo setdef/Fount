@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A font collection whose faces share their tables no longer makes Fount read them again, and keep another copy, for each face, so a crafted collection of 133 KB can't keep `Fount::Library#face` busy for 40 seconds or use up 550 MB of your program's memory. A file whose tables overlap so much that they add up to more than twice its size is malformed: the library passes it over, and `Fount::FontFile#faces` or the methods of its faces raise `Fount::Malformed`.
 - `Fount::Font#width` raises `Fount::Malformed` for a kerning table that has a subtable of 0 bytes, or of fewer than its header takes up, before another. It raised `SystemStackError`, which a program that rescues `StandardError` doesn't rescue, so a crafted file of a few hundred bytes could end your program. A long run of sound subtables raised it too, and is read now.
+- Kerning features of a font's `GPOS` table that have their lookups in common no longer make `Fount::Font#width` list those lookups again for each feature, so a crafted file of 32 KB can't use up 80 MB of your program's memory. A table whose features' lists of lookups overlap, and are longer together than the table, is malformed, and `width` raises `Fount::Malformed`.
 
 ## [0.4.0] - 2026-12-22
 

@@ -99,6 +99,10 @@ class PositioningTest < Minitest::Test
 
   def test_text_of_no_script_kerns_by_the_default_script = assert_in_delta 97.0, kerned(Positioning.new(scripts: { "DFLT" => [0] }, lookups: [[GlyphPairs.new(pairs: { "  " => -30 })]])).width("  ")
 
+  # Each list says that it has 100 numbers, and starts 2 bytes after the one
+  # before it.
+  def test_features_whose_lookups_overlap_are_malformed = assert_raises(Fount::Malformed) { kerned(SharedPositioning.new(features: Array.new(50) { 302 + (2 * it) }, feature_list: [100].pack("n") * 200, lookups: [204] * 101, lookup_list: "\0" * 6)).width("AV") }
+
   def test_the_kerning_table_doesnt_kern_a_face_whose_positioning_kerns = assert_in_delta 97.0, kerned(Positioning.new(lookups: [AV]), kern: [{ "AV" => -50 }]).width("AV")
 
   def test_the_kerning_table_kerns_a_face_whose_positioning_doesnt = assert_in_delta 95.0, kerned(Positioning.new(features: [["mark", [0]]], lookups: [AV]), kern: [{ "AV" => -50 }]).width("AV")

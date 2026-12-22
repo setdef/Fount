@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # What a table that is one of many, such as a feature's or a lookup's,
+  # says of itself, so that tables many records share can be read once.
+  interface _Listed
+    # Where the table starts.
+    def start: () -> Integer
+
+    # How many bytes its list takes up.
+    def size: () -> Integer
+  end
+
+  # A list in a glyph positioning table: a 16-bit count, and that many
+  # 16-bit numbers, which are indices or offsets.
+  #
+  # Private to Fount: a caller can't name it.
+  class NumberList < Data
+    # Those of +lists+ that start in different places of the table +table+,
+    # each once. Raises Malformed when they are longer than the table
+    # together, as only lists that overlap can be.
+    def self.distinct: [T < _Listed] (Array[T] lists, Bytes table) -> Array[T]
+
+    # +lists+, or Malformed when they are longer than +size+ together.
+    private def self.within: [T < _Listed] (Array[T] lists, Integer size) -> Array[T]
+
+    # The list whose count is at +offset+ of the table +bytes+.
+    def self.new: (Bytes bytes, Integer offset) -> instance
+
+    def initialize: (Bytes bytes, Integer offset) -> void
+
+    # The bytes of the table the list is in, from the table's start.
+    attr_reader bytes: Bytes
+
+    # Where in the table the list's count is.
+    attr_reader offset: Integer
+
+    # Where the table that the list is in starts.
+    def start: () -> Integer
+
+    # How many bytes the list takes up, its count included.
+    def size: () -> Integer
+
+    # The list's numbers.
+    def numbers: () -> Array[Integer]
+
+    private def count: () -> Integer
+  end
+end

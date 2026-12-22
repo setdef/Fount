@@ -16,7 +16,7 @@ module Fount
 
     private def required = bytes.uint16_at(2)
 
-    private def others = bytes.uint16s_at(6, bytes.uint16_at(4))
+    private def others = NumberList.new(bytes, 4).numbers
   end
   private_constant :LanguageSystem
 end
