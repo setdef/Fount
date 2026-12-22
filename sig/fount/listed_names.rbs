@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # What a Listing keeps of a face's names: those a request can find the
+  # face by, and those that choose among faces that match a request equally
+  # well.
+  #
+  # Private to Fount: a caller can't name it.
+  class ListedNames < Data
+    # What a Listing keeps of +names+.
+    def self.of: (FaceNames names) -> ListedNames
+
+    # The names of a face in the families +families+, in the families of
+    # four styles +linked_families+, and of a basic style when
+    # +basic_style+.
+    def self.new: (Array[String] families, Array[String] linked_families, bool basic_style) -> instance
+
+    def initialize: (Array[String] families, Array[String] linked_families, bool basic_style) -> void
+
+    # The names of the face's family.
+    attr_reader families: Array[String]
+
+    # The names of the face's family of four styles, name ID 1.
+    attr_reader linked_families: Array[String]
+
+    # Whether the face's style is a basic one, as FaceNames#basic_style?
+    # says.
+    attr_reader basic_style: bool
+
+    # Whether +name+, in any case, is one of #families.
+    def family?: (String name) -> bool
+
+    # Where the face comes among faces that match a request for the family
+    # +name+ equally well: a lower rank comes first. A face with +name+
+    # among its #linked_families comes before one without, and then a face
+    # of a basic style before one of another.
+    def rank: (String name) -> [Integer, Integer]
+
+    private def linked_family?: (String name) -> bool
+  end
+end

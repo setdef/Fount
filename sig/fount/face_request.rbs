@@ -30,6 +30,8 @@ module Fount
 
     private def choice: (Array[Listing] named) -> Listing?
 
+    private def order: (Listing listing) -> [[Integer, Integer], [Integer, Integer]]
+
     private def narrowed: (Array[Listing] named) -> Array[Listing]
 
     private def styled: (Array[Listing] named) -> Array[Listing]

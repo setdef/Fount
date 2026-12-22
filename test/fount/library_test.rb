@@ -235,5 +235,42 @@ class LibraryTest < Minitest::Test
     assert_equal 700, library.face("Proof Sans").weight
   end
 
+  # The place, from 0, of the face chosen for Proof Sans among the faces that
+  # each of +traits+ describes, told apart by their cap heights.
+  def place_chosen(*traits)
+    faces(*traits.map.with_index { |each, place| each.merge(cap_height: 100 * (place + 1)) })
+    (library.face("Proof Sans").at(10).cap_height - 1).to_i
+  end
+
+  # A face of a typographic family of Proof Sans, of the family +family+, and
+  # the style +style+, as Avenir Book's names are.
+  def typographic(family, style) = { names: { 1 => family, 2 => style, 16 => "Proof Sans" } }
+
+  def test_a_face_whose_family_is_the_one_asked_for_comes_before_one_of_the_typographic_family_alone = assert_equal 1, place_chosen(typographic("Proof Sans Book", "Regular"), typographic("Proof Sans", "Regular"))
+
+  # A font file can name a Bold face's family with its weight for Windows,
+  # and without it for the Macintosh.
+  def test_any_of_a_faces_family_names_can_be_the_one_asked_for = assert_equal 1, place_chosen(typographic("Proof Sans Book", "Regular"), typographic("Proof Sans Bold", "Regular").merge(mac_names: { 1 => "Proof Sans" }))
+
+  def test_a_family_name_in_another_language_can_be_the_one_asked_for
+    faces({ names: { 1 => "Proof Sans Book", 16 => "Proof Sans" }, cap_height: 100 }, { names: { 1 => "Proof Sans Heavy", [1, 0x404] => "Proof Sans", 16 => "Proof Sans" }, cap_height: 200 })
+
+    assert_in_delta 2.0, library.face("proof SANS").at(10).cap_height
+  end
+
+  def test_a_face_of_each_basic_style_comes_before_one_of_another_style = ["Regular", "Italic", "Oblique", "Bold", "Bold Italic", "Bold Oblique", "regular"].each { assert_equal 1, place_chosen(typographic("Proof Sans", "Light"), typographic("Proof Sans", it)), it }
+
+  def test_any_of_a_faces_style_names_can_be_a_basic_style = assert_equal 1, place_chosen(typographic("Proof Sans", "Light"), typographic("Proof Sans", "Roman").merge(mac_names: { 2 => "Regular" }))
+
+  def test_the_family_name_is_preferred_before_the_basic_style = assert_equal 1, place_chosen(typographic("Proof Sans Book", "Regular"), typographic("Proof Sans", "Light"))
+
+  def test_the_weight_is_matched_before_the_family_name
+    faces(typographic("Proof Sans Book", "Regular"), typographic("Proof Sans", "Bold").merge(weight: 700))
+
+    assert_equal [400, false], chosen(400)
+  end
+
+  def test_faces_alike_in_their_names_are_chosen_in_the_order_they_are_read = assert_equal 0, place_chosen(typographic("Proof Sans", "Regular"), typographic("Proof Sans", "Regular"))
+
   def test_a_library_looks_in_the_standard_directories_unless_told_otherwise = assert_equal Fount.const_get(:FontDirectories).standard.all, Fount::Library.new.directories
 end

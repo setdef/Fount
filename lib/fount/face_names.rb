@@ -12,6 +12,10 @@ module Fount
 
     STYLE = [17, 2].freeze
 
+    # The subfamilies, name ID 2, of the four styles that the OpenType
+    # specification links into one family, in either of its words for them.
+    BASIC_STYLES = ["regular", "italic", "oblique", "bold", "bold italic", "bold oblique"].freeze
+
     def family = table.strings(*FAMILY).first.to_s
 
     def style = table.strings(*STYLE).first.to_s
@@ -19,6 +23,10 @@ module Fount
     def families = table.strings(*FAMILY).uniq
 
     def family?(name) = families.any? { it.casecmp?(name) }
+
+    def linked_families = table.strings(1).uniq
+
+    def basic_style? = table.strings(2).any? { BASIC_STYLES.include?(it.downcase) }
   end
   private_constant :FaceNames
 end

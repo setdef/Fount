@@ -31,7 +31,18 @@ module Fount
     # 3. by weight: to those whose weight comes first in the order CSS
     #    tries weights.
     #
-    # Of faces alike in all three, the one in an earlier directory. Gives the same Face each time it finds the same one.
+    # Of faces alike in all three, it prefers, in this order:
+    #
+    # 1. a face whose family name, name ID 1, is +family+, over one that
+    #    only its typographic family, name ID 16, puts in it;
+    # 2. a face whose style name, name ID 2, is Regular, Italic, Oblique,
+    #    Bold, Bold Italic, or Bold Oblique;
+    # 3. a face in an earlier directory, and in one directory the face it
+    #    reads first.
+    #
+    # A face with several names of an ID, for different platforms and
+    # languages, meets the first or second preference when any of them does,
+    # in any case. Gives the same Face each time it finds the same one.
     # Raises KeyError when no face of the family is in the directories.
     def face: (String family, ?weight: Integer, ?style: Symbol) -> Face
 

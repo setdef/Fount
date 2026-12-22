@@ -10,7 +10,9 @@ module Fount
 
     def among(listings) = choice(named(listings)) || raise(KeyError, "no face of the family #{family}")
 
-    private def choice(named) = narrowed(named).min_by { WeightOrder.new(weight).rank(it.weight) }
+    private def choice(named) = narrowed(named).min_by { order(it) }
+
+    private def order(listing) = [WeightOrder.new(weight).rank(listing.weight), listing.name_rank(family)]
 
     private def narrowed(named) =
       # CSS Fonts 4 narrows a family by width, then to the faces of the style

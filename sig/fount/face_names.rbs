@@ -14,6 +14,9 @@ module Fount
     # order in which the gem reads them.
     STYLE: Array[Integer]
 
+    # The name ID 2 strings of the four basic styles, in lowercase.
+    BASIC_STYLES: Array[String]
+
     # The names in the naming table +table+.
     def self.new: (NameTable table) -> instance
 
@@ -36,5 +39,13 @@ module Fount
 
     # Whether any of #families is +name+, in any case.
     def family?: (String name) -> bool
+
+    # Each name of the face's family of four styles, name ID 1, in every
+    # language and encoding the gem reads.
+    def linked_families: () -> Array[String]
+
+    # Whether any of the face's subfamily names, name ID 2, is in
+    # BASIC_STYLES, in any case.
+    def basic_style?: () -> bool
   end
 end
