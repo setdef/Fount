@@ -23,13 +23,9 @@ module Fount
 
     # The listings of +listings+ whose width, style, and weight come closest
     # to the traits, in the order they're in. Raises KeyError for a style
-    # STYLES lacks, unless +listings+ is empty.
+    # STYLES lacks.
     def closest: (Array[Listing] listings) -> Array[Listing]
 
-    private def styled: (Array[Listing] listings) -> Array[Listing]
-
-    private def of_style: (Array[Listing] listings) -> Array[Listing]
-
-    private def italic?: () -> bool
+    private def orders: () -> Array[Narrowing | singleton(NormalWidth)]
   end
 end

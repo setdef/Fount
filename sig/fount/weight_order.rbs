@@ -7,6 +7,8 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class WeightOrder < Data
+    include Narrowing
+
     # The order for +weight+.
     def self.new: (Integer weight) -> instance
 
@@ -15,12 +17,8 @@ module Fount
     # The weight asked for.
     attr_reader weight: Integer
 
-    # The listings of +listings+ of the weight that comes first in the order.
-    def closest: (Array[Listing] listings) -> Array[Listing]
-
-    # Where +candidate+, a weight, comes in the order: a lower rank comes
-    # first.
-    private def rank: (Integer candidate) -> [Integer, Integer]
+    # Where +listing+'s weight comes in the order: a lower rank comes first.
+    private def rank: (Listing listing) -> [Integer, Integer]
 
     private def tier: (Integer candidate) -> Integer
 

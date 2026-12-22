@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The order in which CSS Fonts 4's font matching tries upright and italic
+  # faces.
+  #
+  # Private to Fount: a caller can't name it.
+  class StyleOrder < Data
+    include Narrowing
+
+    # The order for an italic face, when +italic+, or an upright one.
+    def self.new: (bool italic) -> instance
+
+    def initialize: (bool italic) -> void
+
+    # Whether an italic face is asked for.
+    attr_reader italic: bool
+
+    private def rank: (Listing listing) -> Integer
+  end
+end

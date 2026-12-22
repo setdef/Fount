@@ -10,16 +10,12 @@ module Fount
 
     def initialize(weight: 400, style: :normal) = super
 
-    def closest(listings) =
-      # CSS Fonts 4 narrows a family by width, then to the faces of the style
-      # asked for, when it has any, and only then by weight.
-      WeightOrder.new(weight).closest(styled(NormalWidth.closest(listings)))
+    def closest(listings) = orders.reduce(listings) { |remaining, order| order.closest(remaining) }
 
-    private def styled(listings) = of_style(listings).then { it.empty? ? listings : it }
-
-    private def of_style(listings) = listings.select { it.italic == italic? }
-
-    private def italic? = STYLES.fetch(style)
+    private def orders =
+      # CSS Fonts 4 narrows a family by width, then by style, and only then
+      # by weight.
+      [NormalWidth, StyleOrder.new(STYLES.fetch(style)), WeightOrder.new(weight)]
   end
   private_constant :FaceTraits
 end

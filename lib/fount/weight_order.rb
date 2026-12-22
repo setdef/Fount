@@ -5,18 +5,15 @@
 
 module Fount
   class WeightOrder < Data.define(:weight)
-    def closest(listings)
-      nearest = listings.map(&:weight).min_by { rank(it) }
-      listings.select { it.weight == nearest }
-    end
+    include Narrowing
 
-    private def rank(candidate) =
+    private def rank(listing) =
       # CSS Fonts 4 orders the weights to try. For a weight from 400 to 500,
       # they are heavier weights up to 500, then lighter ones, then those
       # heavier than 500; for a lighter weight, lighter weights and then
       # heavier ones; and for a heavier weight, heavier weights and then
       # lighter ones. Nearer weights come first in each group.
-      [tier(candidate), (candidate - weight).abs]
+      listing.weight.then { [tier(it), (it - weight).abs] }
 
     private def tier(candidate) = tiers.index { it.cover?(candidate) } || tiers.size
 
