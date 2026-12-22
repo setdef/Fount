@@ -21,7 +21,10 @@ module Fount
 
     def tag(offset) = read("a4", offset, 4)
 
-    def from(offset) = with(start: start + offset)
+    def from(offset) =
+      # Not Data#with, which takes several times as long, and a part is made
+      # for every record the gem reads.
+      Bytes.new(data, start + offset)
 
     def size = data.bytesize - start
 

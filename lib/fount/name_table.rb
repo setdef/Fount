@@ -12,9 +12,17 @@ module Fount
       # the table ranks it too.
       named(ids).sort_by.with_index { |record, place| [record.rank(ids), place] }
 
-    private def named(ids) = records.select { it.readable?(ids) }
+    private def named(ids) = records(ids).select(&:readable?)
 
-    private def records = Array.new(bytes.uint16_at(2)) { NameRecord.at(bytes, it) }
+    private def records(ids) =
+      # Only the records of those IDs are made, since a face has hundreds of
+      # others, and listing the faces of a system's fonts reads each face's
+      # names.
+      places(ids).map { NameRecord.at(bytes, it) }
+
+    private def places(ids) = (0...count).select { ids.include?(NameRecord.id_at(bytes, it)) }
+
+    private def count = bytes.uint16_at(2)
 
     private def storage = bytes.table(4)
   end

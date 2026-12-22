@@ -7,9 +7,15 @@ module Fount
   class NameRecord < Data.define(:bytes)
     SIZE = 12
 
-    def self.at(table, index) = new(table.from(6 + (SIZE * index)))
+    def self.at(table, index) = new(table.from(offset(index)))
 
-    def readable?(ids) = ids.include?(id) && locale.readable?
+    def self.id_at(table, index) = table.uint16_at(offset(index) + 6)
+
+    def self.offset(index) = 6 + (SIZE * index)
+
+    private_class_method :offset
+
+    def readable? = locale.readable?
 
     def rank(ids) =
       # Strings of the first ID come before those of the others, and a

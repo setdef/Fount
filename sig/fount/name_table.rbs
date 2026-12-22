@@ -24,7 +24,11 @@ module Fount
 
     private def named: (Array[Integer] ids) -> Array[NameRecord]
 
-    private def records: () -> Array[NameRecord]
+    private def records: (Array[Integer] ids) -> Array[NameRecord]
+
+    private def places: (Array[Integer] ids) -> Array[Integer]
+
+    private def count: () -> Integer
 
     private def storage: () -> Bytes
   end

@@ -13,6 +13,12 @@ module Fount
     # The record at +index+ of the naming table +table+.
     def self.at: (Bytes table, Integer index) -> NameRecord
 
+    # The name ID of the record at +index+ of the naming table +table+.
+    def self.id_at: (Bytes table, Integer index) -> Integer
+
+    # Where the record at +index+ starts in its table.
+    private def self.offset: (Integer index) -> Integer
+
     # The record whose bytes are +bytes+.
     def self.new: (Bytes bytes) -> instance
 
@@ -21,9 +27,8 @@ module Fount
     # The record's bytes.
     attr_reader bytes: Bytes
 
-    # Whether the record is of one of the name +ids+, in a locale the gem
-    # reads.
-    def readable?: (Array[Integer] ids) -> bool
+    # Whether the record is in a locale the gem reads.
+    def readable?: () -> bool
 
     # Where the record comes among those of +ids+: by where its ID comes
     # in +ids+, and then by its locale's NameLocale#rank.
