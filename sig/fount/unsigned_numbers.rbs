@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # Unsigned numbers of the same width, one after another, such as the
+  # offsets in an ObjectIndex.
+  #
+  # Private to Fount: a caller can't name it.
+  class UnsignedNumbers < Data
+    # The numbers of +width+ bytes each that +bytes+ start with.
+    def self.new: (Bytes bytes, Integer width) -> instance
+
+    def initialize: (Bytes bytes, Integer width) -> void
+
+    # The numbers' bytes.
+    attr_reader bytes: Bytes
+
+    # How many bytes each number takes up.
+    attr_reader width: Integer
+
+    # The number at +index+, or Malformed when the bytes end before it does.
+    def []: (Integer index) -> Integer
+
+    # How much more the number after the one at +index+ is than that one.
+    def gap: (Integer index) -> Integer
+
+    private def packed: (Integer index) -> String
+  end
+end

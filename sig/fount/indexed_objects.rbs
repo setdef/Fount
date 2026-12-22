@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The objects of an ObjectIndex, each found by its offset.
+  #
+  # Private to Fount: a caller can't name it.
+  class IndexedObjects < Data
+    # The widths an offset may have, in bytes.
+    OFFSET_WIDTHS: Range[Integer]
+
+    # The +count+ objects that +bytes+ hold, after the width of an offset
+    # and the offsets.
+    def self.new: (Bytes bytes, Integer count) -> instance
+
+    def initialize: (Bytes bytes, Integer count) -> void
+
+    # The bytes of the index after its count.
+    attr_reader bytes: Bytes
+
+    # How many objects there are.
+    attr_reader count: Integer
+
+    # The bytes of the object at +number+, or Malformed when it ends before
+    # it starts or past the end of the font.
+    def []: (Integer number) -> String
+
+    # Where in #bytes the last object ends.
+    def finish: () -> Integer
+
+    private def length: (Integer number) -> Integer
+
+    private def start: (Integer number) -> Integer
+
+    private def last_byte: () -> Integer
+
+    private def offsets: () -> UnsignedNumbers
+
+    private def offset_width: () -> Integer
+
+    private def stated_width: () -> Integer
+  end
+end

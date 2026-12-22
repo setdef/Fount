@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # An array of objects of any length, which the specifications of the
+  # compact font format call an INDEX: a count of the objects, the offset of
+  # each, and then the objects.
+  #
+  # Private to Fount: a caller can't name it.
+  class ObjectIndex < Data
+    # The index that +bytes+ start with, whose count takes up +count_width+
+    # bytes: 2 in a 'CFF ' table, and 4 in a 'CFF2' table.
+    def self.new: (Bytes bytes, Integer count_width) -> instance
+
+    def initialize: (Bytes bytes, Integer count_width) -> void
+
+    # The index's bytes, and those after it.
+    attr_reader bytes: Bytes
+
+    # How many bytes the count takes up.
+    attr_reader count_width: Integer
+
+    # The bytes of the object at +number+, from 0, or Malformed when the
+    # index has no such object.
+    def []: (Integer number) -> String
+
+    # How many objects there are.
+    def count: () -> Integer
+
+    # The index that starts where this one ends.
+    def following: () -> ObjectIndex
+
+    private def holds?: (Integer number) -> bool
+
+    private def objects: () -> IndexedObjects
+
+    private def body: () -> Bytes
+  end
+end
