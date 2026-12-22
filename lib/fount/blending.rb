@@ -7,13 +7,15 @@ module Fount
   class Blending
     OPERATORS = { 15 => :select, 16 => :blend }.freeze
 
-    def self.on(stack, shared) = { OPERATORS.keys => new(stack, VariationStore.of(shared.font), shared.variation) }
+    def self.on(stack, shared) = new(stack, VariationStore.of(shared.font), shared.variation).by_operator
 
     def initialize(stack, store, index)
       @stack = stack
       @store = store
       @index = index
     end
+
+    def by_operator = OPERATORS.transform_values { self }
 
     def perform(operator) = __send__(OPERATORS.fetch(operator))
 

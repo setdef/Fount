@@ -5,8 +5,6 @@
 
 module Fount
   class Performers < Data.define(:drawing, :others)
-    def self.of(drawing, others) = new(drawing, others.flat_map { |operators, performer| operators.map { [it, performer] } }.to_h)
-
     def perform(operator) = others.fetch(operator, drawing).perform(operator)
   end
   private_constant :Performers

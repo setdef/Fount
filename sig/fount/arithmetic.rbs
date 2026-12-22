@@ -4,6 +4,9 @@
 module Fount
   # What does some of the operators of a glyph's program.
   interface _Performer
+    # This performer, by the number of each operator it does.
+    def by_operator: () -> Hash[Integer, _Performer]
+
     # Does what +operator+ says, or raises Malformed when it can't.
     def perform: (Integer operator) -> void
   end
@@ -22,9 +25,6 @@ module Fount
     # and, or, add, sub, div, eq, and mul.
     ON_TWO: Hash[Integer, ^(Integer first, Integer second) -> Integer]
 
-    # All of those operators.
-    OPERATORS: Array[Integer]
-
     # Arithmetic on the operands of +stack+.
     def self.new: (OperandStack stack) -> instance
 
@@ -32,6 +32,9 @@ module Fount
 
     # The operands.
     attr_reader stack: OperandStack
+
+    # This performer, by the number of each of those operators.
+    def by_operator: () -> Hash[Integer, _Performer]
 
     # Puts what +operator+ makes of the last operands in their place, or raises
     # Malformed when there are too few, or no number of 32 bits is the result.

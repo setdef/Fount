@@ -141,7 +141,7 @@ class GlyphProgramTest < Minitest::Test
   private def points(program, local: [], global: []) = program({ local: subroutines(local), global: subroutines(global) }, Fount.const_get(:RunLimit).new).contours(Charstring.new(program).cast).map { |contour| contour.map { [it.x.fdiv(65_536), it.y.fdiv(65_536)] } }
 
   # A program with the operators of a CFF font.
-  private def program(subroutines, limit) = Fount.const_get(:GlyphDrawing).new.then { Fount.const_get(:GlyphProgram).new(subroutines, limit, it, Fount.const_get(:Performers).of(it, Fount.const_get(:Calculators).on(it.stack, nil))) }
+  private def program(subroutines, limit) = Fount.const_get(:GlyphDrawing).new.then { Fount.const_get(:GlyphProgram).new(subroutines, limit, it, Fount.const_get(:Performers).new(it, Fount.const_get(:Calculators).on(it.stack, nil))) }
 
   private def assert_malformed(program, **) = assert_raises(Fount::Malformed) { points(program, **) }
 

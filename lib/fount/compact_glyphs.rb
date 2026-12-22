@@ -17,7 +17,7 @@ module Fount
 
     private def program(shared) = GlyphDrawing.new.then { GlyphProgram.new(subroutines(shared), RunLimit.new, it, performers(it, shared)) }
 
-    private def performers(drawing, shared) = Performers.of(drawing, operators.on(drawing.stack, shared))
+    private def performers(drawing, shared) = Performers.new(drawing, operators.on(drawing.stack, shared))
 
     private def charstrings = font.index(top_dictionary.offset(CHARSTRINGS))
 

@@ -18,6 +18,9 @@ module Fount
     # The operands.
     attr_reader stack: OperandStack
 
+    # This performer, by the number of each of those operators.
+    def by_operator: () -> Hash[Integer, _Performer]
+
     # Does what +operator+ says, or raises Malformed when there are too few
     # operands.
     def perform: (Integer operator) -> void

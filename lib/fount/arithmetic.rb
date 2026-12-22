@@ -26,7 +26,7 @@ module Fount
       0x0C18 => -> (first, second) { first * second / ONE },
     }.freeze
 
-    OPERATORS = [*ON_ONE.keys, *ON_TWO.keys].freeze
+    def by_operator = [*ON_ONE.keys, *ON_TWO.keys].to_h { [it, self] }
 
     def perform(operator)
       stack.push(result(operator, stack.pop))

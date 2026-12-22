@@ -7,6 +7,8 @@ module Fount
   class Rearrangement < Data.define(:stack)
     OPERATORS = { 0x0C12 => :drop, 0x0C1B => :duplicate, 0x0C1C => :exchange, 0x0C1D => :index, 0x0C1E => :roll }.freeze
 
+    def by_operator = OPERATORS.transform_values { self }
+
     def perform(operator) = __send__(OPERATORS.fetch(operator))
 
     private def drop = stack.pop

@@ -7,6 +7,8 @@ module Fount
   class Choices < Data.define(:stack)
     OPERATORS = { 0x0C16 => :of_two, 0x0C17 => :random }.freeze
 
+    def by_operator = OPERATORS.transform_values { self }
+
     def perform(operator) = stack.push(__send__(OPERATORS.fetch(operator)))
 
     private def of_two = ordered? ? pair.fetch(0) : pair.fetch(1)

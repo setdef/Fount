@@ -5,7 +5,11 @@
 
 module Fount
   module Calculators
-    def self.on(stack, _shared) = { Arithmetic::OPERATORS => Arithmetic.new(stack), Rearrangement::OPERATORS.keys => Rearrangement.new(stack), Choices::OPERATORS.keys => Choices.new(stack), Storage::OPERATORS.keys => Storage.of(stack) }
+    def self.on(stack, _shared) = groups(stack).flat_map { it.by_operator.to_a }.to_h
+
+    def self.groups(stack) = [Arithmetic.new(stack), Rearrangement.new(stack), Choices.new(stack), Storage.of(stack)]
+
+    private_class_method :groups
   end
   private_constant :Calculators
 end

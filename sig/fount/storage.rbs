@@ -27,6 +27,9 @@ module Fount
     # The numbers stored, by place.
     attr_reader numbers: Array[Integer]
 
+    # This performer, by the number of each of those operators.
+    def by_operator: () -> Hash[Integer, _Performer]
+
     # Stores or gets a number, as +operator+ says, or raises Malformed when the
     # last operand is a place that doesn't exist.
     def perform: (Integer operator) -> void

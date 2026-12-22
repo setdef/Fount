@@ -7,8 +7,10 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   module Calculators
-    # Those for the operands of +stack+, each by the operators it does,
-    # whatever the glyph's private dictionary is.
-    def self.on: (OperandStack stack, PrivateDictionary _shared) -> Hash[Array[Integer], _Performer]
+    # Those for the operands of +stack+, by operator, whatever the glyph's
+    # private dictionary is.
+    def self.on: (OperandStack stack, PrivateDictionary _shared) -> Hash[Integer, _Performer]
+
+    private def self.groups: (OperandStack stack) -> Array[_Performer]
   end
 end

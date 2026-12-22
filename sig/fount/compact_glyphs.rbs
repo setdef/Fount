@@ -19,9 +19,9 @@ module Fount
 
   # The operators that only one version of the format has.
   interface _Operators
-    # What does them, each by the operators it does, for the operands of
-    # +stack+, in the program of a glyph whose private dictionary is +shared+.
-    def on: (OperandStack stack, PrivateDictionary shared) -> Hash[Array[Integer], _Performer]
+    # What does each, by operator, for the operands of +stack+, in the
+    # program of a glyph whose private dictionary is +shared+.
+    def on: (OperandStack stack, PrivateDictionary shared) -> Hash[Integer, _Performer]
   end
 
   # The glyphs of a font in the compact font format, by the programs that draw

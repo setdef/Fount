@@ -18,12 +18,15 @@ module Fount
     OPERATORS: Hash[Integer, Symbol]
 
     # The operators for +stack+, in the program of a glyph whose private
-    # dictionary is +shared+, by their numbers.
-    def self.on: (OperandStack stack, PrivateDictionary shared) -> Hash[Array[Integer], _Performer]
+    # dictionary is +shared+, as #by_operator gives them.
+    def self.on: (OperandStack stack, PrivateDictionary shared) -> Hash[Integer, _Performer]
 
     # The operators for +stack+, whose numbers change in the list of regions of
     # +store+ at +index+, until vsindex selects another.
     def initialize: (OperandStack stack, VariationStore store, Integer index) -> void
+
+    # This performer, by the number of each of those operators.
+    def by_operator: () -> Hash[Integer, _Performer]
 
     # Does what +operator+ says, or raises Malformed when there are too few
     # operands, or there is no such list of regions.

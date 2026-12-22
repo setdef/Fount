@@ -17,6 +17,9 @@ module Fount
     # The operands.
     attr_reader stack: OperandStack
 
+    # This performer, by the number of each of those operators.
+    def by_operator: () -> Hash[Integer, _Performer]
+
     # Pushes the number that +operator+ chooses. For ifelse, it's the first of
     # two operands when the two after them are equal or in ascending order, and
     # otherwise the second. Malformed when there are too few.

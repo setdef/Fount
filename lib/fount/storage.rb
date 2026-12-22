@@ -12,6 +12,8 @@ module Fount
 
     def self.of(stack) = new(stack, PLACES.map { 0 })
 
+    def by_operator = OPERATORS.transform_values { self }
+
     def perform(operator) = __send__(OPERATORS.fetch(operator))
 
     private def put = place.then { numbers[it] = stack.pop }
