@@ -22,6 +22,8 @@ module Fount
 
     def weight = os2_table&.weight || header.weight
 
+    def width = os2_table&.width || OS2Table::NORMAL_WIDTH
+
     def italic? = Slant.new(tables).italic?
 
     private def names = NameTable.new(tables["name"])

@@ -10,10 +10,12 @@ module Fount
 
     def among(listings) = choice(named(listings)) || raise(KeyError, "no face of the family #{family}")
 
-    private def choice(named) =
-      # A family is narrowed to the faces of the style asked for, when it has
-      # any, before a weight is chosen, as CSS Fonts 4 says.
-      styled(named).min_by { WeightOrder.new(weight).rank(it.weight) }
+    private def choice(named) = narrowed(named).min_by { WeightOrder.new(weight).rank(it.weight) }
+
+    private def narrowed(named) =
+      # CSS Fonts 4 narrows a family by width, then to the faces of the style
+      # asked for, when it has any, and only then chooses a weight.
+      styled(NormalWidth.closest(named))
 
     private def styled(named) = of_style(named).then { it.empty? ? named : it }
 

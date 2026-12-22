@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Breaking:** `Fount::Library#face` narrows a family by width before style and weight, as CSS Fonts 4's font matching does for normal width, so it can return a different face than before: for Papyrus on macOS, Regular where it returned Condensed.
 - **Breaking:** `Fount::Face#family` and `Fount::Face#style` can return a different name for a face whose font file has names for the Unicode platform: they give its name for Windows in American English first, then the Unicode platform's, then one in another language.
 - `Fount::Face` reads the names a font file has for the Unicode platform, so `Fount::Library#face` finds a face by them, and a face with no other family name has a family.
 

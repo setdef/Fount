@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # Normal width, as CSS Fonts 4's font matching narrows a family to it.
+  #
+  # Private to Fount: a caller can't name it.
+  module NormalWidth
+    # The listings of +listings+ of the width class that comes first for
+    # normal width: normal itself, or else the narrower one nearest to it,
+    # or else the wider one nearest to it.
+    def self.closest: (Array[Listing] listings) -> Array[Listing]
+
+    # Where the width class +width+ comes: a lower rank comes first.
+    private def self.rank: (Integer width) -> [Integer, Integer]
+  end
+end

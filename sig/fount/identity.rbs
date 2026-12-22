@@ -43,6 +43,10 @@ module Fount
     # its font header says.
     def weight: () -> Integer
 
+    # The face's width class, as OS2Table#width gives it. A face without
+    # an OS/2 table is of normal width, 5.
+    def width: () -> Integer
+
     # Whether the face's OS/2 table says it is italic or oblique, its font
     # header says it is italic, or its PostScript table gives it an
     # italic angle.

@@ -25,8 +25,8 @@ require_relative "foundry/names"
 # The face's naming table holds +names+, strings for Windows by name ID,
 # +mac_names+, strings for the Macintosh, +unicode_names+, strings for the
 # Unicode platform, and +other_names+, strings for an encoding the gem doesn't
-# read. Its OS/2 table gives its +weight+ and
-# +fs_selection+, its font header table its +mac_style+, and its PostScript
+# read. Its OS/2 table gives its +weight+, its
+# +width+ class, and its +fs_selection+, its font header table its +mac_style+, and its PostScript
 # table its +italic_angle+.
 #
 # When +tops+ gives the top of any character's outline, the face has
@@ -34,8 +34,8 @@ require_relative "foundry/names"
 # found through 'loca' in its short form, or in its long form when
 # +long_offsets+. The missing glyph has an outline too when +notdef_top+
 # gives its top.
-class Foundry < Data.define(:units_per_em, :ascender, :descender, :line_gap, :cap_height, :x_height, :os2_version, :glyphs, :cmaps, :long_metrics, :kern, :kern_layout, :gpos, :names, :mac_names, :unicode_names, :other_names, :weight, :fs_selection, :mac_style, :italic_angle, :tops, :long_offsets, :notdef_top)
-  def initialize(units_per_em: 1000, ascender: 800, descender: -200, line_gap: 0, cap_height: 700, x_height: 500, os2_version: 4, glyphs: {}, cmaps: [[3, 1, :deltas]], long_metrics: nil, kern: [], kern_layout: :open_type, gpos: nil, names: { 1 => "Proof Sans", 2 => "Regular" }, mac_names: {}, unicode_names: {}, other_names: {}, weight: 400, fs_selection: 0, mac_style: 0, italic_angle: 0, tops: {}, long_offsets: false, notdef_top: nil) = super
+class Foundry < Data.define(:units_per_em, :ascender, :descender, :line_gap, :cap_height, :x_height, :os2_version, :glyphs, :cmaps, :long_metrics, :kern, :kern_layout, :gpos, :names, :mac_names, :unicode_names, :other_names, :weight, :width, :fs_selection, :mac_style, :italic_angle, :tops, :long_offsets, :notdef_top)
+  def initialize(units_per_em: 1000, ascender: 800, descender: -200, line_gap: 0, cap_height: 700, x_height: 500, os2_version: 4, glyphs: {}, cmaps: [[3, 1, :deltas]], long_metrics: nil, kern: [], kern_layout: :open_type, gpos: nil, names: { 1 => "Proof Sans", 2 => "Regular" }, mac_names: {}, unicode_names: {}, other_names: {}, weight: 400, width: 5, fs_selection: 0, mac_style: 0, italic_angle: 0, tops: {}, long_offsets: false, notdef_top: nil) = super
 
   # How wide the missing glyph is.
   NOTDEF = 500
@@ -95,7 +95,7 @@ class Foundry < Data.define(:units_per_em, :ascender, :descender, :line_gap, :ca
 
   private def os2 = (os2_head + os2_heights).byteslice(0, [78, 86, 96, 96, 96, 100].fetch(os2_version))
 
-  private def os2_head = [os2_version, 0, weight, 5, 0, *[0] * 11, *[0] * 10, *[0] * 4, "NONE", fs_selection, 32, 126, ascender, descender, line_gap, ascender, -descender, 0, 0].pack("ns>nnns>11C10N4a4nnns>s>s>nnNN")
+  private def os2_head = [os2_version, 0, weight, width, 0, *[0] * 11, *[0] * 10, *[0] * 4, "NONE", fs_selection, 32, 126, ascender, descender, line_gap, ascender, -descender, 0, 0].pack("ns>nnns>11C10N4a4nnns>s>s>nnNN")
 
   private def os2_heights = [x_height, cap_height, 0, 32, 0, 0, 0].pack("s>s>nnnnn")
 end

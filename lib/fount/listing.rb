@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class Listing < Data.define(:path, :index, :families, :weight, :italic)
+  class Listing < Data.define(:path, :index, :families, :weight, :width, :italic)
     def self.all(path)
       Collection.of(Source.new(path)).identities.each_with_index.map { |identity, index| of(identity, path, index) }
     rescue Malformed, SystemCallError
@@ -12,7 +12,7 @@ module Fount
       []
     end
 
-    def self.of(identity, path, index) = new(path, index, identity.families, identity.weight, identity.italic?)
+    def self.of(identity, path, index) = new(path, index, identity.families, identity.weight, identity.width, identity.italic?)
 
     def family?(name) = families.any? { it.casecmp?(name) }
 

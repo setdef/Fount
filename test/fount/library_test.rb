@@ -193,5 +193,47 @@ class LibraryTest < Minitest::Test
     assert_equal [500, false], chosen(600)
   end
 
+  # The faces of Proof Sans that each of +traits+ describes, in font files
+  # that a library reads in that order.
+  def faces(*traits)
+    FileUtils.mkdir_p(File.join(@folder, "fonts"))
+    traits.each_with_index { |each, place| cast(Foundry.new(**each).cast, name: "fonts/#{place}.ttf") }
+  end
+
+  def width_chosen(*widths)
+    faces(*widths.map { { width: it, names: { 1 => "Proof Sans", 2 => "Width #{it}" } } })
+    library.face("Proof Sans").style
+  end
+
+  def test_a_face_of_normal_width_comes_before_a_condensed_one = assert_equal "Width 5", width_chosen(3, 5)
+
+  # CSS Fonts 4's font matching: for normal width, narrower widths are
+  # tried first, the nearest first, and then wider ones.
+  def test_a_family_without_normal_width_gives_a_narrower_face_before_a_wider_one = assert_equal "Width 2", width_chosen(6, 2)
+
+  def test_the_nearest_narrower_width_comes_first = assert_equal "Width 4", width_chosen(3, 4)
+
+  def test_the_nearest_wider_width_comes_first = assert_equal "Width 7", width_chosen(9, 7)
+
+  def test_the_width_is_matched_before_the_style
+    faces({ width: 3, fs_selection: 0x0001 }, { width: 5 })
+
+    assert_equal [400, false], chosen(400, style: :italic)
+  end
+
+  def test_the_width_is_matched_before_the_weight
+    faces({ width: 3, weight: 700 }, { width: 5 })
+
+    assert_equal [400, false], chosen(700)
+  end
+
+  # A face without an OS/2 table, as Apple's Courier is, has no width class.
+  def test_a_face_without_an_os2_table_is_of_normal_width
+    faces({ width: 4 })
+    cast(Foundry.sfnt(Foundry.new(mac_style: 0x0001).tables.except("OS/2"), at: 0), name: "fonts/1.ttf")
+
+    assert_equal 700, library.face("Proof Sans").weight
+  end
+
   def test_a_library_looks_in_the_standard_directories_unless_told_otherwise = assert_equal Fount.const_get(:FontDirectories).standard.all, Fount::Library.new.directories
 end

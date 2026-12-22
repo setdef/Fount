@@ -10,6 +10,11 @@ module Fount
 
     def weight = bytes.uint16_at(4)
 
+    # The width class of a face of normal width.
+    NORMAL_WIDTH = 5
+
+    def width = bytes.uint16_at(6)
+
     def italic? = (bytes.uint16_at(62) & SLANTED).positive?
 
     def x_height =

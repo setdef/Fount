@@ -20,6 +20,13 @@ module Fount
     # The face's weight class, from 1 to 1000.
     def weight: () -> Integer
 
+    # The width class of a face of normal width.
+    NORMAL_WIDTH: Integer
+
+    # The face's width class: from 1, ultra-condensed, through 5, normal,
+    # to 9, ultra-expanded.
+    def width: () -> Integer
+
     # Whether its fsSelection says the face is italic or oblique.
     def italic?: () -> bool
 

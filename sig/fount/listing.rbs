@@ -3,7 +3,7 @@
 
 module Fount
   # What a Library knows of a face it might find: where it is, and the
-  # names of its family, its weight, and its slant.
+  # names of its family, its weight, its width, and its slant.
   #
   # Private to Fount: a caller can't name it.
   class Listing < Data
@@ -16,10 +16,11 @@ module Fount
     def self.of: (Identity identity, String path, Integer index) -> Listing
 
     # The listing of the face at +index+ of the font file at +path+, of
-    # the family +families+ names, of +weight+, italic when +italic+.
-    def self.new: (String path, Integer index, Array[String] families, Integer weight, bool italic) -> instance
+    # the family +families+ names, of +weight+ and the width class +width+,
+    # italic when +italic+.
+    def self.new: (String path, Integer index, Array[String] families, Integer weight, Integer width, bool italic) -> instance
 
-    def initialize: (String path, Integer index, Array[String] families, Integer weight, bool italic) -> void
+    def initialize: (String path, Integer index, Array[String] families, Integer weight, Integer width, bool italic) -> void
 
     # Where the font file is.
     attr_reader path: String
@@ -32,6 +33,9 @@ module Fount
 
     # The face's weight class.
     attr_reader weight: Integer
+
+    # The face's width class.
+    attr_reader width: Integer
 
     # Whether the face is italic or oblique.
     attr_reader italic: bool

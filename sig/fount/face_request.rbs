@@ -30,6 +30,8 @@ module Fount
 
     private def choice: (Array[Listing] named) -> Listing?
 
+    private def narrowed: (Array[Listing] named) -> Array[Listing]
+
     private def styled: (Array[Listing] named) -> Array[Listing]
 
     private def of_style: (Array[Listing] named) -> Array[Listing]
