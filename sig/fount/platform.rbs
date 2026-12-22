@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The system Ruby runs on, as far as Fount tells systems apart: macOS,
+  # Windows, and the others.
+  #
+  # Private to Fount: a caller can't name it.
+  class Platform < Data
+    # The platforms of macOS.
+    MACOS: Regexp
+
+    # The platforms of Windows.
+    WINDOWS: Regexp
+
+    # The platform Ruby runs on.
+    def self.standard: () -> Platform
+
+    # The platform of +host_os+, such as "darwin25", "linux-gnu", or
+    # "mingw32", as RbConfig gives it.
+    def self.new: (String host_os) -> instance
+
+    def initialize: (String host_os) -> void
+
+    # The operating system's name.
+    attr_reader host_os: String
+
+    # The one of +macos+, +windows+, and +others+ that is for this platform.
+    def pick: [T] (macos: T, windows: T, others: T) -> T
+
+    private def beyond_macos: [T] (T windows, T others) -> T
+  end
+end

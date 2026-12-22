@@ -7,24 +7,18 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class FontDirectories < Data
-    # The platforms of macOS.
-    MACOS: Regexp
-
-    # The platforms of Windows.
-    WINDOWS: Regexp
-
     # The directories of the system Ruby runs on, for the user whose home
     # Dir.home gives.
     def self.standard: () -> FontDirectories
 
-    # The directories of +platform+, a host_os from RbConfig, for the user
-    # whose home is +home+ and whose environment is +environment+.
-    def self.new: (String platform, String home, Hash[String, String] environment) -> instance
+    # The directories of +platform+ for the user whose home is +home+ and
+    # whose environment is +environment+.
+    def self.new: (Platform platform, String home, Hash[String, String] environment) -> instance
 
-    def initialize: (String platform, String home, Hash[String, String] environment) -> void
+    def initialize: (Platform platform, String home, Hash[String, String] environment) -> void
 
-    # The platform, such as "darwin25", "linux-gnu", or "mingw32".
-    attr_reader platform: String
+    # The platform whose fonts these are.
+    attr_reader platform: Platform
 
     # The user's home directory.
     attr_reader home: String
@@ -40,8 +34,6 @@ module Fount
     # the local system's, and the user's own under +XDG_DATA_HOME+ and in
     # their home.
     def all: () -> Array[String]
-
-    private def others: () -> Array[String]
 
     private def macos: () -> Array[String]
 

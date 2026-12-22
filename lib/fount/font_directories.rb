@@ -3,19 +3,11 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-require "rbconfig"
-
 module Fount
   class FontDirectories < Data.define(:platform, :home, :environment)
-    MACOS = /darwin/
+    def self.standard = new(Platform.standard, Dir.home, ENV.to_h)
 
-    WINDOWS = /mswin|mingw|cygwin/
-
-    def self.standard = new(RbConfig::CONFIG["host_os"], Dir.home, ENV.to_h)
-
-    def all = MACOS.match?(platform) ? macos : others
-
-    private def others = WINDOWS.match?(platform) ? windows : unix
+    def all = platform.pick(macos:, windows:, others: unix)
 
     private def macos = ["/System/Library/Fonts", "/Library/Fonts", File.join(home, "Library", "Fonts")]
 
