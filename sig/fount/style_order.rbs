@@ -9,6 +9,13 @@ module Fount
   class StyleOrder < Data
     include Narrowing
 
+    # Whether each style asks for an italic face.
+    STYLES: Hash[Symbol, bool]
+
+    # The order for +style+: :normal, :italic, or :oblique. Raises KeyError
+    # for a style STYLES lacks.
+    def self.of: (Symbol style) -> instance
+
     # The order for an italic face, when +italic+, or an upright one.
     def self.new: (bool italic) -> instance
 

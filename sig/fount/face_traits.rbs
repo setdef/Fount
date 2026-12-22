@@ -7,9 +7,6 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class FaceTraits < Data
-    # Whether each style asks for an italic face.
-    STYLES: Hash[Symbol, bool]
-
     # The traits of +weight+ and +style+, by default CSS's initial values.
     def self.new: (?weight: Integer, ?style: Symbol) -> instance
 
@@ -23,7 +20,7 @@ module Fount
 
     # The listings of +listings+ whose width, style, and weight come closest
     # to the traits, in the order they're in. Raises KeyError for a style
-    # STYLES lacks.
+    # StyleOrder::STYLES lacks.
     def closest: (Array[Listing] listings) -> Array[Listing]
 
     private def orders: () -> Array[Narrowing | singleton(NormalWidth)]
