@@ -149,6 +149,13 @@ class LibraryTest < Minitest::Test
     assert_equal [400, true], chosen(700, style: :italic)
   end
 
+  # macOS's Helvetica Neue Medium Italic is upright by its tables.
+  def test_a_face_is_found_by_the_weight_and_the_style_that_only_its_style_name_gives
+    faces({ names: { 1 => "Proof Sans", 2 => "Italic" }, fs_selection: 0x0001 }, { names: { 1 => "Proof Sans", 2 => "Medium Italic" } })
+
+    assert_equal [500, true], chosen(500, style: :italic)
+  end
+
   # CSS Fonts 4's font matching: a weight from 400 to 500 tries heavier
   # weights up to 500, then lighter ones, then those heavier than 500.
   def test_a_weight_from_400_to_500_takes_a_heavier_one_up_to_500_first
@@ -291,11 +298,15 @@ class LibraryTest < Minitest::Test
     assert_in_delta 2.0, library.face("proof SANS").at(10).cap_height
   end
 
-  def test_a_face_of_each_basic_style_comes_before_one_of_another_style = ["Regular", "Italic", "Oblique", "Bold", "Bold Italic", "Bold Oblique", "regular"].each { assert_equal 1, place_chosen(typographic("Proof Sans", "Light"), typographic("Proof Sans", it)), it }
+  def test_a_face_of_each_basic_style_comes_before_one_of_another_style = ["Regular", "Italic", "Oblique", "Bold", "Bold Italic", "Bold Oblique", "regular"].each { assert_equal 1, place_chosen(*beside_a_caption(it)), it }
 
-  def test_any_of_a_faces_style_names_can_be_a_basic_style = assert_equal 1, place_chosen(typographic("Proof Sans", "Light"), typographic("Proof Sans", "Roman").merge(mac_names: { 2 => "Regular" }))
+  # A face of the style Caption and one of +style+, bold and italic by their
+  # tables, so that no style name sets them apart in weight or slant.
+  private def beside_a_caption(style) = ["Caption", style].map { typographic("Proof Sans", it).merge(weight: 700, fs_selection: 0x0001) }
 
-  def test_the_family_name_is_preferred_before_the_basic_style = assert_equal 1, place_chosen(typographic("Proof Sans Book", "Regular"), typographic("Proof Sans", "Light"))
+  def test_any_of_a_faces_style_names_can_be_a_basic_style = assert_equal 1, place_chosen(typographic("Proof Sans", "Caption"), typographic("Proof Sans", "Roman").merge(mac_names: { 2 => "Regular" }))
+
+  def test_the_family_name_is_preferred_before_the_basic_style = assert_equal 1, place_chosen(typographic("Proof Sans Book", "Regular"), typographic("Proof Sans", "Caption"))
 
   def test_the_weight_is_matched_before_the_family_name
     faces(typographic("Proof Sans Book", "Regular"), typographic("Proof Sans", "Bold").merge(weight: 700))

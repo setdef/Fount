@@ -20,7 +20,9 @@ module Fount
 
     def family = named(*FAMILY).first.to_s
 
-    def style = named(*STYLE).first.to_s
+    def style = styles.first.to_s
+
+    def styles = named(*STYLE)
 
     def families = named(*FAMILY).uniq
 

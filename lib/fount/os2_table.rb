@@ -10,6 +10,9 @@ module Fount
 
     def weight = bytes.uint16_at(4)
 
+    # The weight class of a regular face.
+    REGULAR_WEIGHT = 400
+
     # The width class of a face of normal width.
     NORMAL_WIDTH = 5
 

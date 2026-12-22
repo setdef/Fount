@@ -101,6 +101,60 @@ class FaceTest < Minitest::Test
 
   def test_a_bold_face_is_not_italic_for_it = refute_predicate face(Foundry.new(fs_selection: 0x0020, mac_style: 0x0001)), :italic?
 
+  # The OpenType specification's words for a weight class, other than
+  # regular's.
+  WEIGHT_WORDS = { "Thin" => 100, "Extra-light" => 200, "Ultra-light" => 200, "Light" => 300, "Medium" => 500, "Semi-bold" => 600, "Demi-bold" => 600, "Bold" => 700, "Extra-bold" => 800, "Ultra-bold" => 800, "Black" => 900, "Heavy" => 900 }.freeze
+
+  def test_a_face_of_weight_class_400_takes_its_weight_from_a_word_of_its_style_name = WEIGHT_WORDS.each { |word, weight| assert_equal weight, styled("Condensed #{word}").weight, word }
+
+  def test_a_weight_words_parts_are_joined_by_a_space_a_hyphen_or_nothing = assert_equal [200, 200, 200, 600], ["Extra Light", "ULTRA-LIGHT", "Extralight", "demiBold"].map { styled(it).weight }
+
+  def test_a_weight_class_other_than_400_stands_whatever_the_name_says = assert_equal [275, 700], [styled("Ultra Light", weight: 275).weight, styled("Black", weight: 700).weight]
+
+  # macOS's Mshtakan names a style BoldOblique.
+  def test_a_word_of_a_style_name_ends_where_a_capital_follows_a_lowercase_letter
+    face = styled("LightItalic")
+
+    assert_equal [300, true], [face.weight, face.italic?]
+  end
+
+  def test_a_word_inside_another_word_is_not_one
+    face = styled("Highlight Boldface Italicized")
+
+    assert_equal [400, false], [face.weight, face.italic?]
+  end
+
+  def test_the_first_weight_word_of_a_style_name_decides = assert_equal 300, styled("Light Bold").weight
+
+  def test_the_typographic_subfamily_decides_the_weight_before_the_subfamily = assert_equal 900, face(Foundry.new(names: { 2 => "Bold", 17 => "Heavy" })).weight
+
+  def test_a_style_name_without_a_weight_word_leaves_the_weight_to_the_next_one = assert_equal 700, face(Foundry.new(names: { 2 => "Bold", 17 => "Roman" })).weight
+
+  def test_a_style_name_for_any_platform_and_language_can_decide
+    names = [{ names: { [2, 0x404] => "Bold Italic" } }, { mac_names: { 2 => "Bold Italic" } }, { unicode_names: { 17 => "Bold Italic" } }]
+
+    assert_equal [[700, true]] * 3, names.map { face(Foundry.new(names: { 1 => "Proof Sans" }, **it)).then { |face| [face.weight, face.italic?] } }
+  end
+
+  def test_a_family_name_doesnt_decide
+    face = face(Foundry.new(names: { 1 => "Proof Black Italic", 2 => "Regular" }))
+
+    assert_equal [400, false], [face.weight, face.italic?]
+  end
+
+  def test_a_face_is_italic_when_its_style_name_says_so = %w[Italic OBLIQUE inclined Slanted].each { assert_predicate styled("Bold #{it}"), :italic?, it }
+
+  # macOS's Courier has no OS/2 table, and so no weight class.
+  def test_a_face_without_an_os2_table_takes_its_weight_from_its_style_name_unless_its_header_says_bold = assert_equal [300, 700], [0, 0x0001].map { unmeasured(Foundry.new(names: { 2 => "Light" }, mac_style: it)).weight }
+
+  def test_a_face_without_a_naming_table_has_the_weight_and_slant_of_its_tables
+    face = Fount::FontFile.new(cast(Foundry.sfnt(Foundry.new.tables.except("name"), at: 0))).faces.first
+
+    assert_equal [400, false], [face.weight, face.italic?]
+  end
+
+  private def styled(style, weight: 400) = face(Foundry.new(names: { 1 => "Proof Sans", 2 => style }, weight:))
+
   # A face whose naming table lists its records from last to first, as a
   # font file may, though the specification sorts them.
   private def face_listing_names_backwards(foundry)

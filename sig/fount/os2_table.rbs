@@ -20,6 +20,9 @@ module Fount
     # The face's weight class, from 1 to 1000.
     def weight: () -> Integer
 
+    # The weight class of a regular face.
+    REGULAR_WEIGHT: Integer
+
     # The width class of a face of normal width.
     NORMAL_WIDTH: Integer
 

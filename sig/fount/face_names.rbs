@@ -36,6 +36,10 @@ module Fount
     # or else its subfamily, chosen as #family is.
     def style: () -> String
 
+    # Each of the face's typographic subfamily names, and then each of its
+    # subfamily names, in the order #family takes names in.
+    def styles: () -> Array[String]
+
     # Each name of the face's family: its typographic family names and
     # family names, in every language and encoding the gem reads.
     def families: () -> Array[String]

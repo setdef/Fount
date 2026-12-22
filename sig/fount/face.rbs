@@ -61,11 +61,32 @@ module Fount
     def family?: (String name) -> bool
 
     # The face's weight class, from 1 to 1000: 400 is regular and 700
-    # bold.
+    # bold. It is the weight class of the face's OS/2 table. A face without
+    # that table has 700 when its font header calls it bold, and 400 when it
+    # doesn't.
+    #
+    # Where that weight is 400, and a style name has one of the OpenType
+    # specification's words for another weight class, the weight is that
+    # word's: Thin (100), Extra-light or Ultra-light (200), Light (300),
+    # Medium (500), Semi-bold or Demi-bold (600), Bold (700), Extra-bold or
+    # Ultra-bold (800), or Black or Heavy (900). A face of weight class 400
+    # and style Bold has 700. A face of any other weight class keeps it,
+    # whatever its style names are.
+    #
+    # The style names are the face's typographic subfamily and subfamily
+    # names, on every platform and in every language the gem reads. A word
+    # matches in any case, and the parts of a word such as Extra-light are
+    # joined by a space, a hyphen, or nothing. A word ends at a character
+    # that isn't a letter, and where a capital follows a lowercase letter,
+    # so BoldItalic is Bold and Italic. When several names have a word for
+    # a weight, the weight comes from the first of them, in the order #style
+    # takes names in, and from that name's first such word.
     def weight: () -> Integer
 
-    # Whether the face is italic or oblique, as its OS/2 table, its font
-    # header, or its italic angle says.
+    # Whether the face is italic or oblique: its OS/2 table or its font
+    # header says so, its italic angle isn't 0, or one of its style names
+    # has the word Italic, Oblique, Inclined, or Slanted. The style names
+    # and their words are those #weight describes.
     def italic?: () -> bool
 
     private def compositor: () -> Compositor

@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The weight and the slant that the words of a face's style names give.
+  # A word matches in any case. It ends at a character that isn't a letter,
+  # and where a capital follows a lowercase letter.
+  #
+  # Private to Fount: a caller can't name it.
+  class StyleWords < Data
+    # The weight class of each word for one, with the parts of a compound
+    # joined.
+    WEIGHTS: Hash[String, Integer]
+
+    # A word for a weight class, the parts of a compound joined by a space,
+    # a hyphen, or nothing.
+    WEIGHT: Regexp
+
+    # A word for a slant.
+    SLANT: Regexp
+
+    # The words of the style names +styles+, in the order #weight looks
+    # through them.
+    def self.new: (Array[String] styles) -> instance
+
+    def initialize: (Array[String] styles) -> void
+
+    # The face's style names.
+    attr_reader styles: Array[String]
+
+    # The weight class of the first word for one in the first name that has
+    # such a word, or +nil+ when none does.
+    def weight: () -> Integer?
+
+    # Whether any name has the word Italic, Oblique, Inclined, or Slanted.
+    def italic?: () -> bool
+
+    private def weight_word: () -> String?
+
+    private def words: () -> Enumerator::Lazy[String, void]
+  end
+end
