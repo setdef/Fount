@@ -18,7 +18,7 @@ module Fount
     # The strings of each of the name +ids+ in an encoding the gem reads,
     # by ID, each ID's in the order of NameLocale#rank. Strings that rank
     # alike come in the order of the table's records. An ID without such a
-    # string has no key.
+    # string has no key. Raises Malformed as NameStrings#all does.
     def strings: (*Integer ids) -> Hash[Integer, Array[String]]
 
     private def ranked: (Array[Integer] ids) -> Array[NameRecord]
@@ -30,7 +30,5 @@ module Fount
     private def places: (Array[Integer] ids) -> Array[Integer]
 
     private def count: () -> Integer
-
-    private def storage: () -> Bytes
   end
 end

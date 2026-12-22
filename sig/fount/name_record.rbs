@@ -37,6 +37,14 @@ module Fount
     # The record's name ID.
     def id: () -> Integer
 
+    # How long the record's string is, in bytes.
+    def length: () -> Integer
+
+    # What the record's string is read from: its character set, and its
+    # length and its offset as one number. Records alike in this share a
+    # string.
+    def place: () -> [String, Integer]
+
     # The record's string, from the table's +storage+, in UTF-8.
     def string: (Bytes storage) -> String
 

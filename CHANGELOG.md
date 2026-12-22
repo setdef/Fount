@@ -24,6 +24,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Breaking:** `Fount::Outline` no longer has `fill_rule`, and `Fount::Outline.new` takes the contours alone. Fill every outline by the nonzero rule, all of its contours together. By the even-odd rule, which `fill_rule` gave for a CFF outline, a glyph whose contours overlap has holes where they do.
 
+### Security
+
+- Names in a font file that share one long string, or whose strings overlap, no longer make Fount copy the string for each name, so a crafted file of 77 KB can't use up 100 MB of your program's memory when `Fount::Library` looks for a face or you ask a `Fount::Face` for its names. A file whose family names, or style names, add up to more than its whole naming table is malformed: the library passes it over, and the face raises `Fount::Malformed`.
+
 ## [0.3.0] - 2026-12-22
 
 ### Added

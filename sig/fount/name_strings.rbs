@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The strings of some of a naming table's records, those of one name ID.
+  #
+  # Private to Fount: a caller can't name it.
+  class NameStrings < Data
+    # The strings of +records+, records of the naming table +table+.
+    def self.new: (Array[NameRecord] records, Bytes table) -> instance
+
+    def initialize: (Array[NameRecord] records, Bytes table) -> void
+
+    # The records.
+    attr_reader records: Array[NameRecord]
+
+    # The bytes of their naming table.
+    attr_reader table: Bytes
+
+    # The records' strings, in the order of the records. Where they are
+    # longer than the table together, a string that several records share
+    # comes once, for the first of them. Raises Malformed when they are
+    # longer than the table even so.
+    def all: () -> Array[String]
+
+    private def distinct: () -> Array[NameRecord]
+
+    private def fit?: (Array[NameRecord] records) -> bool
+
+    private def storage: () -> Bytes
+  end
+end

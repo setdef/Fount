@@ -38,10 +38,11 @@ module Fount
     # in other languages, and then the Macintosh's in other languages.
     def rank: () -> Integer
 
+    # The character set of the locale's strings.
+    def charset: () -> String
+
     # +raw+, a string in the locale's encoding, in UTF-8.
     def decode: (String raw) -> String
-
-    private def charset: () -> String
 
     private def english?: () -> bool
 

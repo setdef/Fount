@@ -30,7 +30,7 @@ module Fount
 
     def decode(raw) = raw.force_encoding(charset).encode(Encoding::UTF_8, invalid: :replace, undef: :replace)
 
-    private def charset = CHARSETS.fetch(platform)[encoding]
+    def charset = CHARSETS.fetch(platform)[encoding]
 
     private def english? = ENGLISH.include?([platform, language])
 

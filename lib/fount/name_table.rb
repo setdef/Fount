@@ -5,7 +5,7 @@
 
 module Fount
   class NameTable < Data.define(:bytes)
-    def strings(*ids) = ranked(ids).group_by(&:id).transform_values { |records| records.map { it.string(storage) } }
+    def strings(*ids) = ranked(ids).group_by(&:id).transform_values { NameStrings.new(it, bytes).all }
 
     private def ranked(ids) =
       # sort_by may reorder records that rank alike, so each one's place in
@@ -23,8 +23,6 @@ module Fount
     private def places(ids) = (0...count).select { ids.include?(NameRecord.id_at(bytes, it)) }
 
     private def count = bytes.uint16_at(2)
-
-    private def storage = bytes.table(4)
   end
   private_constant :NameTable
 end

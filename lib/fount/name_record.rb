@@ -21,9 +21,13 @@ module Fount
 
     def id = bytes.uint16_at(6)
 
+    def length = bytes.uint16_at(8)
+
+    def place = [locale.charset, bytes.uint32_at(8)]
+
     def string(storage) = locale.decode(raw(storage))
 
-    private def raw(storage) = storage.slice(bytes.uint16_at(10), bytes.uint16_at(8))
+    private def raw(storage) = storage.slice(bytes.uint16_at(10), length)
 
     private def locale =
       # A record starts with its platform, its encoding, and its language.
