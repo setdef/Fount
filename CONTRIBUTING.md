@@ -6,7 +6,7 @@ These are the working rules for everyone who changes this repository: people, an
 
 ## The Tao of Fount
 
-A type designer records each typeface's measures in its font file: how far its lines reach above and below the baseline, how tall its capitals stand, how far each character moves the pen, and which pairs of characters sit closer together. Fount reads them there, in Ruby, so that any program can know where its type will stand before anything draws it, and lay out the type once for whatever draws it.
+A type designer records each typeface's measures in its font file, including: how far its lines reach above and below the baseline, how tall its capitals stand, how far each character moves the pen, and which pairs of characters sit closer together. Fount reads them there, in Ruby, so that any program can know where its type will stand before anything draws it, and lay out the type once for whatever draws it.
 
 ## What the project is
 
