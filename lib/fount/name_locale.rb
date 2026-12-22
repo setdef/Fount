@@ -17,7 +17,7 @@ module Fount
     # language. A string of Unicode's platform, 0, doesn't say what language
     # it is in, so it comes after Windows' English and before any other
     # platform or language.
-    RANKS = { [3, true] => 0, [0, false] => 1, [3, false] => 2, [1, true] => 3, [1, false] => 4 }.freeze
+    RANKS = { [3, true] => 0, [0, false] => 1, [1, true] => 2, [3, false] => 3, [1, false] => 4 }.freeze
 
     UNREAD = Hash.new.freeze
 

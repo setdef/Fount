@@ -31,7 +31,18 @@ class FaceTest < Minitest::Test
   # macOS's Al Nile lists its Unicode platform record before its Arabic one.
   def test_the_order_of_records_doesnt_put_another_language_first = assert_equal "Proof Uni", face_listing_names_backwards(Foundry.new(names: { [1, 0x404] => "校樣" }, unicode_names: { 1 => "Proof Uni" })).family
 
-  def test_a_face_names_its_family_in_another_language_before_mac_roman = assert_equal "校樣", face(Foundry.new(names: { [1, 0x404] => "校樣" }, mac_names: { 1 => "Proof Mac" })).family
+  def test_a_face_names_its_family_in_macintosh_english_before_another_language_for_windows = assert_equal "Proof Mac", face(Foundry.new(names: { [1, 0x404] => "校樣" }, mac_names: { 1 => "Proof Mac" })).family
+
+  # macOS's Thonburi Bold names its style in Chinese for Windows, and in
+  # English for the Macintosh alone.
+  def test_a_face_names_its_style_in_macintosh_english_before_another_language_for_windows = assert_equal "Bold", face(Foundry.new(names: { 1 => "Proof Sans", [2, 0x404] => "粗體" }, mac_names: { 2 => "Bold" })).style
+
+  # The Macintosh's French is 1.
+  def test_a_faces_names_come_in_the_order_of_their_platforms_and_languages
+    names = { names: { [1, 0x404] => "校樣", 1 => "Proof Sans" }, unicode_names: { 1 => "Proof Uni" }, mac_names: { [1, 1] => "Preuve", 1 => "Proof Mac" } }
+
+    assert_equal ["Proof Sans", "Proof Uni", "Proof Mac", "校樣", "Preuve"], face(Foundry.new(**names)).families
+  end
 
   # The Macintosh's French is 1.
   def test_a_face_names_its_family_in_macintosh_english_before_another_language = assert_equal "Proof Mac", face_listing_names_backwards(Foundry.new(names: {}, mac_names: { 1 => "Proof Mac", [1, 1] => "Preuve" })).family

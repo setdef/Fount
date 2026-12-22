@@ -34,8 +34,8 @@ module Fount
 
     # Where the locale's strings come, a lower rank first: Windows' in
     # American English, then the Unicode platform's, which don't say what
-    # language they're in, then Windows' in other languages, then the
-    # Macintosh's in English, and then the Macintosh's in other languages.
+    # language they're in, then the Macintosh's in English, then Windows'
+    # in other languages, and then the Macintosh's in other languages.
     def rank: () -> Integer
 
     # +raw+, a string in the locale's encoding, in UTF-8.
