@@ -5,9 +5,9 @@
 
 module Fount
   class Source < Data.define(:path)
-    def read(offset, length) = Bytes.of(whole(File.binread(path, length, offset).to_s, length, offset))
+    def read(offset, length) = Bytes.of(whole(Extent.new(offset, length)))
 
-    private def whole(data, length, offset) = (data.bytesize == length) ? data : raise(Malformed, "#{path} ends before byte #{offset + length}")
+    private def whole(extent) = extent.read(path) || raise(Malformed, "#{path} ends before byte #{extent.finish}")
   end
   private_constant :Source
 end

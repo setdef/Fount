@@ -19,6 +19,6 @@ module Fount
     # ends before them.
     def read: (Integer offset, Integer length) -> Bytes
 
-    private def whole: (String data, Integer length, Integer offset) -> String
+    private def whole: (Extent extent) -> String
   end
 end

@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The #length bytes of a file from byte #offset on.
+  #
+  # Private to Fount: a caller can't name it.
+  class Extent < Data
+    # The +length+ bytes from byte +offset+.
+    def self.new: (Integer offset, Integer length) -> instance
+
+    def initialize: (Integer offset, Integer length) -> void
+
+    # Where the extent starts, in bytes from the start of the file.
+    attr_reader offset: Integer
+
+    # How many bytes the extent has.
+    attr_reader length: Integer
+
+    # Where the extent ends: the byte after its last.
+    def finish: () -> Integer
+
+    # The bytes of the extent in the file at +path+, or +nil+ when the file
+    # ends before them.
+    def read: (String path) -> String?
+
+    private def taken: (String path) -> String
+
+    private def whole: (String data) -> String?
+
+    private def held: (String path) -> Integer
+  end
+end
