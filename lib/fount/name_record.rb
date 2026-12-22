@@ -9,7 +9,7 @@ module Fount
 
     def self.at(table, index) = new(table.from(offset(index)))
 
-    def self.id_at(table, index) = table.uint16_at(offset(index) + 6)
+    def self.ids(table, count) = table.slice(offset(0), SIZE * count).unpack("x6nx4" * count)
 
     def self.offset(index) = 6 + (SIZE * index)
 

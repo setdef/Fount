@@ -14,7 +14,7 @@ module Fount
     def self.at: (Bytes directory, Integer index) -> TableRecord
 
     # The tag, such as "head", of each of the records +directory+.
-    def self.tags: (Bytes directory) -> Array[String]
+    def self.tags: (Bytes directory) -> Array[untyped]
 
     # The record whose bytes are +bytes+.
     def self.new: (Bytes bytes) -> instance

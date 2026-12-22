@@ -13,8 +13,9 @@ module Fount
     # The record at +index+ of the naming table +table+.
     def self.at: (Bytes table, Integer index) -> NameRecord
 
-    # The name ID of the record at +index+ of the naming table +table+.
-    def self.id_at: (Bytes table, Integer index) -> Integer
+    # The name IDs of the +count+ records of the naming table +table+, in
+    # order.
+    def self.ids: (Bytes table, Integer count) -> Array[untyped]
 
     # Where the record at +index+ starts in its table.
     private def self.offset: (Integer index) -> Integer

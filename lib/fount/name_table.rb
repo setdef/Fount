@@ -20,7 +20,9 @@ module Fount
       # names.
       places(ids).map { NameRecord.at(bytes, it) }
 
-    private def places(ids) = (0...count).select { ids.include?(NameRecord.id_at(bytes, it)) }
+    private def places(ids) = listed_ids.then { |all| all.each_index.select { ids.include?(all[it]) } }
+
+    private def listed_ids = NameRecord.ids(bytes, count)
 
     private def count = bytes.uint16_at(2)
   end

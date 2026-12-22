@@ -9,7 +9,7 @@ module Fount
 
     def self.at(directory, index) = new(directory.from(SIZE * index))
 
-    def self.tags(directory) = Array.new(directory.size / SIZE) { directory.tag(SIZE * it) }
+    def self.tags(directory) = directory.size.then { |size| directory.slice(0, size).unpack("a4x12" * (size / SIZE)) }
 
     def read(source) = source.read(bytes.uint32_at(8), bytes.uint32_at(12))
   end

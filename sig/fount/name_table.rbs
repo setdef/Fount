@@ -29,6 +29,8 @@ module Fount
 
     private def places: (Array[Integer] ids) -> Array[Integer]
 
+    private def listed_ids: () -> Array[Integer]
+
     private def count: () -> Integer
   end
 end
