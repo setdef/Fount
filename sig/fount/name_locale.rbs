@@ -3,7 +3,8 @@
 
 module Fount
   # Where and how a name record's string is written: its platform, its
-  # encoding, and its language.
+  # encoding, and its language, which may be one of its table's language
+  # tags.
   #
   # Private to Fount: a caller can't name it.
   class NameLocale < Data
@@ -14,28 +15,40 @@ module Fount
     # The platforms and languages of English.
     ENGLISH: Array[Array[Integer]]
 
+    # The first language ID that stands for a language tag, the table's
+    # first.
+    TAGGED: Integer
+
     # The encodings the gem reads of a platform it doesn't read: none.
     UNREAD: Hash[Integer, String]
 
     # The rank of each platform's strings, by platform and whether they're
-    # in English.
-    RANKS: Hash[Array[Integer | bool], Integer]
+    # in English, in another language, or in one the record doesn't give.
+    RANKS: Hash[Array[Integer | Symbol], Integer]
 
-    # The locale that the record +bytes+ starts with.
-    def self.new: (Bytes bytes) -> instance
+    # The locale that the record +bytes+ starts with, in a table whose
+    # language tags are +tags+.
+    def self.new: (Bytes bytes, LanguageTags tags) -> instance
 
-    def initialize: (Bytes bytes) -> void
+    def initialize: (Bytes bytes, LanguageTags tags) -> void
 
     # The record's bytes.
     attr_reader bytes: Bytes
+
+    # The language tags of the record's table.
+    attr_reader tags: LanguageTags
 
     # Whether the gem reads strings in the locale's encoding.
     def readable?: () -> bool
 
     # Where the locale's strings come, a lower rank first: Windows' in
-    # American English, then the Unicode platform's, which don't say what
-    # language they're in, then the Macintosh's in English, then Windows'
-    # in other languages, and then the Macintosh's in other languages.
+    # English, then the Unicode platform's in English or without a language
+    # tag, then the Macintosh's in English, then Windows' in other languages
+    # along with the Unicode platform's tagged with one, and then the
+    # Macintosh's in other languages. English is American English for
+    # Windows, English for the Macintosh, or a language tag of English for
+    # any platform. A language ID from TAGGED on for which the table has no
+    # tag counts as another language.
     def rank: () -> Integer
 
     # The character set of the locale's strings.
@@ -44,7 +57,11 @@ module Fount
     # +raw+, a string in the locale's encoding, in UTF-8.
     def decode: (String raw) -> String
 
-    private def english?: () -> bool
+    private def spoken: () -> Symbol
+
+    private def numbered: () -> Symbol
+
+    private def tagged: () -> Symbol
 
     private def platform: () -> Integer
 

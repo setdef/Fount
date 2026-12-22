@@ -28,7 +28,7 @@ require_relative "foundry/names"
 # The face's naming table holds +names+, strings for Windows by name ID,
 # +mac_names+, strings for the Macintosh, +unicode_names+, strings for the
 # Unicode platform, and +other_names+, strings for an encoding the gem doesn't
-# read. Its OS/2 table gives its +weight+, its
+# read, and +language_tags+, the tags of its language-tag records. Its OS/2 table gives its +weight+, its
 # +width+ class, and its +fs_selection+, its font header table its +mac_style+, and its PostScript
 # table its +italic_angle+.
 #
@@ -45,14 +45,14 @@ require_relative "foundry/names"
 #
 # When +compact+ is a CompactFont, the face has the CFF outlines that it draws,
 # and when it is a VariableCompactFont, the CFF2 ones.
-class Foundry < Data.define(:units_per_em, :ascender, :descender, :line_gap, :cap_height, :x_height, :os2_version, :glyphs, :cmaps, :long_metrics, :kern, :kern_layout, :gpos, :names, :mac_names, :unicode_names, :other_names, :weight, :width, :fs_selection, :mac_style, :italic_angle, :tops, :long_offsets, :notdef_top, :drawings, :bearings, :compact)
-  def initialize(units_per_em: 1000, ascender: 800, descender: -200, line_gap: 0, cap_height: 700, x_height: 500, os2_version: 4, glyphs: {}, cmaps: [[3, 1, :deltas]], long_metrics: nil, kern: [], kern_layout: :open_type, gpos: nil, names: { 1 => "Proof Sans", 2 => "Regular" }, mac_names: {}, unicode_names: {}, other_names: {}, weight: 400, width: 5, fs_selection: 0, mac_style: 0, italic_angle: 0, tops: {}, long_offsets: false, notdef_top: nil, drawings: {}, bearings: {}, compact: nil) = super
+class Foundry < Data.define(:units_per_em, :ascender, :descender, :line_gap, :cap_height, :x_height, :os2_version, :glyphs, :cmaps, :long_metrics, :kern, :kern_layout, :gpos, :names, :mac_names, :unicode_names, :other_names, :language_tags, :weight, :width, :fs_selection, :mac_style, :italic_angle, :tops, :long_offsets, :notdef_top, :drawings, :bearings, :compact)
+  def initialize(units_per_em: 1000, ascender: 800, descender: -200, line_gap: 0, cap_height: 700, x_height: 500, os2_version: 4, glyphs: {}, cmaps: [[3, 1, :deltas]], long_metrics: nil, kern: [], kern_layout: :open_type, gpos: nil, names: { 1 => "Proof Sans", 2 => "Regular" }, mac_names: {}, unicode_names: {}, other_names: {}, language_tags: [], weight: 400, width: 5, fs_selection: 0, mac_style: 0, italic_angle: 0, tops: {}, long_offsets: false, notdef_top: nil, drawings: {}, bearings: {}, compact: nil) = super
 
   # How wide the missing glyph is.
   NOTDEF = 500
 
   # The tables of the face, by tag.
-  def tables = { "head" => head, "hhea" => hhea, "OS/2" => os2, "cmap" => CharacterMaps.new(codes, cmaps).cast, "hmtx" => hmtx, "name" => Names.new(names, mac_names, unicode_names, other_names).cast, "post" => post, **kerning, **outlines, **compact_outlines }
+  def tables = { "head" => head, "hhea" => hhea, "OS/2" => os2, "cmap" => CharacterMaps.new(codes, cmaps).cast, "hmtx" => hmtx, "name" => Names.new(names, mac_names, unicode_names, other_names, language_tags).cast, "post" => post, **kerning, **outlines, **compact_outlines }
 
   # The bytes of a font file that holds the face alone.
   def cast = Foundry.sfnt(tables, at: 0)

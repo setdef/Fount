@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `Fount::Font#width` raises `Fount::Malformed` for a face whose horizontal metrics have no advances, where it gave a number read from the wrong place in the font file.
 - `Fount::Face#weight` is from 1 to 1000 for a face whose weight class is outside that range, and `Fount::Library#face` matches the face by the same weight. Such a face has the weight of one without an `OS/2` table: 700 when its font header marks it bold, and 400 when it doesn't, which a style name such as Light corrects. macOS's Apple Chancery has 400, where 0.4.0 gives 0.
+- `Fount::Face#family` and `Fount::Face#style` read the language tags of a font file's names, such as `en` or `zh-Hant-HK`, so a name tagged as English comes with the other English names instead of those in another language. A name of the Unicode platform with a tag for another language now comes after the English names for the Macintosh, where 0.4.0 puts it before them.
 
 ### Security
 

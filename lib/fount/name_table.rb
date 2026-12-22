@@ -14,11 +14,13 @@ module Fount
 
     private def named(ids) = records(ids).select(&:readable?)
 
-    private def records(ids) =
+    private def records(ids)
       # Only the records of those IDs are made, since a face has hundreds of
       # others, and listing the faces of a system's fonts reads each face's
       # names.
-      places(ids).map { NameRecord.at(bytes, it) }
+      tags = LanguageTags.new(bytes)
+      places(ids).map { NameRecord.at(bytes, it, tags) }
+    end
 
     private def places(ids) = listed_ids.then { |all| all.each_index.select { ids.include?(all[it]) } }
 

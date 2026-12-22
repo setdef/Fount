@@ -4,16 +4,14 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class NameRecord < Data.define(:bytes)
+  class NameRecord < Data.define(:bytes, :tags)
     SIZE = 12
 
-    def self.at(table, index) = new(table.from(offset(index)))
+    def self.at(table, index, tags) = new(table.from(offset(index)), tags)
 
     def self.ids(table, count) = table.slice(offset(0), SIZE * count).unpack("x6nx4" * count)
 
     def self.offset(index) = 6 + (SIZE * index)
-
-    private_class_method :offset
 
     def readable? = locale.readable?
 
@@ -31,7 +29,7 @@ module Fount
 
     private def locale =
       # A record starts with its platform, its encoding, and its language.
-      NameLocale.new(bytes)
+      NameLocale.new(bytes, tags)
   end
   private_constant :NameRecord
 end

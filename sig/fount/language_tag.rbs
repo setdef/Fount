@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # One language-tag record of a naming table: where a tag of BCP 47, such as
+  # "en" or "zh-Hant-HK", is among the table's strings, in UTF-16BE.
+  #
+  # Private to Fount: a caller can't name it.
+  class LanguageTag < Data
+    # How long a record is.
+    SIZE: Integer
+
+    # "en" in UTF-16BE, the tag of English.
+    ENGLISH: String
+
+    # "en-" in UTF-16BE, the start of a tag of English with more subtags.
+    SUBTAGGED: String
+
+    # The tag whose record is +record+, in the table's +storage+.
+    def self.new: (Bytes record, Bytes storage) -> instance
+
+    def initialize: (Bytes record, Bytes storage) -> void
+
+    # The record's bytes.
+    attr_reader record: Bytes
+
+    # The table's strings.
+    attr_reader storage: Bytes
+
+    # Whether the tag is of English: "en", alone or followed by a hyphen and
+    # subtags, in any case. False for a tag that runs past the end of the
+    # table.
+    def english?: () -> bool
+
+    private def start: () -> String
+
+    private def whole?: () -> bool
+
+    private def start_length: () -> Integer
+
+    private def length: () -> Integer
+
+    private def offset: () -> Integer
+  end
+end

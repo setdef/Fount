@@ -54,6 +54,30 @@ class FaceTest < Minitest::Test
     assert_equal languages.map { "Proof #{it}" }, face(Foundry.new(names: languages.to_h { [[1, it], "Proof #{it}"] })).families
   end
 
+  # A language ID from 0x8000 on stands for one of a naming table's language
+  # tags, the first for 0x8000.
+  def test_a_name_with_an_english_tag_comes_before_one_in_another_language = ["en", "en-GB", "EN-us", "en-Latn-US"].each { assert_equal "Proof Sans", face(Foundry.new(names: { [1, 0x404] => "校樣", [1, 0x8000] => "Proof Sans" }, language_tags: [it])).family, it }
+
+  def test_names_with_english_tags_come_with_their_platforms_english_names
+    names = { names: { [1, 0x404] => "校樣", [1, 0x8001] => "Proof Sans" }, unicode_names: { [1, 0x8000] => "Proof Uni" }, mac_names: { [1, 0x8000] => "Proof Mac" }, language_tags: %w[en en-GB] }
+
+    assert_equal ["Proof Sans", "Proof Uni", "Proof Mac", "校樣"], face(Foundry.new(**names)).families
+  end
+
+  def test_a_unicode_platform_name_with_another_tag_comes_with_the_other_languages_for_windows
+    names = { names: { [1, 0x404] => "校樣" }, unicode_names: { [1, 0x8000] => "Épreuve" }, mac_names: { 1 => "Proof Mac" }, language_tags: ["fr"] }
+
+    assert_equal ["Proof Mac", "Épreuve", "校樣"], face(Foundry.new(**names)).families
+  end
+
+  def test_a_tag_that_only_starts_like_english_is_another_language = ["eng", "enx-US", "e", ""].each { assert_equal "Proof Mac", tagged_beside_mac_english([it]).family, it.inspect }
+
+  # The table's one tag is for 0x8000, so it has none for 0x8001. The name
+  # is still one of the face's families.
+  def test_a_name_whose_tag_the_table_lacks_is_in_another_language = assert_equal ["Proof Mac", "Proof Tagged"], tagged_beside_mac_english(["en"], 0x8001).families
+
+  def test_a_table_without_language_tags_has_none_for_a_language_id_from_0x8000 = assert_equal ["Proof Mac", "Proof Tagged"], tagged_beside_mac_english([]).families
+
   # Traditional Chinese, 0x404, comes before American English in the table.
   def test_a_face_names_its_family_in_english_before_another_language = assert_equal "Proof Sans", face(Foundry.new(names: { [1, 0x404] => "校樣", 1 => "Proof Sans" })).family
 
@@ -173,6 +197,11 @@ class FaceTest < Minitest::Test
 
     assert_equal [400, false], [face.weight, face.italic?]
   end
+
+  # A face that has a name for the Unicode platform in the language of
+  # +language+, and one for the Macintosh in English, which comes before a
+  # Unicode platform name in another language and after one in English.
+  private def tagged_beside_mac_english(tags, language = 0x8000) = face(Foundry.new(names: {}, unicode_names: { [1, language] => "Proof Tagged" }, mac_names: { 1 => "Proof Mac" }, language_tags: tags))
 
   private def styled(style, weight: 400) = face(Foundry.new(names: { 1 => "Proof Sans", 2 => style }, weight:))
 

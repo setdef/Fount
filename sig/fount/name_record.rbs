@@ -10,23 +10,29 @@ module Fount
     # How long a record is.
     SIZE: Integer
 
-    # The record at +index+ of the naming table +table+.
-    def self.at: (Bytes table, Integer index) -> NameRecord
+    # The record at +index+ of the naming table +table+, whose language tags
+    # are +tags+.
+    def self.at: (Bytes table, Integer index, LanguageTags tags) -> NameRecord
 
     # The name IDs of the +count+ records of the naming table +table+, in
     # order.
     def self.ids: (Bytes table, Integer count) -> Array[untyped]
 
-    # Where the record at +index+ starts in its table.
-    private def self.offset: (Integer index) -> Integer
+    # Where the record at +index+ starts in its table, which, for the count
+    # of records, is where they end.
+    def self.offset: (Integer index) -> Integer
 
-    # The record whose bytes are +bytes+.
-    def self.new: (Bytes bytes) -> instance
+    # The record whose bytes are +bytes+, in a table whose language tags are
+    # +tags+.
+    def self.new: (Bytes bytes, LanguageTags tags) -> instance
 
-    def initialize: (Bytes bytes) -> void
+    def initialize: (Bytes bytes, LanguageTags tags) -> void
 
     # The record's bytes.
     attr_reader bytes: Bytes
+
+    # The language tags of the record's table.
+    attr_reader tags: LanguageTags
 
     # Whether the record is in a locale the gem reads.
     def readable?: () -> bool

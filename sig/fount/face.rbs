@@ -51,6 +51,15 @@ module Fount
     # another language, and then one for the Macintosh in another
     # language. Of names alike in that, the one the font file lists first
     # comes first. Empty for a face whose naming table has no family.
+    #
+    # In a font file, a name's language can be a tag, such as "en" or
+    # "zh-Hant-HK", in place of a number. A name tagged "en", alone or
+    # followed by a region or another subtag, in any case, is in English:
+    # for Windows, it comes with the names in American English, and for the
+    # Unicode platform, where that platform's names do. A name with another
+    # tag, or with the number of a tag the font file doesn't have, is in
+    # another language, and one for the Unicode platform then comes with
+    # those for Windows in another language.
     def family: () -> String
 
     # The face's style, such as "Demi Bold Italic": its typographic

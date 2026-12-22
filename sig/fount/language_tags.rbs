@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The language-tag records of a naming table of version 1: tags of BCP 47
+  # for the languages of name records of any platform. A table of version 0
+  # has none.
+  #
+  # Private to Fount: a caller can't name it.
+  class LanguageTags < Data
+    # The tags of the naming table whose bytes are +table+.
+    def self.new: (Bytes table) -> instance
+
+    def initialize: (Bytes table) -> void
+
+    # The naming table's bytes.
+    attr_reader table: Bytes
+
+    # Whether the tag at +index+, from 0, is of English by
+    # LanguageTag#english?. False for an index without a record, and for a
+    # record that runs past the end of the table.
+    def english?: (Integer index) -> bool
+
+    private def tag: (Integer index) -> LanguageTag
+
+    private def record: (Integer index) -> Bytes
+
+    private def first_place: () -> Integer
+
+    private def storage: () -> Bytes
+
+    private def count: () -> Integer
+
+    private def count_place: () -> Integer
+  end
+end
