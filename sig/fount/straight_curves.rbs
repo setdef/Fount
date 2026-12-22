@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The operators that draw curves each of which starts and ends along the
+  # same axis.
+  #
+  # Private to Fount: a caller can't name it.
+  class StraightCurves < Data
+    include PathOperands
+
+    # hhcurveto when +axis+ is :across, and vvcurveto when it is :up, with
+    # +operands+.
+    def self.new: (Array[Integer] operands, Symbol axis) -> instance
+
+    def initialize: (Array[Integer] operands, Symbol axis) -> void
+
+    # The operands, from the first to the last.
+    attr_reader operands: Array[Integer]
+
+    # The axis that each curve starts and ends along.
+    attr_reader axis: Symbol
+
+    # The curves.
+    def strokes: () -> Array[stroke]
+
+    # The curves, the first of which starts +off+ its axis by that much.
+    def leading: (Integer off) -> Array[stroke]
+
+    private def unled: () -> StraightCurves
+
+    private def curves: () -> Array[TangentCurve]
+
+    private def led?: () -> bool
+  end
+end

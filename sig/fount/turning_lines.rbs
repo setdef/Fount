@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The operators that draw lines along one axis and the other by turns.
+  #
+  # Private to Fount: a caller can't name it.
+  class TurningLines < Data
+    # hlineto when +axes+ are :across and then :up, and vlineto when they are
+    # the other way around, with the length of each line in +operands+.
+    def self.new: (Array[Integer] operands, Array[Symbol] axes) -> instance
+
+    def initialize: (Array[Integer] operands, Array[Symbol] axes) -> void
+
+    # The operands, from the first to the last.
+    attr_reader operands: Array[Integer]
+
+    # The axis of the first line, and that of the second.
+    attr_reader axes: Array[Symbol]
+
+    # The lines.
+    def strokes: () -> Array[stroke]
+
+    private def axis: (Integer index) -> Symbol
+  end
+end

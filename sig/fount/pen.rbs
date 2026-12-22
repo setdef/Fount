@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # What draws a glyph's contours, each stroke from where the last one ended.
+  #
+  # Private to Fount: a caller can't name it.
+  class Pen
+    @at: Displacement
+
+    @contours: Array[Array[stroke]]
+
+    # A pen at the glyph's origin.
+    def initialize: () -> void
+
+    # Starts a contour +displacement+ from where the pen is.
+    def move: (Displacement displacement) -> void
+
+    # Draws each of +strokes+ in the contour started last, or in one that
+    # starts at the origin.
+    def draw: (Array[stroke] strokes) -> void
+
+    # The contours drawn. Each is the point it starts at, alone, and then its
+    # strokes, whose points are displacements from the glyph's origin. A
+    # contour that ends away from its start is closed by a line, which isn't
+    # among its strokes.
+    def contours: () -> Array[Array[stroke]]
+
+    private def advance: (Displacement displacement) -> Displacement
+  end
+end

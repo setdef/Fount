@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The operators that draw curves each of which starts along one axis and
+  # ends along the other, where the next one starts.
+  #
+  # Private to Fount: a caller can't name it.
+  class TurningCurves < Data
+    include PathOperands
+
+    # hvcurveto when +axes+ are :across and then :up, and vhcurveto when they
+    # are the other way around, with +operands+.
+    def self.new: (Array[Integer] operands, Array[Symbol] axes) -> instance
+
+    def initialize: (Array[Integer] operands, Array[Symbol] axes) -> void
+
+    # The operands, from the first to the last.
+    attr_reader operands: Array[Integer]
+
+    # The axis the first curve starts along, and the one it ends along.
+    attr_reader axes: Array[Symbol]
+
+    # The curves.
+    def strokes: () -> Array[stroke]
+
+    private def last?: () -> bool
+
+    private def curve: () -> TangentCurve
+
+    private def following: () -> Array[stroke]
+
+    private def rest: () -> TurningCurves
+
+    private def tail: () -> Integer
+  end
+end

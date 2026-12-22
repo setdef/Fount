@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The operator flex1, which draws a pair of curves that ends at the height it
+  # starts at, or straight above or below its start.
+  #
+  # Private to Fount: a caller can't name it.
+  class ReturningFlex < Data
+    include PathOperands
+
+    # The pair of curves with +operands+.
+    def self.new: (Array[Integer] operands) -> instance
+
+    def initialize: (Array[Integer] operands) -> void
+
+    # The operands, from the first to the last.
+    attr_reader operands: Array[Integer]
+
+    # The two curves.
+    def strokes: () -> Array[stroke]
+
+    private def displacements: () -> Array[Displacement]
+
+    private def finish: () -> Displacement
+  end
+end

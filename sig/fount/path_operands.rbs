@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # What has the operands of an operator that draws.
+  interface _Operated
+    # The operands, from the first to the last.
+    def operands: () -> Array[Integer]
+  end
+
+  # The operands of an operator that draws, counted as they are read.
+  #
+  # Private to Fount: a caller can't name it.
+  module PathOperands : _Operated
+    # The operand at +place+, from 0, or from the last for a negative +place+.
+    # Malformed when there is no such operand.
+    def operand: (Integer place) -> Integer
+
+    # The first +count+ operands, or Malformed when there are fewer.
+    def first: (Integer count) -> Array[Integer]
+
+    # The operands in groups of +size+, or Malformed when there is no group,
+    # or an operand is left over.
+    def groups: (Integer size) -> Array[Array[Integer]]
+
+    private def grouped?: (Integer size) -> bool
+
+    private def left_over: (Integer size) -> Integer
+
+    private def misnumbered: () -> bot
+  end
+end

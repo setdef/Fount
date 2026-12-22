@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The operators that move the pen to where a contour starts.
+  #
+  # Private to Fount: a caller can't name it.
+  class Moves < Data
+    include PathOperands
+
+    # The move with +operands+, and maybe the glyph's width before them.
+    def self.new: (Array[Integer] operands) -> instance
+
+    def initialize: (Array[Integer] operands) -> void
+
+    # The operands, from the first to the last.
+    attr_reader operands: Array[Integer]
+
+    # hmoveto: a move to the right.
+    def across: () -> Displacement
+
+    # vmoveto: a move upward.
+    def up: () -> Displacement
+
+    # rmoveto: a move along both axes.
+    def both_ways: () -> Displacement
+  end
+end

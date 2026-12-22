@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A curve that starts along one axis and ends along the same one or the
+  # other.
+  #
+  # Private to Fount: a caller can't name it.
+  class TangentCurve < Data
+    include PathOperands
+
+    # How many operands it has.
+    SIZE: Integer
+
+    # The curve that starts along the first of +axes+ and ends along the last,
+    # each :across or :up. The first of its four +operands+ is how far its
+    # first control point is along the one axis, the next two are how far to
+    # the right and upward its second is from there, and the last is how far
+    # its end is along the other axis.
+    def self.new: (Array[Integer] operands, Array[Symbol] axes) -> instance
+
+    def initialize: (Array[Integer] operands, Array[Symbol] axes) -> void
+
+    # The operands, from the first to the last.
+    attr_reader operands: Array[Integer]
+
+    # The axis it starts along, and the one it ends along.
+    attr_reader axes: Array[Symbol]
+
+    # The curve, with its first control point +lead+ off its axis, and its end
+    # +tail+ off its axis.
+    def stroke: (?Integer lead, ?Integer tail) -> stroke
+
+    private def along: (Integer place, Integer off) -> Displacement
+  end
+end

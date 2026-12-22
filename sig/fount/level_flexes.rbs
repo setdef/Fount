@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The operators that draw a pair of curves that starts and ends at one
+  # height and is level where the curves join. The pair is so shallow that a
+  # rasterizer may draw it as a line at a small size, and the operators leave
+  # out the operands that follow from the others.
+  #
+  # Private to Fount: a caller can't name it.
+  class LevelFlexes < Data
+    include PathOperands
+
+    # The pair of curves with +operands+.
+    def self.new: (Array[Integer] operands) -> instance
+
+    def initialize: (Array[Integer] operands) -> void
+
+    # The operands, from the first to the last.
+    attr_reader operands: Array[Integer]
+
+    # hflex: a pair that is level at its start and its end too.
+    def level: () -> Array[stroke]
+
+    # hflex1: a pair that may start and end at a tilt.
+    def tilted: () -> Array[stroke]
+
+    private def undoing_rise: () -> Array[Integer]
+
+    private def level_at_joint: () -> Array[Integer]
+
+    private def back_down: () -> Integer
+  end
+end

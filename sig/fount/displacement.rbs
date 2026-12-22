@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # How far a point is from the one before it, or from the glyph's origin, in
+  # whatever unit its two numbers count.
+  #
+  # Private to Fount: a caller can't name it.
+  class Displacement < Data
+    # The displacement of +length+ to the right, and of +off+ upward.
+    def self.across: (Integer length, ?Integer off) -> Displacement
+
+    # The displacement of +length+ upward, and of +off+ to the right.
+    def self.up: (Integer length, ?Integer off) -> Displacement
+
+    # The displacement that each two of +operands+ give.
+    def self.pairs: (Array[Integer] operands) -> Array[Displacement]
+
+    # The displacement of +across+ to the right, and of +up+ upward.
+    def self.new: (Integer across, Integer up) -> instance
+
+    def initialize: (Integer across, Integer up) -> void
+
+    # How far to the right it is.
+    attr_reader across: Integer
+
+    # How far upward it is.
+    attr_reader up: Integer
+
+    # This displacement and then +other+.
+    def +: (Displacement other) -> Displacement
+
+    # The displacement that undoes the lesser of #across and #up, and goes
+    # +length+ along the axis of the greater, or upward when they are equal.
+    def undone_but: (Integer length) -> Displacement
+
+    private def steep?: () -> bool
+  end
+end

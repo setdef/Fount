@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A line, as its end, or a cubic curve, as its two control points and its
+  # end.
+  type stroke = Array[Displacement]
+
+  # The operators that draw lines and curves in any direction.
+  #
+  # Private to Fount: a caller can't name it.
+  class Strokes < Data
+    include PathOperands
+
+    # The strokes whose points +operands+ give, two for each.
+    def self.new: (Array[Integer] operands) -> instance
+
+    def initialize: (Array[Integer] operands) -> void
+
+    # The operands, from the first to the last.
+    attr_reader operands: Array[Integer]
+
+    # rlineto: lines.
+    def lines: () -> Array[stroke]
+
+    # rrcurveto: curves.
+    def curves: () -> Array[stroke]
+
+    # rcurveline: curves, and then a line.
+    def curves_and_line: () -> Array[stroke]
+
+    # rlinecurve: lines, and then a curve.
+    def lines_and_curve: () -> Array[stroke]
+
+    private def drawn: (Integer size) -> Array[stroke]
+
+    private def before_last: (Integer count) -> Strokes
+
+    private def last: (Integer count) -> Strokes
+  end
+end
