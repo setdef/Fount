@@ -11,13 +11,15 @@ module Fount
 
     def self.of(font, operators) = new(font, font.dictionary, operators)
 
-    def contours(glyph) = program(shared(glyph)).contours(charstrings[glyph])
+    def contours(glyph) = Pen.new.tap { draw(glyph, it) }.contours
+
+    private def draw(glyph, pen) = program(shared(glyph), pen).run(charstrings[glyph])
 
     private def shared(glyph) = FontDictionaries.new(font, top_dictionary).private_dictionary(glyph)
 
-    private def program(shared) = GlyphDrawing.new.then { GlyphProgram.new(subroutines(shared), RunLimit.new, it, performers(it, shared)) }
+    private def program(shared, pen) = OperandStack.new.then { GlyphProgram.of(subroutines(shared), it, performers(it, shared, pen)) }
 
-    private def performers(drawing, shared) = Performers.new(drawing, operators.on(drawing.stack, shared))
+    private def performers(stack, shared, pen) = operators.on(stack, shared).merge(PathOperators.new(stack, pen).by_operator)
 
     private def charstrings = font.index(top_dictionary.offset(CHARSTRINGS))
 

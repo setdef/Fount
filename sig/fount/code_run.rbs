@@ -28,8 +28,6 @@ module Fount
 
     private def step: (Integer operator) -> void
 
-    private def drawing: () -> GlyphDrawing
-
     private def hints: () -> StemHints
 
     private def hint: () -> void

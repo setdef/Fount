@@ -1,16 +1,26 @@
+# frozen_string_literal: true
+
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  # One glyph's charstring, the program that draws it, and what it draws.
+  # The run of one glyph's charstring, the program that draws it: the operands
+  # that no operator has taken yet, the stem hints declared so far, and what
+  # does each operator.
   #
   # Private to Fount: a caller can't name it.
   class GlyphProgram < Data
-    # A program that calls +subroutines+, within +limit+, and draws in
-    # +drawing+, by +performers+.
-    def self.new: (Hash[Symbol, Subroutines] subroutines, RunLimit limit, GlyphDrawing drawing, Performers performers) -> instance
+    # How many operands compose an accented letter at the end of a program.
+    ACCENT: Integer
 
-    def initialize: (Hash[Symbol, Subroutines] subroutines, RunLimit limit, GlyphDrawing drawing, Performers performers) -> void
+    # A program that hasn't run, which calls +subroutines+, puts its operands
+    # on +stack+, and has +performers+ do its operators.
+    def self.of: (Hash[Symbol, Subroutines] subroutines, OperandStack stack, Hash[Integer, _Performer] performers) -> GlyphProgram
+
+    # The same program, within +limit+, with +hints+ declared.
+    def self.new: (Hash[Symbol, Subroutines] subroutines, RunLimit limit, OperandStack stack, StemHints hints, Hash[Integer, _Performer] performers) -> instance
+
+    def initialize: (Hash[Symbol, Subroutines] subroutines, RunLimit limit, OperandStack stack, StemHints hints, Hash[Integer, _Performer] performers) -> void
 
     # The subroutines it may call: the :local ones, of the glyph's font
     # dictionary, and the :global ones, of the whole font.
@@ -19,26 +29,33 @@ module Fount
     # What bounds the code it runs.
     attr_reader limit: RunLimit
 
-    # What it has drawn.
-    attr_reader drawing: GlyphDrawing
+    # The operands that no operator has taken yet.
+    attr_reader stack: OperandStack
 
-    # Who does each operator that doesn't say what runs next.
-    attr_reader performers: Performers
+    # The stem hints declared so far.
+    attr_reader hints: StemHints
 
-    # The contours that the charstring +code+ draws, in 65,536ths of a design
-    # unit, as Pen#contours gives them. Malformed when Fount can't follow it
-    # within #limit.
-    def contours: (String code) -> Array[Array[Point]]
+    # What does each operator that a CodeRun doesn't, by its number.
+    attr_reader performers: Hash[Integer, _Performer]
+
+    # Runs the charstring +code+ to its end. Malformed when Fount can't follow
+    # it within #limit.
+    def run: (String code) -> void
 
     # Runs the subroutine of +kind+, :local or :global, whose number is the
     # last operand.
     def call: (Symbol kind) -> void
 
-    # Does what +operator+ says, or raises Malformed when it can't.
+    # Does what +operator+ says, or raises Malformed when it can't, or no
+    # performer does that operator.
     def perform: (Integer operator) -> void
 
-    private def subroutine: (Symbol kind) -> String
+    # Ends the program, or raises Unsupported when its operands compose an
+    # accented letter.
+    def finish: () -> bot
 
-    private def run: (String code) -> void
+    private def follow: (String code) -> void
+
+    private def subroutine: (Symbol kind) -> String
   end
 end

@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  module PathOperators
+  class PathOperators < Data.define(:stack, :pen)
     MOVES = {
       4 => -> (operands) { Moves.new(operands).up },
       21 => -> (operands) { Moves.new(operands).both_ways },
@@ -33,11 +33,11 @@ module Fount
       0x0C25 => -> (operands) { ReturningFlex.new(operands).strokes },
     }.freeze
 
-    def self.perform(operator, operands, pen) = MOVES.key?(operator) ? pen.move(MOVES.fetch(operator).call(operands)) : pen.draw(strokes(operator).call(operands))
+    def by_operator = [*MOVES.keys, *STROKES.keys].to_h { [it, self] }
 
-    def self.strokes(operator) = STROKES.fetch(operator) { raise Malformed, "a glyph's program has an unknown operator, #{it}" }
+    def perform(operator) = MOVES.key?(operator) ? pen.move(made(MOVES, operator)) : pen.draw(made(STROKES, operator))
 
-    private_class_method :strokes
+    private def made(operators, operator) = operators.fetch(operator).call(stack.take)
   end
   private_constant :PathOperators
 end

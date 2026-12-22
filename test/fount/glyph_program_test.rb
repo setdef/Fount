@@ -138,10 +138,10 @@ class GlyphProgramTest < Minitest::Test
   end
 
   # The points of each contour that +program+ draws, in design units.
-  private def points(program, local: [], global: []) = program({ local: subroutines(local), global: subroutines(global) }, Fount.const_get(:RunLimit).new).contours(Charstring.new(program).cast).map { |contour| contour.map { [it.x.fdiv(65_536), it.y.fdiv(65_536)] } }
+  private def points(program, local: [], global: []) = Fount.const_get(:Pen).new.tap { program({ local: subroutines(local), global: subroutines(global) }, it).run(Charstring.new(program).cast) }.contours.map { |contour| contour.map { [it.x.fdiv(65_536), it.y.fdiv(65_536)] } }
 
-  # A program with the operators of a CFF font.
-  private def program(subroutines, limit) = Fount.const_get(:GlyphDrawing).new.then { Fount.const_get(:GlyphProgram).new(subroutines, limit, it, Fount.const_get(:Performers).new(it, Fount.const_get(:Calculators).on(it.stack, nil))) }
+  # A program with the operators of a CFF font, which draws with +pen+.
+  private def program(subroutines, pen) = Fount.const_get(:OperandStack).new.then { Fount.const_get(:GlyphProgram).of(subroutines, it, Fount.const_get(:Calculators).on(it, nil).merge(Fount.const_get(:PathOperators).new(it, pen).by_operator)) }
 
   private def assert_malformed(program, **) = assert_raises(Fount::Malformed) { points(program, **) }
 

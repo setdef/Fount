@@ -50,17 +50,19 @@ module Fount
     # The operators that only the font's version of the format has.
     attr_reader operators: _Operators
 
-    # The contours of +glyph+, as GlyphProgram#contours gives them. Malformed
-    # when Fount can't follow the glyph's program.
+    # The contours of +glyph+, in 65,536ths of a design unit, as Pen#contours
+    # gives them. Malformed when Fount can't follow the glyph's program.
     def contours: (Integer glyph) -> Array[Array[Point]]
+
+    private def draw: (Integer glyph, Pen pen) -> void
 
     private def charstrings: () -> ObjectIndex
 
     private def shared: (Integer glyph) -> PrivateDictionary
 
-    private def program: (PrivateDictionary shared) -> GlyphProgram
+    private def program: (PrivateDictionary shared, Pen pen) -> GlyphProgram
 
-    private def performers: (GlyphDrawing drawing, PrivateDictionary shared) -> Performers
+    private def performers: (OperandStack stack, PrivateDictionary shared, Pen pen) -> Hash[Integer, _Performer]
 
     private def subroutines: (PrivateDictionary shared) -> Hash[Symbol, Subroutines]
   end

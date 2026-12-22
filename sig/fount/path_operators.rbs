@@ -5,7 +5,7 @@ module Fount
   # The operators of a glyph's program that draw its outline.
   #
   # Private to Fount: a caller can't name it.
-  module PathOperators
+  class PathOperators < Data
     # Where each operator that starts a contour moves the pen to, from where
     # it is.
     MOVES: Hash[Integer, ^(Array[Integer] operands) -> Displacement]
@@ -16,10 +16,25 @@ module Fount
     # What each other operator draws.
     STROKES: Hash[Integer, ^(Array[Integer] operands) -> Array[stroke]]
 
-    # Has +pen+ move or draw as +operator+ and +operands+ say, or raises
-    # Malformed for an operator that doesn't exist or lacks an operand.
-    def self.perform: (Integer operator, Array[Integer] operands, Pen pen) -> void
+    # The operators that take their operands from +stack+ and draw with
+    # +pen+.
+    def self.new: (OperandStack stack, Pen pen) -> instance
 
-    private def self.strokes: (Integer operator) -> (^(Array[Integer] operands) -> Array[stroke])
+    def initialize: (OperandStack stack, Pen pen) -> void
+
+    # The operands.
+    attr_reader stack: OperandStack
+
+    # What they draw with.
+    attr_reader pen: Pen
+
+    # This performer, by the number of each of those operators.
+    def by_operator: () -> Hash[Integer, _Performer]
+
+    # Has the pen move or draw as +operator+ and every operand say, or raises
+    # Malformed when there is a wrong number of operands.
+    def perform: (Integer operator) -> void
+
+    private def made: [T] (Hash[Integer, ^(Array[Integer] operands) -> T] operators, Integer operator) -> T
   end
 end

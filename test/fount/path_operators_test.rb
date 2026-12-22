@@ -47,7 +47,6 @@ class PathOperatorsTest < Minitest::Test
   def test_a_move_alone_draws_nothing = assert_empty points([21, [1, 1]], [22, [1]])
 
   {
-    "an operator that doesn't exist" => [2, []],
     "vmoveto without operands" => [4, []],
     "rlineto with an odd number of operands" => [5, [1, 2, 3]],
     "rrcurveto with 8 operands" => [8, [1] * 8],
@@ -64,7 +63,12 @@ class PathOperatorsTest < Minitest::Test
     define_method(:"test_#{name.tr(' ', '_')}_is_malformed") { assert_raises(Fount::Malformed) { points([operator, operands]) } }
   end
 
-  private def contours(*operators) = Fount.const_get(:Pen).new.tap { |pen| operators.each { |operator, operands| Fount.const_get(:PathOperators).perform(operator, operands, pen) } }.contours
+  private def contours(*operators) = Fount.const_get(:Pen).new.tap { |pen| operators.each { |operator, operands| perform(operator, operands, pen) } }.contours
+
+  private def perform(operator, operands, pen) = Fount.const_get(:OperandStack).new.then do |stack|
+    operands.each { stack.push(it) }
+    Fount.const_get(:PathOperators).new(stack, pen).perform(operator)
+  end
 
   # The points of each contour, from the glyph's origin.
   private def points(*operators) = contours(*operators).map { |contour| contour.map { [it.x, it.y] } }
