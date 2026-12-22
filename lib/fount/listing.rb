@@ -6,13 +6,13 @@
 module Fount
   class Listing < Data.define(:path, :index, :families, :weight, :italic)
     def self.all(path)
-      FontFile.new(path).faces.each_with_index.map { |face, index| of(face, path, index) }
+      Collection.of(Source.new(path)).identities.each_with_index.map { |identity, index| of(identity, path, index) }
     rescue Malformed, SystemCallError
       # A file that can't be read as a font has no listings.
       []
     end
 
-    def self.of(face, path, index) = new(path, index, face.families, face.weight, face.italic?)
+    def self.of(identity, path, index) = new(path, index, identity.families, identity.weight, identity.italic?)
 
     def family?(name) = families.any? { it.casecmp?(name) }
 

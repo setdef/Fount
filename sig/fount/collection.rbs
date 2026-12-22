@@ -29,10 +29,15 @@ module Fount
     # The faces the file holds, in the order the collection lists them.
     def faces: () -> Array[Face]
 
+    # The identity of each of those faces, in the same order.
+    def identities: () -> Array[Identity]
+
     # Where each face starts in the file, in the order the collection
     # lists them, or the start of the file for a file that holds one
     # face.
     def offsets: () -> Array[Integer]
+
+    private def tables: () -> Array[Tables]
 
     private def listed: () -> Array[Integer]
 

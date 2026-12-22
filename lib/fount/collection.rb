@@ -11,7 +11,11 @@ module Fount
 
     def self.of(source) = new(source, source.read(0, 12))
 
-    def faces = offsets.map { Tables.read(source, it).face }
+    def faces = tables.map(&:face)
+
+    def identities = tables.map { Identity.new(it) }
+
+    private def tables = offsets.map { Tables.read(source, it) }
 
     def offsets = collection? ? listed : [0]
 
