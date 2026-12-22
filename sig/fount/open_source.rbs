@@ -7,13 +7,16 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class OpenSource < Data
-    # The font file open as +file+.
-    def self.new: (File file) -> instance
+    # The font file open as +file+, which is +size+ bytes long.
+    def self.new: (File file, Integer size) -> instance
 
-    def initialize: (File file) -> void
+    def initialize: (File file, Integer size) -> void
 
     # The font file, open for reading in binary.
     attr_reader file: File
+
+    # How many bytes the file had when it was opened.
+    attr_reader size: Integer
 
     # Where the font file is.
     def path: () -> String

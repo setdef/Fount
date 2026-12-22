@@ -7,18 +7,18 @@ module Fount
   class Extent < Data.define(:offset, :length)
     def finish = offset + length
 
-    def read(file)
+    def read(file, size)
       file.seek(offset)
-      whole(file.read(held(file)).to_s)
+      whole(file.read(held(size)).to_s)
     end
 
     private def whole(data) = (data.bytesize == length) ? data : nil
 
-    private def held(file) =
+    private def held(size) =
       # Ruby takes memory for every byte a read asks for before it reads, and a
       # length from a font file can be 4 GB, so a read asks for no more than the
       # file has from the offset on.
-      (file.size - offset).clamp(0, length)
+      (size - offset).clamp(0, length)
   end
   private_constant :Extent
 end

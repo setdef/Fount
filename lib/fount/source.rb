@@ -7,7 +7,7 @@ module Fount
   class Source < Data.define(:path)
     def read(offset, length) = open { it.read(offset, length) }
 
-    def open = File.open(path, "rb") { yield OpenSource.new(it) }
+    def open = File.open(path, "rb") { yield OpenSource.new(it, it.size) }
   end
   private_constant :Source
 end
