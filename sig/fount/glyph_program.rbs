@@ -6,9 +6,6 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class GlyphProgram < Data
-    # A program that draws from nothing, calling +subroutines+, within +limit+.
-    def self.of: (Hash[Symbol, Subroutines] subroutines, RunLimit limit) -> GlyphProgram
-
     # A program that calls +subroutines+, within +limit+, and draws in
     # +drawing+, by +performers+.
     def self.new: (Hash[Symbol, Subroutines] subroutines, RunLimit limit, GlyphDrawing drawing, Performers performers) -> instance

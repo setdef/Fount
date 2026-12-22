@@ -10,8 +10,6 @@ module Fount
     # How many bytes the count of an index takes up.
     COUNT_WIDTH = 2
 
-    def fill_rule = :even_odd
-
     def dictionary = CompactDictionary.read(dictionaries[0])
 
     def subroutines =
@@ -21,11 +19,8 @@ module Fount
     def index(offset) = ObjectIndex.new(bytes.from(offset), COUNT_WIDTH)
 
     private def dictionaries =
-      # The header, whose third byte is its size, is followed by an index of
-      # names.
-      index(header[2]).following
-
-    private def header = UnsignedNumbers.new(bytes, 1).tap { raise Malformed, "the CFF table isn't of version 1" unless it[0] == VERSION }
+      # An index of names is between the header and the dictionaries.
+      index(CompactHeader.new(bytes, VERSION).size).following
   end
   private_constant :CompactFont
 end

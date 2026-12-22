@@ -2,6 +2,28 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
+  # A version of the table that a font in the compact font format is in.
+  interface _CompactTable
+    # The table's bytes, from which its dictionaries count their offsets.
+    def bytes: () -> Bytes
+
+    # The font's top dictionary, which says where its other parts are.
+    def dictionary: () -> CompactDictionary
+
+    # The subroutines that any glyph's program may call.
+    def subroutines: () -> ObjectIndex
+
+    # The index at +offset+.
+    def index: (Integer offset) -> ObjectIndex
+  end
+
+  # The operators that only one version of the format has.
+  interface _Operators
+    # What does them, each by the operators it does, for the operands of
+    # +stack+, in the program of a glyph whose private dictionary is +shared+.
+    def on: (OperandStack stack, PrivateDictionary shared) -> Hash[Array[Integer], _Performer]
+  end
+
   # The glyphs of a font in the compact font format, by the programs that draw
   # them.
   #
@@ -10,22 +32,23 @@ module Fount
     # The operator that says where the glyphs' charstrings are.
     CHARSTRINGS: Integer
 
-    # The glyphs of +font+.
-    def self.of: (CompactFont font) -> CompactGlyphs
+    # The glyphs of +font+, whose programs may have +operators+ besides those
+    # that every version has.
+    def self.of: (_CompactTable font, _Operators operators) -> CompactGlyphs
 
-    # The glyphs of +font+, whose top dictionary is +top_dictionary+.
-    def self.new: (CompactFont font, CompactDictionary top_dictionary) -> instance
+    # The same glyphs, given the font's top dictionary too.
+    def self.new: (_CompactTable font, CompactDictionary top_dictionary, _Operators operators) -> instance
 
-    def initialize: (CompactFont font, CompactDictionary top_dictionary) -> void
+    def initialize: (_CompactTable font, CompactDictionary top_dictionary, _Operators operators) -> void
 
     # The font.
-    attr_reader font: CompactFont
+    attr_reader font: _CompactTable
 
     # The font's top dictionary.
     attr_reader top_dictionary: CompactDictionary
 
-    # The rule that the glyphs' contours are filled by.
-    def fill_rule: () -> (:nonzero | :even_odd)
+    # The operators that only the font's version of the format has.
+    attr_reader operators: _Operators
 
     # The contours of +glyph+, as GlyphProgram#contours gives them. Malformed
     # when Fount can't follow the glyph's program.
@@ -35,10 +58,12 @@ module Fount
 
     private def limit: () -> RunLimit
 
-    private def subroutines: (Integer glyph) -> Hash[Symbol, Subroutines]
+    private def shared: (Integer glyph) -> PrivateDictionary
 
-    private def private_dictionary: (Integer glyph) -> PrivateDictionary
+    private def program: (PrivateDictionary shared) -> GlyphProgram
 
-    private def font_dictionary: (Integer glyph) -> CompactDictionary
+    private def performers: (GlyphDrawing drawing, PrivateDictionary shared) -> Performers
+
+    private def subroutines: (PrivateDictionary shared) -> Hash[Symbol, Subroutines]
   end
 end

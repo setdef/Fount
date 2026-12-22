@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The operators of a CFF2 charstring that say how its numbers change across a
+  # variable font's design space. They leave the numbers of the default
+  # instance.
+  #
+  # Private to Fount: a caller can't name it.
+  class Blending
+    @stack: OperandStack
+
+    @store: VariationStore
+
+    @index: Integer
+
+    # The method for each operator: vsindex and blend.
+    OPERATORS: Hash[Integer, Symbol]
+
+    # The operators for +stack+, in the program of a glyph whose private
+    # dictionary is +shared+, by their numbers.
+    def self.on: (OperandStack stack, PrivateDictionary shared) -> Hash[Array[Integer], _Performer]
+
+    # The operators for +stack+, whose numbers change in the list of regions of
+    # +store+ at +index+, until vsindex selects another.
+    def initialize: (OperandStack stack, VariationStore store, Integer index) -> void
+
+    # Does what +operator+ says, or raises Malformed when there are too few
+    # operands, or there is no such list of regions.
+    def perform: (Integer operator) -> void
+
+    private def select: () -> void
+
+    private def blend: () -> void
+  end
+end

@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The regions of a variable font's design space in which its CFF2 outlines
+  # change, in lists that each part of the outlines chooses from.
+  #
+  # Private to Fount: a caller can't name it.
+  class VariationStore < Data
+    # The operator that says where the store is.
+    STORE: Integer
+
+    # How many bytes the store's length takes up, before the store.
+    LENGTH_WIDTH: Integer
+
+    # The store of a font without variations, which has no lists.
+    NONE: VariationStore
+
+    # The store of +font+, or NONE when it doesn't have one.
+    def self.of: (_CompactTable font) -> VariationStore
+
+    private def self.stored: (_CompactTable font) -> Bytes
+
+    # The item variation store that +bytes+ start with.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The store's bytes.
+    attr_reader bytes: Bytes
+
+    # How many regions the list at +index+ has, or Malformed when there is no
+    # such list.
+    def regions: (Integer index) -> Integer
+
+    private def holds?: (Integer index) -> bool
+
+    private def count: () -> Integer
+
+    private def list: (Integer index) -> Bytes
+
+    private def offsets: () -> UnsignedNumbers
+  end
+end

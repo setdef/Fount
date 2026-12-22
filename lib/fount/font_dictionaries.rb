@@ -10,9 +10,13 @@ module Fount
     FONTS = 0x0C24
     SELECTION = 0x0C25
 
-    def of(glyph) = top.key?(FONTS) ? selected(glyph) : top
+    def private_dictionary(glyph) = PrivateDictionary.new(font, top.key?(FONTS) ? selected(glyph) : top)
 
-    private def selected(glyph) = CompactDictionary.read(fonts[selection.font(glyph)])
+    private def selected(glyph) = CompactDictionary.read(fonts[number(glyph)])
+
+    private def number(glyph) =
+      # A font with one font dictionary may leave the selection out.
+      top.key?(SELECTION) ? selection.font(glyph) : 0
 
     private def fonts = font.index(top.offset(FONTS))
 

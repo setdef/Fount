@@ -18,11 +18,16 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   module Outlines
+    # What reads the outlines in each table that may hold them, by its tag.
+    SOURCES: Hash[String, ^(Tables tables) -> _Outlined]
+
     # The outlines of the face whose tables are +tables+: its TrueType
-    # outlines, or else its CFF outlines, or UnreadOutlines for a face
-    # without either, such as one in CFF2 outlines.
+    # outlines, or else its CFF2 ones, or else its CFF ones, or UnreadOutlines
+    # for a face without any of them, such as one of bitmaps alone.
     def self.of: (Tables tables) -> _Outlined
 
-    private def self.compact: (Tables tables) -> _Outlined
+    private def self.source: (Tables tables) -> (^(Tables tables) -> _Outlined)
+
+    private def self.tag: (Tables tables) -> String
   end
 end

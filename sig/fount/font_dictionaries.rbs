@@ -3,8 +3,9 @@
 
 module Fount
   # The dictionary that says where a glyph's private dictionary is. A font
-  # keyed by character identifiers (CID) has several, each for some of its
-  # glyphs. In another font, it's the top dictionary.
+  # keyed by character identifiers (CID), and one in the format's version 2,
+  # may have several, each for some of its glyphs. In another font, it's the
+  # top dictionary.
   #
   # Private to Fount: a caller can't name it.
   class FontDictionaries < Data
@@ -15,20 +16,22 @@ module Fount
     SELECTION: Integer
 
     # The dictionaries of +font+, whose top dictionary is +top+.
-    def self.new: (CompactFont font, CompactDictionary top) -> instance
+    def self.new: (_CompactTable font, CompactDictionary top) -> instance
 
-    def initialize: (CompactFont font, CompactDictionary top) -> void
+    def initialize: (_CompactTable font, CompactDictionary top) -> void
 
     # The font.
-    attr_reader font: CompactFont
+    attr_reader font: _CompactTable
 
     # The font's top dictionary.
     attr_reader top: CompactDictionary
 
-    # The dictionary of +glyph+.
-    def of: (Integer glyph) -> CompactDictionary
+    # The private dictionary of +glyph+.
+    def private_dictionary: (Integer glyph) -> PrivateDictionary
 
     private def selected: (Integer glyph) -> CompactDictionary
+
+    private def number: (Integer glyph) -> Integer
 
     private def fonts: () -> ObjectIndex
 

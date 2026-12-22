@@ -5,8 +5,6 @@
 
 module Fount
   class GlyphProgram < Data.define(:subroutines, :limit, :drawing, :performers)
-    def self.of(subroutines, limit) = GlyphDrawing.new.then { new(subroutines, limit, it, Performers.of(it)) }
-
     def contours(code)
       catch(:finished) { run(code) }
       drawing.contours

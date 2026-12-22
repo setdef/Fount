@@ -16,7 +16,7 @@ module Fount
     # curve halfway between them, which the font file doesn't record. It
     # isn't among these points, and #segments end and start at it.
     #
-    # A CFF outline can record a contour's first point again as its last. It
+    # A CFF or CFF2 outline can record a contour's first point again as its last. It
     # is among these points once.
     attr_reader points: Array[Point]
 

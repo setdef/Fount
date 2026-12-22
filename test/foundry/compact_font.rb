@@ -29,6 +29,8 @@ class CompactFont < Data.define(:charstrings, :global_subrs, :local_subrs, :sele
 
   def initialize(charstrings: {}, global_subrs: [], local_subrs: [], selection: nil, major: 1, top_entries: {}) = super
 
+  def tag = "CFF "
+
   # The bytes of the table, for a face that maps each character code of
   # +codes+ to its glyph.
   def cast(codes)

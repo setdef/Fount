@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A compact font format table of version 2, 'CFF2'.
+  #
+  # Private to Fount: a caller can't name it.
+  class VariableCompactFont < Data
+    # The major version that Fount reads.
+    VERSION: Integer
+
+    # How many bytes the count of an index takes up.
+    COUNT_WIDTH: Integer
+
+    # The table whose bytes are +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The table's bytes, from which its dictionaries count their offsets.
+    attr_reader bytes: Bytes
+
+    # The font's top dictionary, which says where its other parts are.
+    def dictionary: () -> CompactDictionary
+
+    # The subroutines that any glyph's program may call.
+    def subroutines: () -> ObjectIndex
+
+    # The index at +offset+.
+    def index: (Integer offset) -> ObjectIndex
+
+    private def header_size: () -> Integer
+
+    private def dictionary_size: () -> Integer
+  end
+end

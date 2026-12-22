@@ -13,7 +13,13 @@ module Fount
     # dictionary.
     SUBROUTINES = 19
 
+    # The operator that says which of a variable font's lists of regions its
+    # glyphs change in.
+    VARIATION = 22
+
     def subroutines = entries.key?(SUBROUTINES) ? index(entries.offset(SUBROUTINES)) : ObjectIndex::EMPTY
+
+    def variation = entries.key?(VARIATION) ? entries.offset(VARIATION) : 0
 
     private def index(offset) = font.index(start + offset)
 

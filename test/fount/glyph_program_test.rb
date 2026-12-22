@@ -120,7 +120,10 @@ class GlyphProgramTest < Minitest::Test
   private def nest(depth) = (1...depth).map { [it - 107, :callsubr] } << LINE
 
   # The points of each contour that +program+ draws, in design units.
-  private def points(program, local: [], global: [], size: 0) = Fount.const_get(:GlyphProgram).of({ local: subroutines(local), global: subroutines(global) }, Fount.const_get(:RunLimit).new(size)).contours(Charstring.new(program).cast).map { |contour| contour.flatten.map { [it.across.fdiv(65_536), it.up.fdiv(65_536)] } }
+  private def points(program, local: [], global: [], size: 0) = program({ local: subroutines(local), global: subroutines(global) }, Fount.const_get(:RunLimit).new(size)).contours(Charstring.new(program).cast).map { |contour| contour.flatten.map { [it.across.fdiv(65_536), it.up.fdiv(65_536)] } }
+
+  # A program with the operators of a CFF font.
+  private def program(subroutines, limit) = Fount.const_get(:GlyphDrawing).new.then { Fount.const_get(:GlyphProgram).new(subroutines, limit, it, Fount.const_get(:Performers).of(it, Fount.const_get(:Calculators).on(it.stack, nil))) }
 
   private def assert_malformed(program, **) = assert_raises(Fount::Malformed) { points(program, **) }
 

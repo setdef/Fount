@@ -5,13 +5,7 @@
 
 module Fount
   class Performers < Data.define(:drawing, :others)
-    def self.of(drawing) = new(drawing, by_operator(others(drawing.stack)))
-
-    def self.others(stack) = { Arithmetic::OPERATORS => Arithmetic.new(stack), Rearrangement::OPERATORS.keys => Rearrangement.new(stack), Choices::OPERATORS.keys => Choices.new(stack), Storage::OPERATORS.keys => Storage.of(stack) }
-
-    def self.by_operator(performers) = performers.flat_map { |operators, performer| operators.map { [it, performer] } }.to_h
-
-    private_class_method :others, :by_operator
+    def self.of(drawing, others) = new(drawing, others.flat_map { |operators, performer| operators.map { [it, performer] } }.to_h)
 
     def perform(operator) = others.fetch(operator, drawing).perform(operator)
   end

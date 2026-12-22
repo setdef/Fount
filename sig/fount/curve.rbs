@@ -4,8 +4,8 @@
 module Fount
   # A curved stretch of a contour, a Bézier curve from one point to
   # another. Its number of control points is its degree less 1: a TrueType
-  # outline's curves are quadratic, with 1 each, and a CFF outline's are cubic,
-  # with 2.
+  # outline's curves are quadratic, with 1 each, and those of a CFF or
+  # CFF2 outline are cubic, with 2.
   class Curve < Data
     # The curve from +from+ to +to+ that +controls+ shape.
     def self.new: (Point from, Array[Point] controls, Point to) -> instance

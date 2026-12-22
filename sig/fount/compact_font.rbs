@@ -20,9 +20,6 @@ module Fount
     # The table's bytes, from which its dictionaries count their offsets.
     attr_reader bytes: Bytes
 
-    # The rule that the OpenType specification has CFF outlines filled by.
-    def fill_rule: () -> :even_odd
-
     # The font's top dictionary, which says where its other parts are.
     def dictionary: () -> CompactDictionary
 
@@ -33,7 +30,5 @@ module Fount
     def index: (Integer offset) -> ObjectIndex
 
     private def dictionaries: () -> ObjectIndex
-
-    private def header: () -> UnsignedNumbers
   end
 end

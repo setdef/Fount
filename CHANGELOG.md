@@ -9,18 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `Fount::Face#outline` and `Fount::Font#outline` give the outline of a character's glyph, in design units or at the font's size, as a `Fount::Outline` of contours. `Fount::Contour#points` are the points the font file records, and `Fount::Contour#segments` are the lines and curves they make. They read TrueType outlines.
-- `Fount::Unsupported` is raised for the outline of a face without TrueType outlines, such as one in CFF outlines.
+- `Fount::Face#outline` and `Fount::Font#outline` give the outline of a character's glyph, in design units or at the font's size, as a `Fount::Outline` of contours. `Fount::Contour#points` are the points the font file records, and `Fount::Contour#segments` are the lines and curves they make.
+- `Fount::Unsupported` is raised for the outline of a face without outlines that Fount reads, such as one of bitmaps alone.
 - `Fount::Library#face` takes `width:`, one of CSS's keywords from `:ultra_condensed` to `:ultra_expanded`, and matches it before the style and the weight, as CSS Fonts 4's font matching does: `library.face("Papyrus", width: :condensed)` gives Papyrus Condensed on macOS.
 - `Fount::Face#width` gives a face's width as one of the keywords that `Fount::Library#face` takes, such as `:condensed`, so you can tell whether you got the width you asked for.
-
 - `Fount::Face#outline` and `Fount::Font#outline` read CFF outlines too, such as those of Hiragino Sans on macOS. Their curves are cubic, with two control points each, and their `Fount::Outline#fill_rule` is `:even_odd`.
+- `Fount::Face#outline` and `Fount::Font#outline` read CFF2 outlines too, the version of CFF that a variable font can have. Their curves are cubic, and their `Fount::Outline#fill_rule` is `:nonzero`. A variable font's outlines are those of its default instance.
 
 ### Fixed
 
 - **Breaking:** `Fount::Face#weight` and `Fount::Face#italic?` read a face's style names where its tables leave out its weight or its slant, so they and `Fount::Library#face` can answer differently than in 0.2.0: Bangla MN Bold on macOS has the weight 700 where 0.2.0 gives 400, and Helvetica Neue Medium Italic is italic. Only a face whose weight would otherwise be 400 takes its weight from a style name.
 - **Breaking:** `Fount::Face#family` and `Fount::Face#style` take the Macintosh's English name before a Windows name in another language, so they can return a different name than in 0.2.0: for the style of Thonburi Bold on macOS, "Bold" where 0.2.0 gives "粗體".
 - `Fount::Font` and `Fount::Metrics` give the cap height and x-height of a face in CFF outlines whose `OS/2` table lacks them, from the tops of its H and x, where they gave 0. They raise `Fount::Malformed` when they can't follow those outlines.
+- `Fount::Font` and `Fount::Metrics` give the cap height and x-height of a face in CFF2 outlines in the same way, where they gave 0.
 
 ### Security
 

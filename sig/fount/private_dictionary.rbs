@@ -3,8 +3,8 @@
 
 module Fount
   # What the programs of some of a font's glyphs share, which the
-  # specifications of the compact font format call a Private DICT. Fount reads
-  # only the subroutines from it, since the rest is for hints.
+  # specifications of the compact font format call a Private DICT. Apart
+  # from what Fount reads, it holds hints.
   #
   # Private to Fount: a caller can't name it.
   class PrivateDictionary < Data
@@ -14,20 +14,27 @@ module Fount
     # The operator that says where the subroutines are.
     SUBROUTINES: Integer
 
+    # The operator that says which list of regions the glyphs change in.
+    VARIATION: Integer
+
     # The private dictionary that +owner+, a font dictionary of +font+ or its
     # top one, says it has.
-    def self.new: (CompactFont font, CompactDictionary owner) -> instance
+    def self.new: (_CompactTable font, CompactDictionary owner) -> instance
 
-    def initialize: (CompactFont font, CompactDictionary owner) -> void
+    def initialize: (_CompactTable font, CompactDictionary owner) -> void
 
     # The font.
-    attr_reader font: CompactFont
+    attr_reader font: _CompactTable
 
     # The dictionary that says where this one is.
     attr_reader owner: CompactDictionary
 
     # The subroutines, or an empty index when there are none.
     def subroutines: () -> ObjectIndex
+
+    # The number of the list of regions that the glyphs change in, unless their
+    # programs say otherwise: 0 when the dictionary doesn't say.
+    def variation: () -> Integer
 
     private def index: (Integer offset) -> ObjectIndex
 

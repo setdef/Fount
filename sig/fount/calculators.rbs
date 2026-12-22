@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # What does the operators of a CFF charstring that calculate, or that
+  # rearrange its operands.
+  #
+  # Private to Fount: a caller can't name it.
+  module Calculators
+    # Those for the operands of +stack+, each by the operators it does,
+    # whatever the glyph's private dictionary is.
+    def self.on: (OperandStack stack, PrivateDictionary _shared) -> Hash[Array[Integer], _Performer]
+  end
+end

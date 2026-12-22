@@ -24,8 +24,9 @@ module Fount
     # is inside when the contours wind around it more times one way than the
     # other, so the direction of each contour counts. By +:even_odd+, it is
     # inside when a line drawn from it outward crosses the contours an odd
-    # number of times. The rule of a TrueType outline is +:nonzero+, and
-    # that of a CFF outline is +:even_odd+, even when the outline is empty.
+    # number of times. The rule of a CFF outline is +:even_odd+, and that
+    # of a TrueType or CFF2 outline is +:nonzero+, even when the outline is
+    # empty.
     attr_reader fill_rule: :nonzero | :even_odd
 
     # Whether the outline has no contours, as a space's doesn't.

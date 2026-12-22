@@ -30,13 +30,14 @@ module Fount
     #
     # The outline is where Core Text puts it, unhinted, and its curves are
     # the font file's, which are quadratic in TrueType outlines and cubic in
-    # CFF ones. A variable font's outlines are those of its default instance.
+    # CFF and CFF2 ones. A variable font's outlines are those of its default
+    # instance.
     #
     # Raises ArgumentError for a string that isn't 1 character long, such as
-    # an e followed by a combining accent; Unsupported for a face with
-    # neither TrueType nor CFF outlines, such as one of bitmaps alone; and
-    # Malformed for an outline that can't be followed, such as that of a
-    # glyph composed of itself. The glyph is read from the font's data again at each call.
+    # an e followed by a combining accent; Unsupported for a face without
+    # any of those outlines, such as one of bitmaps alone; and Malformed for
+    # an outline that can't be followed, such as that of a glyph composed of
+    # itself. The glyph is read from the font's data again at each call.
     def outline: (String character) -> Outline
 
     # The face's family, such as "Avenir Next": its typographic family,

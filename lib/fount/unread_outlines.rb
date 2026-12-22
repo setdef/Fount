@@ -7,7 +7,7 @@ module Fount
   class UnreadOutlines < Data.define
     def top(_glyph) = 0
 
-    def outline(_glyph, _scale) = raise(Unsupported, "the face has neither TrueType nor CFF outlines, the only outlines Fount reads")
+    def outline(_glyph, _scale) = raise(Unsupported, "the face has no TrueType, CFF, or CFF2 outlines, the only outlines Fount reads")
   end
   private_constant :UnreadOutlines
 end
