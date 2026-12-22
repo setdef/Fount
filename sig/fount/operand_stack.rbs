@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The operands of a dictionary or a charstring that no operator has taken
+  # yet.
+  #
+  # Private to Fount: a caller can't name it.
+  class OperandStack
+    @operands: Array[Integer | Float]
+
+    # The most operands there may be at once.
+    LIMIT: Integer
+
+    # An empty stack.
+    def initialize: () -> void
+
+    # Puts +operand+ last, or raises Malformed when the stack is full.
+    def push: (Integer | Float operand) -> Array[Integer | Float]
+
+    # Every operand, from the first to the last, which leaves the stack
+    # empty.
+    def take: () -> Array[Integer | Float]
+  end
+end

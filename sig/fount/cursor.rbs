@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A place in a string of bytes, which moves on past each number read.
+  #
+  # Private to Fount: a caller can't name it.
+  class Cursor
+    @code: String
+
+    @at: Integer
+
+    # The start of +code+, a binary string.
+    def initialize: (String code) -> void
+
+    # Whether there are bytes left.
+    def more?: () -> bool
+
+    # The next byte, or Malformed at the end.
+    def byte: () -> Integer
+
+    # The 16-bit signed number in the next 2 bytes.
+    def short: () -> Integer
+
+    # The 32-bit signed number in the next 4 bytes.
+    def long: () -> Integer
+
+    # The next +count+ bytes, or Malformed when there are fewer.
+    def take: (Integer count) -> String
+  end
+end

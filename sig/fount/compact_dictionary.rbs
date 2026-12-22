@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A dictionary, which the specifications of the compact font format call a
+  # DICT: entries of a font, each an operator and its operands.
+  #
+  # Private to Fount: a caller can't name it.
+  class CompactDictionary < Data
+    # A number in decimal digits, which reads as 0.
+    REAL: number_form
+
+    # The forms of a dictionary's numbers, by first byte.
+    FORMS: Hash[Integer, number_form]
+
+    # The dictionary whose bytes are +code+.
+    def self.read: (String code) -> CompactDictionary
+
+    # The entries that +reader+ reads, through +stack+.
+    def self.entries: (CompactReader reader, OperandStack stack) -> Hash[Integer, Array[Integer | Float]]
+
+    # The dictionary of +entries+: operands by their operator.
+    def self.new: (Hash[Integer, Array[Integer | Float]] entries) -> instance
+
+    def initialize: (Hash[Integer, Array[Integer | Float]] entries) -> void
+
+    # The operands of each entry, by its operator.
+    attr_reader entries: Hash[Integer, Array[Integer | Float]]
+
+    # Whether there is an entry for +operator+.
+    def key?: (Integer operator) -> bool
+
+    # The offset in the entry for +operator+, or Malformed when there is no
+    # such entry, or its offset is negative.
+    def offset: (Integer operator) -> Integer
+
+    # The last +count+ operands of the entry for +operator+, or Malformed
+    # when there are fewer, or one is negative.
+    def offsets: (Integer operator, Integer count) -> Array[Integer]
+
+    private def valid: (Integer operator, Integer count) -> Array[Integer]
+
+    private def operands: (Integer operator) -> Array[Integer]
+  end
+end

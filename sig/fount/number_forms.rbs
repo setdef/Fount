@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # What reads a number of a dictionary or a charstring, whose first byte is
+  # +first+, and whose other bytes are at +cursor+.
+  type number_form = ^(Integer first, Cursor cursor) -> (Integer | Float)
+
+  # The forms of number that both a dictionary and a charstring have. A
+  # number's first byte says which form it is in.
+  #
+  # Private to Fount: a caller can't name it.
+  module NumberForms
+    # A number from -107 to 107, in its first byte alone.
+    NEAR_ZERO: number_form
+
+    # A number from 108 to 1131, in 2 bytes.
+    ABOVE_ZERO: number_form
+
+    # A number from -1131 to -108, in 2 bytes.
+    BELOW_ZERO: number_form
+
+    # A 16-bit number, in the 2 bytes after its first.
+    SHORT: number_form
+
+    # Each form, by the first bytes that say a number is in it.
+    SHARED: Hash[Integer, number_form]
+  end
+end

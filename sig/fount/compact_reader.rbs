@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A dictionary or a charstring, read as the operands and operators it is
+  # made of.
+  #
+  # Private to Fount: a caller can't name it.
+  class CompactReader < Data
+    # The first byte of an operator of two bytes.
+    ESCAPE: Integer
+
+    # What reads the bytes at +cursor+, whose numbers have the forms
+    # +forms+, by first byte.
+    def self.new: (Cursor cursor, Hash[Integer, number_form] forms) -> instance
+
+    def initialize: (Cursor cursor, Hash[Integer, number_form] forms) -> void
+
+    # Where the next number or operator is.
+    attr_reader cursor: Cursor
+
+    # The forms of the numbers. A byte that starts none of them starts an
+    # operator.
+    attr_reader forms: Hash[Integer, number_form]
+
+    # Pushes each number on +stack+, and yields each operator after the
+    # numbers before it: its byte, or for an operator of two bytes, both as
+    # one number.
+    def each_operator: (OperandStack stack) { (Integer operator) -> void } -> void
+
+    private def step: (Integer first, OperandStack stack) { (Integer operator) -> void } -> void
+
+    private def number: (Integer first) -> (Integer | Float)
+
+    private def operator: (Integer first) -> Integer
+  end
+end
