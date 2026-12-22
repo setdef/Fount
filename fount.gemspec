@@ -5,7 +5,7 @@
 
 Gem::Specification.new do |spec|
   spec.name = "fount"
-  spec.version = "0.2.0"
+  spec.version = "0.2.1"
   spec.authors = ["setdef"]
   spec.summary = "Type measured from the typeface itself, in pure Ruby: a face's ascent, descent, cap height, and the width of a string, read from its font file"
   spec.homepage = "https://github.com/setdef/Fount"
