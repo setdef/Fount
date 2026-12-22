@@ -7,6 +7,8 @@ module Fount
   class Library
     @directories: Array[String]
 
+    @generic_families: GenericFamilies
+
     @files: Array[ListedFile]?
 
     @faces: Hash[Listing, Face]
@@ -24,9 +26,66 @@ module Fount
     # The directories, in the order the library looks in them.
     attr_reader directories: Array[String]
 
-    # The face of +family+, in any case, of +width+, of +weight+, and in
-    # +style+, :normal, :italic, or :oblique, chosen as CSS Fonts 4's font
-    # matching chooses one.
+    # The face of +family+, of +width+, of +weight+, and in +style+,
+    # :normal, :italic, or :oblique, chosen as CSS Fonts 4's font matching
+    # chooses one.
+    #
+    # +family+ is a family's name, in any case, as a String, or one of CSS's
+    # generic families as a Symbol: :serif, :sans_serif, :monospace,
+    # :cursive, :fantasy, :math, :system_ui, :ui_serif, :ui_sans_serif,
+    # :ui_monospace, or :ui_rounded. A String is always a family's name, so
+    # "serif" asks for a family named serif.
+    #
+    # A generic family stands for a list of families that depends on the
+    # system Ruby runs on, whichever directories the library has. The library
+    # takes the first of them that its directories have a face of, and
+    # matches the width, weight, and style in that family alone. On macOS:
+    #
+    #   :serif          Times
+    #   :sans_serif     Helvetica
+    #   :monospace      Menlo
+    #   :cursive        Apple Chancery
+    #   :fantasy        Papyrus
+    #   :math           STIX Two Math
+    #   :system_ui      System Font
+    #   :ui_sans_serif  System Font
+    #   :ui_serif       .New York
+    #   :ui_monospace   .SF NS Mono
+    #   :ui_rounded     .SF NS Rounded
+    #
+    # On Windows:
+    #
+    #   :serif          Times New Roman
+    #   :sans_serif     Arial
+    #   :monospace      Consolas, Courier New
+    #   :cursive        Comic Sans MS
+    #   :fantasy        Impact
+    #   :math           Cambria Math
+    #   :system_ui      Segoe UI
+    #
+    # On Linux and other systems:
+    #
+    #   :serif       Noto Serif, DejaVu Serif, Times New Roman,
+    #                Liberation Serif, Nimbus Roman
+    #   :sans_serif  Noto Sans, DejaVu Sans, Arial, Liberation Sans,
+    #                Nimbus Sans
+    #   :monospace   Noto Sans Mono, DejaVu Sans Mono, Courier New,
+    #                Liberation Mono, Nimbus Mono PS
+    #   :cursive     Comic Sans MS, Z003
+    #   :fantasy     Impact
+    #   :math        Latin Modern Math, STIX Two Math,
+    #                DejaVu Math TeX Gyre
+    #   :system_ui   Adwaita Sans, Ubuntu Sans, Cantarell, and then
+    #                those of :sans_serif
+    #
+    # The library doesn't read a person's settings, such as fontconfig's
+    # configuration or the menu font chosen in Windows.
+    #
+    # A variable font counts as one face, its default instance, so another
+    # weight asked of a family that is installed as variable fonts gives that
+    # face. macOS installs the families of :system_ui and of the ui generic
+    # families that way: :ui_monospace gives a face of weight 295, and the
+    # others one of weight 400, whatever weight you ask for.
     #
     # +width+ is one of CSS's keywords for a font's width, and each stands
     # for a width class of a face's OS/2 table: :ultra_condensed (1),
@@ -47,8 +106,8 @@ module Fount
     #
     # Of faces alike in all three, it prefers, in this order:
     #
-    # 1. a face whose family name, name ID 1, is +family+, over one that
-    #    only its typographic family, name ID 16, puts in it;
+    # 1. a face whose family name, name ID 1, is the family's name, over one
+    #    that only its typographic family, name ID 16, puts in it;
     # 2. a face whose style name, name ID 2, is Regular, Italic, Oblique,
     #    Bold, Bold Italic, or Bold Oblique;
     # 3. a face in an earlier directory, and in one directory the face it
@@ -57,13 +116,18 @@ module Fount
     # A face with several names of an ID, for different platforms and
     # languages, meets the first or second preference when any of them does,
     # in any case. Gives the same Face each time it finds the same one.
-    # Raises KeyError when no face of the family is in the directories, and
-    # for a width or a style that isn't one of those listed.
+    # Raises KeyError when no face of the family is in the directories, or of
+    # any family that a generic family stands for there; for a Symbol that
+    # isn't one of the generic families; and for a width or a style that
+    # isn't one of those listed.
     #
     #   library.face("Helvetica Neue", width: :condensed, weight: 700)
-    def face: (String family, ?width: Symbol, ?weight: Integer, ?style: Symbol) -> Face
+    #   library.face(:monospace, style: :italic)
+    def face: (String | Symbol family, ?width: Symbol, ?weight: Integer, ?style: Symbol) -> Face
 
     private def kept: (Listing listing) -> Face
+
+    private def listing: (FaceRequest request) -> Listing
 
     private def listings: (String family) -> Array[Listing]
 

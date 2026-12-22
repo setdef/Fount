@@ -9,11 +9,14 @@ module Fount
 
     def initialize(directories = FontDirectories.standard.all)
       @directories = directories
+      @generic_families = GenericFamilies.standard
       @files = nil
       @faces = {}
     end
 
-    def face(family, **traits) = kept(FaceRequest.new(family, FaceTraits.new(**traits)).among(listings(family)))
+    def face(family, **traits) = kept(listing(FaceRequest.new(family, FaceTraits.new(**traits))))
+
+    private def listing(request) = request.among(@generic_families.names(request.family)) { listings(it) }
 
     private def kept(listing) = @faces.fetch(listing) { @faces[listing] = listing.face }
 

@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The families that stand for CSS's generic families on one platform,
+  # in the order a Library tries them.
+  #
+  # Private to Fount: a caller can't name it.
+  class GenericFamilies < Data
+    # The families on macOS of each generic family.
+    MACOS: Hash[Symbol, Array[String]]
+
+    # The families on Windows of each generic family it has a usual choice
+    # for.
+    WINDOWS: Hash[Symbol, Array[String]]
+
+    # The families of CSS's sans-serif on Linux and other systems.
+    SANS_SERIF: Array[String]
+
+    # The families on Linux and other systems of each generic family they
+    # have a usual choice for.
+    OTHERS: Hash[Symbol, Array[String]]
+
+    # The families of +platform+.
+    def self.on: (Platform platform) -> GenericFamilies
+
+    # The families of the platform Ruby runs on.
+    def self.standard: () -> GenericFamilies
+
+    # The families +families+, by the generic family each list stands for.
+    def self.new: (Hash[Symbol, Array[String]] families) -> instance
+
+    def initialize: (Hash[Symbol, Array[String]] families) -> void
+
+    # The families of each generic family.
+    attr_reader families: Hash[Symbol, Array[String]]
+
+    # The names of the families that +family+ stands for: of those of a
+    # generic family given as a Symbol, and none for another Symbol. A
+    # String stands for the family of that name.
+    def names: (String | Symbol family) -> Array[String]
+  end
+end

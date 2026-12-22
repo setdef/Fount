@@ -8,20 +8,30 @@ module Fount
   # Private to Fount: a caller can't name it.
   class FaceRequest < Data
     # The request for a face of +family+ with +traits+.
-    def self.new: (String family, FaceTraits traits) -> instance
+    def self.new: (String | Symbol family, FaceTraits traits) -> instance
 
-    def initialize: (String family, FaceTraits traits) -> void
+    def initialize: (String | Symbol family, FaceTraits traits) -> void
 
-    # The family's name, in any case.
-    attr_reader family: String
+    # The family asked for: a family's name, in any case, or a generic
+    # family.
+    attr_reader family: String | Symbol
 
     # The traits asked of the family's faces.
     attr_reader traits: FaceTraits
 
-    # The listing of +listings+ that best matches the request. Raises KeyError
-    # when none is of the family, or for a width or style the traits don't
-    # know.
-    def among: (Array[Listing] listings) -> Listing
+    # The listing that best matches the request, in the first family of
+    # +names+ that has a face. The block gives the listings among which a
+    # family's faces are, and is called for no family after that one. Raises
+    # KeyError when none of the families has a face, or for a width or style
+    # the traits don't know.
+    def among: (Array[String] names) { (String name) -> Array[Listing] } -> Listing
+
+    # The best match in the first family of +names+ that has a face, or nil.
+    private def first_choice: (Array[String] names) { (String name) -> Array[Listing] } -> Listing?
+
+    # The best match among the listings of the family +name+, or nil when
+    # none of +listings+ is of it.
+    private def in_family: (String name, Array[Listing] listings) -> Listing?
 
     private def choice: (Array[Listing] listings, FamilyRanks ranks) -> Listing?
   end

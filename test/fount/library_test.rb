@@ -336,5 +336,55 @@ class LibraryTest < Minitest::Test
 
   def test_faces_alike_in_their_names_are_chosen_in_the_order_they_are_read = assert_equal 0, place_chosen(typographic("Proof Sans", "Regular"), typographic("Proof Sans", "Regular"))
 
+  # The family tried first for +generic+ on the system the tests run on.
+  def usual(generic) = Fount.const_get(:GenericFamilies).standard.names(generic).first
+
+  def test_a_generic_family_gives_a_face_of_a_family_that_stands_for_it
+    family(usual(:serif), 400, 700, italic: [400])
+    family("Proof Sans", 400)
+
+    assert_equal [[usual(:serif), 700, false], [usual(:serif), 400, true]], [library.face(:serif, weight: 700), library.face(:serif, style: :italic)].map { [it.family, it.weight, it.italic?] }
+  end
+
+  def test_a_string_is_a_familys_name_even_when_it_names_a_generic_family
+    family(usual(:serif), 400)
+    family("serif", 400)
+
+    assert_equal "serif", library.face("serif").family
+  end
+
+  def test_a_generic_family_without_any_of_its_families_is_a_key_error
+    family("Proof Sans", 400)
+
+    assert_raises(KeyError) { library.face(:serif) }
+  end
+
+  def test_a_symbol_that_is_no_generic_family_is_a_key_error
+    family("emoji", 400)
+
+    assert_raises(KeyError) { library.face(:emoji) }
+  end
+
+  # The listings of the faces of the family +name+ in the files cast for it.
+  def listings(name) = Dir[File.join(@folder, "fonts", "#{name} *")].flat_map { Fount.const_get(:ListedFile).new(it).listings }
+
+  # A request for the family +family+ of the weight 700.
+  def bold_request(family) = Fount.const_get(:FaceRequest).new(family, Fount.const_get(:FaceTraits).new(weight: 700))
+
+  def test_the_first_family_with_a_face_is_the_one_matched
+    family("Proof Sans", 400)
+    family("Proof Serif", 700)
+
+    assert_equal ["Proof Sans 400.ttf", "Proof Serif 700.ttf"], [["Proof Mono", "Proof Sans", "Proof Serif"], ["Proof Serif", "Proof Sans"]].map { File.basename(bold_request(:serif).among(it) { |name| listings(name) }.path) }
+  end
+
+  def test_the_families_after_the_first_with_a_face_are_left_unread
+    family("Proof Sans", 400)
+    asked = []
+    bold_request(:serif).among(["Proof Sans", "Proof Serif"]) { |name| asked.push(name) && listings(name) }
+
+    assert_equal ["Proof Sans"], asked
+  end
+
   def test_a_library_looks_in_the_standard_directories_unless_told_otherwise = assert_equal Fount.const_get(:FontDirectories).standard.all, Fount::Library.new.directories
 end
