@@ -8,6 +8,10 @@ module Fount
     # How far the outline of +glyph+ reaches above the baseline, in design
     # units, or 0 for a glyph without an outline.
     def top: (Integer glyph) -> Integer
+
+    # The outline of +glyph+, with each design unit +scale+ long, or
+    # Unsupported for a format the gem doesn't read.
+    def outline: (Integer glyph, Float scale) -> Outline
   end
 
   # The formats of outline a face can have.

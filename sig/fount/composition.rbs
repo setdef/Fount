@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The components of a composite glyph placed so far. A component can be
+  # placed by a point of those before it.
+  #
+  # Private to Fount: a caller can't name it.
+  class Composition
+    # The most points a glyph can be composed of.
+    LIMIT: Integer
+
+    @contours: Array[Array[Point]]
+
+    @points: Array[Point]
+
+    # A composition without components.
+    def initialize: () -> void
+
+    # The points of each contour of the components, in order.
+    attr_reader contours: Array[Array[Point]]
+
+    # Places +component+, whose glyph +assembly+ puts together, or raises
+    # Malformed when the composition would have more than LIMIT points.
+    def add: (Component component, Assembly assembly) -> void
+
+    # The point numbered +number+, from 0 across every contour placed so
+    # far, or Malformed when there isn't one.
+    def point: (Integer number) -> Point
+
+    private def place: (Array[Array[Point]] contours) -> void
+  end
+end

@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A walk along one axis from point to point of a simple glyph, over the
+  # bytes that hold its steps.
+  #
+  # Private to Fount: a caller can't name it.
+  class Trace
+    @axis: Axis
+
+    @bytes: Bytes
+
+    @start: Integer
+
+    @coordinate: Integer
+
+    # The walk from 0 along +axis+, over the steps that +bytes+ start with.
+    def initialize: (Axis axis, Bytes bytes) -> void
+
+    # The coordinate of the next point, whose flag is +flag+.
+    def take: (Integer flag) -> Integer
+  end
+end

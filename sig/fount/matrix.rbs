@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The numbers of a component's record that scale, turn, or shear its
+  # glyph.
+  #
+  # Private to Fount: a caller can't name it.
+  class Matrix < Data
+    # Which of a record's numbers is each of a transform's four, by the bit
+    # of its flags that says so, and nil for one that is 0.
+    CELLS: Hash[Integer, Array[Integer?]]
+
+    # 1, as a 2.14 fixed-point number counts it.
+    ONE: Float
+
+    # The numbers that +bytes+ start with, as the flags +bits+ say.
+    def self.of: (Integer bits, Bytes bytes) -> Matrix
+
+    # The numbers that +bytes+ start with, of which each of a transform's
+    # four is the one that +cells+ says, or none when +cells+ is empty.
+    def self.new: (Bytes bytes, Array[Integer?] cells) -> instance
+
+    def initialize: (Bytes bytes, Array[Integer?] cells) -> void
+
+    # The bytes the numbers start.
+    attr_reader bytes: Bytes
+
+    # Which number is each of a transform's four.
+    attr_reader cells: Array[Integer?]
+
+    # The bytes after the numbers.
+    def following: () -> Bytes
+
+    # The transform the numbers make, which doesn't shift.
+    def transform: () -> Transform
+
+    private def count: () -> Integer
+
+    private def rows: () -> Array[Array[Float]]
+
+    private def numbers: () -> Array[Float]
+
+    private def number: (Integer index) -> Float
+  end
+end

@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # One outline being put together from the descriptions of its glyph and
+  # of that glyph's components.
+  #
+  # Private to Fount: a caller can't name it.
+  class Assembly < Data
+    # How many composite glyphs a component's glyph can be inside.
+    DEEPEST: Integer
+
+    # An assembly from +outlines+ that hasn't read a glyph.
+    def self.of: (TrueTypeOutlines outlines) -> Assembly
+
+    # An assembly from +outlines+ that has read the glyphs of +assembled+,
+    # and is inside +depth+ composite glyphs.
+    def self.new: (TrueTypeOutlines outlines, Hash[Integer, Array[Array[Point]]] assembled, Integer depth) -> instance
+
+    def initialize: (TrueTypeOutlines outlines, Hash[Integer, Array[Array[Point]]] assembled, Integer depth) -> void
+
+    # The outlines of the face.
+    attr_reader outlines: TrueTypeOutlines
+
+    # The contours of each glyph read so far, by glyph.
+    attr_reader assembled: Hash[Integer, Array[Array[Point]]]
+
+    # How many composite glyphs the assembly is inside.
+    attr_reader depth: Integer
+
+    # The points of each contour of +glyph+, in design units, or Malformed
+    # for a glyph inside more than DEEPEST others, as one composed of
+    # itself is.
+    def contours: (Integer glyph) -> Array[Array[Point]]
+
+    private def description: (Integer glyph) -> _Described
+
+    private def too_deep: (Integer glyph) -> bot
+
+    private def deeper: () -> Assembly
+  end
+end

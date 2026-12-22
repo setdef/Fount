@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # How a simple glyph's description packs its points' coordinates along
+  # one axis: each as a step from the point before, held as two bits of the
+  # point's flag say.
+  #
+  # Private to Fount: a caller can't name it.
+  class Axis < Data
+    # A step right or up, in 1 byte.
+    FORWARD: PackedStep
+
+    # A step left or down, in 1 byte.
+    BACK: PackedStep
+
+    # A step either way, in 2 bytes.
+    LONG: PackedStep
+
+    # The axis whose bits of a flag are +short+ and +same+.
+    def self.new: (Integer short, Integer same) -> instance
+
+    def initialize: (Integer short, Integer same) -> void
+
+    # The bit that says a step is in 1 byte.
+    attr_reader short: Integer
+
+    # The bit that says a step in 1 byte is forward, or without #short,
+    # that the step is 0.
+    attr_reader same: Integer
+
+    # How many bytes the steps of the points whose flags are +flags+ take.
+    def size: (Array[Integer] flags) -> Integer
+
+    # The step to a point whose flag is +flag+.
+    def step: (Integer flag) -> _Step
+
+    private def short_step: (Integer flag) -> _Step
+
+    private def long_step: (Integer flag) -> _Step
+
+    private def same?: (Integer flag) -> bool
+  end
+end

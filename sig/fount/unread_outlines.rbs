@@ -14,5 +14,8 @@ module Fount
 
     # 0, since the top of an outline that isn't read isn't known.
     def top: (Integer _glyph) -> Integer
+
+    # Unsupported, whatever the glyph.
+    def outline: (Integer _glyph, Float _scale) -> bot
   end
 end

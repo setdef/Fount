@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Fount::Face#outline` and `Fount::Font#outline` give the outline of a character's glyph, in design units or at the font's size, as a `Fount::Outline` of contours. `Fount::Contour#points` are the points the font file records, and `Fount::Contour#segments` are the lines and curves they make. They read TrueType outlines.
+- `Fount::Unsupported` is raised for the outline of a face without TrueType outlines, such as one in CFF outlines.
+
 ### Fixed
 
 - **Breaking:** `Fount::Library#face` narrows a family by width before style and weight, as CSS Fonts 4's font matching does for normal width, so it can return a different face than before: for Papyrus on macOS, Regular where it returned Condensed.

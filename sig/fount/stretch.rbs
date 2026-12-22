@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The part of a Path from one point on the curve up to the next.
+  #
+  # Private to Fount: a caller can't name it.
+  class Stretch < Data
+    # The stretch of +points+, a point on the curve and the control points
+    # after it, up to the point +to+.
+    def self.new: (Array[Point] points, Point to) -> instance
+
+    def initialize: (Array[Point] points, Point to) -> void
+
+    # The point the stretch starts at, and its control points.
+    attr_reader points: Array[Point]
+
+    # The point the stretch ends at.
+    attr_reader to: Point
+
+    # The line or the curve that the stretch is.
+    def segment: () -> (Line | Curve)
+
+    private def line: () -> Line
+
+    private def curve: () -> Curve
+
+    private def from: () -> Point
+
+    private def controls: () -> Array[Point]
+  end
+end

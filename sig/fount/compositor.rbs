@@ -30,7 +30,5 @@ module Fount
     private def kerned: (String script, Array[Integer] glyphs) -> Array[Integer]
 
     private def advances: () -> HorizontalMetrics
-
-    private def lines: () -> HorizontalHeader
   end
 end

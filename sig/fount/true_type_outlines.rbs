@@ -2,8 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  # A face's TrueType outlines, the glyph data table, 'glyf', read
-  # through its index to location table.
+  # A face's TrueType outlines.
   #
   # Private to Fount: a caller can't name it.
   class TrueTypeOutlines < Data
@@ -20,10 +19,18 @@ module Fount
     # outline.
     def top: (Integer glyph) -> Integer
 
-    private def top_at: (Integer start) -> Integer
+    # The outline of +glyph+, with each design unit +scale+ long.
+    def outline: (Integer glyph, Float scale) -> Outline
 
-    private def locations: () -> (ShortLocations | LongLocations)
+    # What the glyph data table has for +glyph+.
+    def description: (Integer glyph) -> _Described
 
-    private def long_offsets?: () -> bool
+    private def placed: (Integer glyph, Transform transform) -> Array[Array[Point]]
+
+    private def described: (Integer glyph, Bytes bytes) -> _Described
+
+    private def glyphs: () -> GlyphData
+
+    private def metrics: () -> HorizontalMetrics
   end
 end

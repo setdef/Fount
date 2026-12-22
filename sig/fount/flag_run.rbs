@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A flag in a simple glyph's description, and how many points in a row
+  # have it.
+  #
+  # Private to Fount: a caller can't name it.
+  class FlagRun < Data
+    # The bit that says the next byte is how many more points have the
+    # flag.
+    REPEATED: Integer
+
+    # The runs that +bytes+ start with, as many as give +count+ points, at
+    # least 1, a flag.
+    def self.all: (Bytes bytes, Integer count) -> Array[FlagRun]
+
+    # The run that +bytes+ start with, when +wanted+ points don't have a
+    # flag yet.
+    def self.new: (Bytes bytes, Integer wanted) -> instance
+
+    def initialize: (Bytes bytes, Integer wanted) -> void
+
+    # The bytes the run starts.
+    attr_reader bytes: Bytes
+
+    # How many points don't have a flag before the run.
+    attr_reader wanted: Integer
+
+    # Whether the run gives every point left a flag.
+    def last?: () -> bool
+
+    # The flag, once for each point that has it, and never for more than
+    # #wanted.
+    def flags: () -> Array[Integer]
+
+    # How many bytes the run takes.
+    def size: () -> Integer
+
+    # The run after this one.
+    def following: () -> FlagRun
+
+    private def length: () -> Integer
+
+    private def repeated?: () -> bool
+
+    private def flag: () -> Integer
+
+    private def byte: (Integer index) -> Integer
+  end
+end

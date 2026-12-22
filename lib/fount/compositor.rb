@@ -16,9 +16,7 @@ module Fount
 
     private def glyphs(text) = CharacterMap.new(tables["cmap"]).glyphs(text)
 
-    private def advances = HorizontalMetrics.new(tables["hmtx"], lines.metric_count)
-
-    private def lines = HorizontalHeader.new(tables["hhea"])
+    private def advances = HorizontalMetrics.of(tables)
   end
   private_constant :Compositor
 end

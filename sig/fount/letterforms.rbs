@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The shapes of a face's characters.
+  #
+  # Private to Fount: a caller can't name it.
+  class Letterforms < Data
+    # The letterforms of the face whose tables are +tables+.
+    def self.new: (Tables tables) -> instance
+
+    def initialize: (Tables tables) -> void
+
+    # The face's tables.
+    attr_reader tables: Tables
+
+    # The outline of the glyph of +character+, with each design unit
+    # +scale+ long, or ArgumentError for a string that isn't 1 character
+    # long.
+    def outline: (String character, Float scale) -> Outline
+
+    private def glyph: (String character) -> Integer
+
+    private def glyphs: (String text) -> Array[Integer]
+  end
+end

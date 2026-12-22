@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A glyph whose description draws its contours.
+  #
+  # Private to Fount: a caller can't name it.
+  class SimpleGlyph < Data
+    # The glyph whose description is +bytes+, and whose left side bearing
+    # is +bearing+.
+    def self.new: (Bytes bytes, Integer bearing) -> instance
+
+    def initialize: (Bytes bytes, Integer bearing) -> void
+
+    # The glyph's description.
+    attr_reader bytes: Bytes
+
+    # How far right of the glyph's origin its least x goes.
+    attr_reader bearing: Integer
+
+    # The points of each contour, shifted so that the least x of the
+    # glyph's bounds is at #bearing.
+    def contours: (Assembly _assembly) -> Array[Array[Point]]
+
+    private def shift: () -> Integer
+
+    private def recorded: () -> Array[Array[Point]]
+
+    private def count: () -> Integer
+
+    private def left: () -> Integer
+  end
+end

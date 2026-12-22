@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The points a closed contour passes through and the control points
+  # between them, none implied, starting with one it passes through.
+  #
+  # Private to Fount: a caller can't name it.
+  class Path < Data
+    # The path of +points+.
+    def self.new: (Array[Point] points) -> instance
+
+    def initialize: (Array[Point] points) -> void
+
+    # The path's points, in order.
+    attr_reader points: Array[Point]
+
+    # The path's lines and curves: a line between two points in a row on
+    # the curve, and a curve between two with control points between them.
+    def segments: () -> Array[Line | Curve]
+
+    private def joined: (Enumerator[Point, untyped] following) -> Array[Line | Curve]
+
+    private def stretches: () -> Array[Array[Point]]
+
+    private def ends: () -> Array[Point]
+  end
+end

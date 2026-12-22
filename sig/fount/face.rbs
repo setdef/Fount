@@ -22,6 +22,23 @@ module Fount
     # The face's measures in its design units.
     def metrics: () -> Metrics
 
+    # The outline of the glyph of +character+, in design units.
+    # A character the face lacks has the outline of the face's missing
+    # glyph, and a character that has nothing to draw, such as a space, has
+    # an empty one. An accented letter that the font file composes of other
+    # glyphs comes assembled.
+    #
+    # The outline is where Core Text puts it, unhinted, and its curves are
+    # the font file's, which are quadratic in TrueType outlines. A variable
+    # font's outlines are those of its default instance.
+    #
+    # Raises ArgumentError for a string that isn't 1 character long, such as
+    # an e followed by a combining accent; Unsupported for a face without
+    # TrueType outlines, such as one in CFF outlines; and Malformed for an
+    # outline that can't be followed, such as that of a glyph composed of
+    # itself. The glyph is read from the font's data again at each call.
+    def outline: (String character) -> Outline
+
     # The face's family, such as "Avenir Next": its typographic family,
     # or else its family. Of several names of either, the one for Windows
     # in American English comes first, then one for the Unicode platform,
@@ -52,6 +69,8 @@ module Fount
     def italic?: () -> bool
 
     private def compositor: () -> Compositor
+
+    private def letterforms: () -> Letterforms
 
     private def identity: () -> Identity
 

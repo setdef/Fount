@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A curved stretch of a contour, a Bézier curve from one point to
+  # another. Its number of control points is its degree less 1: a TrueType
+  # outline's curves are quadratic, with 1 each.
+  class Curve < Data
+    # The curve from +from+ to +to+ that +controls+ shape.
+    def self.new: (Point from, Array[Point] controls, Point to) -> instance
+
+    def initialize: (from: Point, controls: Array[Point], to: Point) -> void
+
+    # Where the curve starts.
+    attr_reader from: Point
+
+    # The curve's control points, in order from #from to #to, in a frozen
+    # array: 1 for a quadratic curve, and 2 for a cubic one.
+    attr_reader controls: Array[Point]
+
+    # Where the curve ends.
+    attr_reader to: Point
+  end
+end

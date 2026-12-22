@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The flags of a component's record, which say what the rest of it holds.
+  #
+  # Private to Fount: a caller can't name it.
+  class ComponentFlags < Data
+    # The bit that says the arguments take 2 bytes each.
+    WORDS: Integer
+
+    # The bit that says the arguments are an offset. Without it, they are
+    # the numbers of two points.
+    OFFSET: Integer
+
+    # The bit that says another component follows.
+    MORE: Integer
+
+    # The bit that says the offset is scaled with the component.
+    SCALED: Integer
+
+    # The bit that says the offset isn't scaled.
+    UNSCALED: Integer
+
+    # The flags +bits+.
+    def self.new: (Integer bits) -> instance
+
+    def initialize: (Integer bits) -> void
+
+    # The flags, as a number.
+    attr_reader bits: Integer
+
+    # Whether another component follows.
+    def more?: () -> bool
+
+    # The arguments that +bytes+ start with.
+    def arguments: (Bytes bytes) -> Arguments
+
+    # The place that +arguments+ give the component.
+    def placement: (Arguments arguments) -> (Offset | Match)
+
+    # The transform's numbers that +bytes+ start with.
+    def matrix: (Bytes bytes) -> Matrix
+
+    private def scaled?: () -> bool
+  end
+end

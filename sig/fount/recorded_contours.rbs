@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The contours of a simple glyph's description: where each ends, the
+  # glyph's instructions, which the gem passes over, and the points.
+  #
+  # Private to Fount: a caller can't name it.
+  class RecordedContours < Data
+    # The +count+ contours that +bytes+ start with.
+    def self.new: (Bytes bytes, Integer count) -> instance
+
+    def initialize: (Bytes bytes, Integer count) -> void
+
+    # The bytes the contours start.
+    attr_reader bytes: Bytes
+
+    # How many contours there are.
+    attr_reader count: Integer
+
+    # The points of each contour that has any.
+    def contours: () -> Array[Array[Point]]
+
+    private def recorded: () -> RecordedPoints
+
+    private def flags: () -> Bytes
+
+    private def instructions: () -> Bytes
+
+    private def ends: () -> ContourEnds
+  end
+end

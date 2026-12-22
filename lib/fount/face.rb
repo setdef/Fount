@@ -9,7 +9,9 @@ module Fount
     private :tables, :kerning
 
     # A Font takes what only a face holds, so its constructor is private.
-    def at(size) = Font.__send__(:new, Measures.new(metrics, size), compositor)
+    def at(size) = Font.__send__(:new, Measures.new(metrics, size), compositor, letterforms)
+
+    def outline(character) = letterforms.outline(character, 1.0)
 
     def metrics = tables.metrics
 
@@ -26,6 +28,8 @@ module Fount
     def italic? = identity.italic?
 
     private def compositor = Compositor.new(tables, kerning)
+
+    private def letterforms = Letterforms.new(tables)
 
     private def identity = Identity.new(tables)
 

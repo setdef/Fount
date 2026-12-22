@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A component's place, given as how far it is moved.
+  #
+  # Private to Fount: a caller can't name it.
+  class Offset < Data
+    # The offset of +distances+, which the component's transform scales too
+    # when +scaled+.
+    def self.new: (Array[Integer] distances, bool scaled) -> instance
+
+    def initialize: (Array[Integer] distances, bool scaled) -> void
+
+    # How far right and up the component is moved.
+    attr_reader distances: Array[Integer]
+
+    # Whether the component's transform scales the offset.
+    attr_reader scaled: bool
+
+    # +transform+, moved by the offset.
+    def place: (Transform transform, Array[Array[Point]] _contours, Composition _composition) -> Transform
+
+    private def lengthened: (Array[Float] lengths) -> Array[Float]
+  end
+end

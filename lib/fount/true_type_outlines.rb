@@ -5,16 +5,21 @@
 
 module Fount
   class TrueTypeOutlines < Data.define(:tables)
-    def top(glyph) = locations.range(glyph).then { |range| range.none? ? 0 : top_at(range.begin) }
+    def top(glyph) = glyphs.top(glyph)
 
-    private def top_at(start) =
-      # A glyph's description starts with its number of contours, and then
-      # its bounds: its least x and y, and its greatest x and y.
-      tables["glyf"].int16_at(start + 8)
+    def outline(glyph, scale) = Outline.new(placed(glyph, Transform.scale(scale)).map { RecordedContour.new(it).contour }, :nonzero)
 
-    private def locations = (long_offsets? ? LongLocations : ShortLocations).new(tables["loca"])
+    def description(glyph) = glyphs.description(glyph).then { it.size.zero? ? EmptyGlyph.new : described(glyph, it) }
 
-    private def long_offsets? = Header.new(tables["head"]).long_offsets?
+    private def placed(glyph, transform) = transform.contours(Assembly.of(self).contours(glyph))
+
+    private def described(glyph, bytes) =
+      # A composite glyph has a number of contours below 0.
+      bytes.int16_at(0).negative? ? CompositeGlyph.new(bytes) : SimpleGlyph.new(bytes, metrics.bearing(glyph))
+
+    private def glyphs = GlyphData.of(tables)
+
+    private def metrics = HorizontalMetrics.of(tables)
   end
   private_constant :TrueTypeOutlines
 end

@@ -10,7 +10,7 @@ require "test_helper"
 class SurfaceTest < Minitest::Test
   include Casting
 
-  PUBLIC = %i[Face Font FontFile Library Malformed Metrics].freeze
+  PUBLIC = %i[Contour Curve Face Font FontFile Library Line Malformed Metrics Outline Point Unsupported].freeze
 
   def test_a_caller_can_name_only_the_public_classes = assert_equal PUBLIC, Fount.constants.sort
 
@@ -34,7 +34,7 @@ class SurfaceTest < Minitest::Test
 
   def test_a_font_is_made_only_from_a_face = refute_respond_to Fount::Font, :new
 
-  def test_a_fonts_measures_and_widths_are_its_alone = assert_empty %i[measures compositor].select { face.at(10).respond_to?(it) }
+  def test_a_fonts_measures_and_widths_are_its_alone = assert_empty %i[measures compositor letterforms].select { face.at(10).respond_to?(it) }
 
   def test_a_faces_measures_in_design_units_are_made_only_from_a_face = refute_respond_to Fount::Metrics, :new
 

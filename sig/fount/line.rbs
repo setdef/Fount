@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A straight stretch of a contour, from one point to another.
+  class Line < Data
+    # The line from +from+ to +to+.
+    def self.new: (Point from, Point to) -> instance
+
+    def initialize: (Point from, Point to) -> void
+
+    # Where the line starts.
+    attr_reader from: Point
+
+    # Where the line ends.
+    attr_reader to: Point
+  end
+end

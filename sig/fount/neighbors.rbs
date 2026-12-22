@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # Two points in a row of a TrueType contour, which imply a point on the
+  # curve halfway between them when both are control points.
+  #
+  # Private to Fount: a caller can't name it.
+  class Neighbors < Data
+    # The neighbors +points+, a point and the one after it.
+    def self.new: (Array[Point] points) -> instance
+
+    def initialize: (Array[Point] points) -> void
+
+    # The two points.
+    attr_reader points: Array[Point]
+
+    # The second point, after the point the two imply, if they do.
+    def completed: () -> Array[Point]
+
+    private def implied: () -> Array[Point]
+
+    private def halfway: () -> Point
+
+    private def mean: () { (Point) -> Float } -> Float
+  end
+end

@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A way to move the points of contours: scaled, turned, or sheared, and
+  # then shifted.
+  #
+  # Private to Fount: a caller can't name it.
+  class Transform < Data
+    # The transform without a shift whose x and then y takes the parts of a
+    # point's x and y in each of +rows+.
+    def self.of: (Array[Array[Float]] rows) -> Transform
+
+    # The transform that scales each point by +factor+ from the origin.
+    def self.scale: (Float factor) -> Transform
+
+    # The transform that gives a point the coordinates +x+ and +y+.
+    def self.new: (Coordinate x, Coordinate y) -> instance
+
+    def initialize: (Coordinate x, Coordinate y) -> void
+
+    # How a moved point's x is worked out.
+    attr_reader x: Coordinate
+
+    # How a moved point's y is worked out.
+    attr_reader y: Coordinate
+
+    # Each point of each of +contours+, moved.
+    def contours: (Array[Array[Point]] contours) -> Array[Array[Point]]
+
+    # +point+, moved.
+    def point: (Point point) -> Point
+
+    # This transform with a shift of +offset+, right and up.
+    def moved: (Array[Float | Integer] offset) -> Transform
+
+    # This transform with the shift that moves +point+ to +target+.
+    def onto: (Point target, Point point) -> Transform
+
+    # How long the transform makes a unit along each axis.
+    def lengths: () -> Array[Float]
+
+    private def length: () { (Coordinate) -> Float } -> Float
+  end
+end

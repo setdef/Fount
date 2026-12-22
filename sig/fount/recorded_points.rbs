@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The points of a simple glyph's description.
+  #
+  # Private to Fount: a caller can't name it.
+  class RecordedPoints < Data
+    # The bit of a flag that says its point is on the curve.
+    ON_CURVE: Integer
+
+    # How the points' x coordinates are packed.
+    X: Axis
+
+    # How the points' y coordinates are packed.
+    Y: Axis
+
+    # The +count+ points whose flags +bytes+ start with.
+    def self.read: (Bytes bytes, Integer count) -> RecordedPoints
+
+    # The points whose flags are +runs+, which +bytes+ start with.
+    def self.after: (Array[FlagRun] runs, Bytes bytes) -> RecordedPoints
+
+    # The points whose flags are +flags+, and whose coordinates +bytes+
+    # start with, each x before the first y.
+    def self.new: (Array[Integer] flags, Bytes bytes) -> instance
+
+    def initialize: (Array[Integer] flags, Bytes bytes) -> void
+
+    # Each point's flag.
+    attr_reader flags: Array[Integer]
+
+    # The bytes the coordinates start.
+    attr_reader bytes: Bytes
+
+    # The points, in order, where the glyph's description puts them.
+    def points: () -> Array[Point]
+
+    private def y_bytes: () -> Bytes
+
+    private def traced: (Trace xs, Trace ys) -> Array[Point]
+  end
+end

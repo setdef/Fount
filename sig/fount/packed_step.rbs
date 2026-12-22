@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # How a coordinate of a simple glyph's point steps from the point before,
+  # when its description holds the step.
+  interface _Step
+    # How many bytes the step takes.
+    def size: () -> Integer
+
+    # The step at +start+ of +bytes+, in design units.
+    def distance: (Bytes bytes, Integer start) -> Integer
+  end
+
+  # A step that a simple glyph's description holds as a number.
+  #
+  # Private to Fount: a caller can't name it.
+  class PackedStep < Data
+    # The step that +size+ bytes hold as a number in +format+, which +sign+
+    # makes negative when it is -1.
+    def self.new: (Integer size, String format, Integer sign) -> instance
+
+    def initialize: (Integer size, String format, Integer sign) -> void
+
+    # How many bytes the step takes.
+    attr_reader size: Integer
+
+    # How String#unpack1 names the format of the number.
+    attr_reader format: String
+
+    # 1, or -1 for a step held as the size of a step back.
+    attr_reader sign: Integer
+
+    # The step at +start+ of +bytes+, in design units.
+    def distance: (Bytes bytes, Integer start) -> Integer
+
+    private def number: (String packed) -> Integer
+  end
+end

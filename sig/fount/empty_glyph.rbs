@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # What a glyph's description in the glyph data table gives, whether it
+  # draws the glyph or composes it.
+  interface _Described
+    # The points of each of the glyph's contours, in design units, with
+    # its components' contours from +assembly+.
+    def contours: (Assembly assembly) -> Array[Array[Point]]
+  end
+
+  # A glyph whose description is empty, such as a space.
+  #
+  # Private to Fount: a caller can't name it.
+  class EmptyGlyph < Data
+    # The glyph.
+    def self.new: () -> instance
+
+    def initialize: () -> void
+
+    # An empty array.
+    def contours: (Assembly _assembly) -> Array[Array[Point]]
+  end
+end

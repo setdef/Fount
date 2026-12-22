@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A face whose outlines are in a format Fount doesn't read, such as CFF
+  # or bitmaps. Its other measures can still be read.
+  class Unsupported < StandardError
+  end
+end

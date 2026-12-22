@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A glyph whose description composes other glyphs, such as an accented
+  # letter.
+  #
+  # Private to Fount: a caller can't name it.
+  class CompositeGlyph < Data
+    # The glyph whose description is +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The glyph's description.
+    attr_reader bytes: Bytes
+
+    # The points of each contour of the glyph's components, where the
+    # glyph places them.
+    def contours: (Assembly assembly) -> Array[Array[Point]]
+
+    private def components: () -> Enumerator[Component, untyped]
+  end
+end

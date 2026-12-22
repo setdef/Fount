@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The two arguments of a component's record, which are an offset or the
+  # numbers of two points, as its flags say.
+  #
+  # Private to Fount: a caller can't name it.
+  class Arguments < Data
+    # The arguments of 2 bytes each that +bytes+ start with.
+    def self.in_words: (Bytes bytes) -> Arguments
+
+    # The arguments of 1 byte each that +bytes+ start with.
+    def self.in_bytes: (Bytes bytes) -> Arguments
+
+    # The arguments in the first +size+ bytes of +bytes+, in the format
+    # +signed+ as an offset, and +unsigned+ as point numbers.
+    def self.new: (Bytes bytes, Integer size, String signed, String unsigned) -> instance
+
+    def initialize: (Bytes bytes, Integer size, String signed, String unsigned) -> void
+
+    # The bytes the arguments start.
+    attr_reader bytes: Bytes
+
+    # How many bytes the two take.
+    attr_reader size: Integer
+
+    # Their format as an offset, as String#unpack names it.
+    attr_reader signed: String
+
+    # Their format as point numbers, as String#unpack names it.
+    attr_reader unsigned: String
+
+    # How far right and up they move the component.
+    def offset: () -> Array[Integer]
+
+    # The numbers of a point already placed and of a point of the
+    # component.
+    def numbers: () -> Array[Integer]
+
+    # The bytes after the arguments.
+    def following: () -> Bytes
+
+    private def unpack: (String format) -> untyped
+  end
+end

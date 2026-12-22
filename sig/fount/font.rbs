@@ -6,10 +6,10 @@ module Fount
   # unit of #size, which can be pixels, points, or any other.
   class Font < Data
     # The font whose measures at its size are +measures+, and whose
-    # widths +compositor+ sets.
-    private def self.new: (Measures measures, Compositor compositor) -> instance
+    # widths +compositor+ sets, and whose outlines +letterforms+ gives.
+    private def self.new: (Measures measures, Compositor compositor, Letterforms letterforms) -> instance
 
-    def initialize: (Measures measures, Compositor compositor) -> void
+    def initialize: (Measures measures, Compositor compositor, Letterforms letterforms) -> void
 
     # The face's measures at the font's size.
     private attr_reader measures: Measures
@@ -17,6 +17,9 @@ module Fount
     # What sets text in the face, in design units: the advance of each of
     # its characters' glyphs, and the kerning after each.
     private attr_reader compositor: Compositor
+
+    # The shapes of the face's characters.
+    private attr_reader letterforms: Letterforms
 
     # How long an em is: the size.
     def em: () -> Float
@@ -48,5 +51,22 @@ module Fount
     # kerning between each pair of them. A character the face lacks is as
     # wide as the face's missing glyph.
     def width: (String text) -> Float
+
+    # The outline of the glyph of +character+, at the font's size.
+    # A character the face lacks has the outline of the face's missing
+    # glyph, and a character that has nothing to draw, such as a space, has
+    # an empty one. An accented letter that the font file composes of other
+    # glyphs comes assembled.
+    #
+    # The outline is where Core Text puts it, unhinted, and its curves are
+    # the font file's, which are quadratic in TrueType outlines. A variable
+    # font's outlines are those of its default instance.
+    #
+    # Raises ArgumentError for a string that isn't 1 character long, such as
+    # an e followed by a combining accent; Unsupported for a face without
+    # TrueType outlines, such as one in CFF outlines; and Malformed for an
+    # outline that can't be followed, such as that of a glyph composed of
+    # itself. The glyph is read from the font's data again at each call.
+    def outline: (String character) -> Outline
   end
 end

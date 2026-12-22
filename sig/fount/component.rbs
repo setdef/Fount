@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A component of a composite glyph: which glyph it is, and where the
+  # composite glyph places it.
+  #
+  # Private to Fount: a caller can't name it.
+  class Component < Data
+    # The components whose records +bytes+ start with.
+    def self.all: (Bytes bytes) -> Enumerator[Component, untyped]
+
+    # The component whose record +bytes+ start with.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The bytes the record starts.
+    attr_reader bytes: Bytes
+
+    # Whether no component follows this one.
+    def last?: () -> bool
+
+    # The component after this one.
+    def following: () -> Component
+
+    # The component's glyph.
+    def glyph: () -> Integer
+
+    # +contours+, those of the component's glyph, placed after the
+    # components of +composition+.
+    def contours: (Array[Array[Point]] contours, Composition composition) -> Array[Array[Point]]
+
+    private def placement: () -> (Offset | Match)
+
+    private def matrix: () -> Matrix
+
+    private def arguments: () -> Arguments
+
+    private def flags: () -> ComponentFlags
+  end
+end

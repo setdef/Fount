@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A point of an Outline. x increases to the right from the glyph's
+  # origin, and y increases upward from the baseline, both in the
+  # outline's unit.
+  class Point < Data
+    # The point at +x+ and +y+, on the curve when +on_curve+.
+    def self.new: (Float | Integer x, Float | Integer y, bool on_curve) -> instance
+
+    def initialize: (Float | Integer x, Float | Integer y, bool on_curve) -> void
+
+    # How far right of the glyph's origin the point is. It is a Float in an
+    # outline Fount gives.
+    attr_reader x: Float
+
+    # How far above the baseline the point is. It is a Float in an outline
+    # Fount gives.
+    attr_reader y: Float
+
+    # Whether the outline passes through the point. When it doesn't, the
+    # point is a control point, which pulls a curve toward it.
+    def on_curve?: () -> bool
+  end
+end

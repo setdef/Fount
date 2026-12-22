@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A contour as a TrueType outline records it, without the points it
+  # leaves implied.
+  #
+  # Private to Fount: a caller can't name it.
+  class RecordedContour < Data
+    # The contour whose recorded points are +points+, at least 1.
+    def self.new: (Array[Point] points) -> instance
+
+    def initialize: (Array[Point] points) -> void
+
+    # The recorded points, in the font file's order.
+    attr_reader points: Array[Point]
+
+    # The contour, with its segments worked out from the recorded points
+    # and the implied ones.
+    def contour: () -> Contour
+
+    private def path: () -> Array[Point]
+
+    private def complete: () -> Array[Point]
+
+    private def pairs: () -> Array[Array[Point]]
+  end
+end

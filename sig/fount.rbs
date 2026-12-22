@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Type measured from the typeface itself: a face's ascent, descent, line
-# gap, cap height, and x-height at any size, and the width of a string in
-# it, read from its font file in pure Ruby. It never draws, never
+# gap, cap height, and x-height at any size, the width of a string in it,
+# and the outline of a character, read from its font file in pure Ruby. It never draws, never
 # rasterizes, and never shapes text.
 module Fount
 end

@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A step of 0, which a simple glyph's description leaves out.
+  #
+  # Private to Fount: a caller can't name it.
+  class NoStep < Data
+    # The step.
+    def self.new: () -> instance
+
+    def initialize: () -> void
+
+    # 0.
+    def size: () -> Integer
+
+    # 0.
+    def distance: (Bytes _bytes, Integer _start) -> Integer
+  end
+end

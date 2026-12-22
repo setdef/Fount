@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A component's place, given as a point of it that goes where a point of
+  # the components before it is.
+  #
+  # Private to Fount: a caller can't name it.
+  class Match < Data
+    # The match of the points whose numbers are +numbers+.
+    def self.new: (Array[Integer] numbers) -> instance
+
+    def initialize: (Array[Integer] numbers) -> void
+
+    # The number of a point already placed, and then the number of the
+    # component's point that goes there.
+    attr_reader numbers: Array[Integer]
+
+    # +transform+, moved so that the matched point of +contours+, the
+    # component's, goes to the matched point of +composition+, or Malformed
+    # when either is missing.
+    def place: (Transform transform, Array[Array[Point]] contours, Composition composition) -> Transform
+
+    private def matched: (Array[Array[Point]] contours) -> Point
+  end
+end

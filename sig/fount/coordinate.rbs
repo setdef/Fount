@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # How a Transform works out one coordinate of a point it moves: a part of
+  # the point's x and a part of its y, and a shift.
+  #
+  # Private to Fount: a caller can't name it.
+  class Coordinate < Data
+    # The coordinate, without a shift, whose parts of a point's x and y are
+    # +parts+.
+    def self.of: (Array[Float] parts) -> Coordinate
+
+    # The coordinate that is +across+ of a point's x, +up+ of its y, and
+    # +shift+.
+    def self.new: (Float across, Float up, Float | Integer shift) -> instance
+
+    def initialize: (Float across, Float up, Float | Integer shift) -> void
+
+    # What a point's x is multiplied by.
+    attr_reader across: Float
+
+    # What a point's y is multiplied by.
+    attr_reader up: Float
+
+    # What is added to both.
+    attr_reader shift: Float | Integer
+
+    # The coordinate of +point+, moved.
+    def of: (Point point) -> Float
+
+    # This coordinate with a shift of +distance+.
+    def moved: (Float | Integer distance) -> Coordinate
+
+    # This coordinate with the shift that gives +point+ the coordinate
+    # +target+.
+    def onto: (Float target, Point point) -> Coordinate
+
+    private def turned: (Point point) -> Float
+
+    private def from_x: (Float distance) -> Float
+
+    private def from_y: (Float distance) -> Float
+  end
+end

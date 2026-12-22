@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The shape of a glyph, as the contours its font file records: in design
+  # units from Face#outline, and in the unit of the font's size from
+  # Font#outline.
+  #
+  # Each contour runs in the direction the font file has it in. #fill_rule
+  # tells the inside of the glyph from the outside, and applies to all the
+  # contours together, since they can overlap, and one can be a hole in
+  # another.
+  class Outline < Data
+    # The outline that +contours+ make, filled by +fill_rule+.
+    def self.new: (Array[Contour] contours, (:nonzero | :even_odd) fill_rule) -> instance
+
+    def initialize: (contours: Array[Contour], fill_rule: :nonzero | :even_odd) -> void
+
+    # The outline's contours, in the order of the font file, in a frozen
+    # array.
+    attr_reader contours: Array[Contour]
+
+    # The rule for which places are inside the glyph. By +:nonzero+, a place
+    # is inside when the contours wind around it more times one way than the
+    # other, so the direction of each contour counts. By +:even_odd+, it is
+    # inside when a line drawn from it outward crosses the contours an odd
+    # number of times. The rule of a TrueType outline is +:nonzero+, even
+    # when the outline is empty.
+    attr_reader fill_rule: :nonzero | :even_odd
+
+    # Whether the outline has no contours, as a space's doesn't.
+    def empty?: () -> bool
+  end
+end

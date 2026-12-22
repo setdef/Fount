@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class Font < Data.define(:measures, :compositor)
+  class Font < Data.define(:measures, :compositor, :letterforms)
     private_class_method :new, :[]
-    private :measures, :compositor
+    private :measures, :compositor, :letterforms
 
     def em = measures.em
 
@@ -21,5 +21,7 @@ module Fount
     def x_height = measures.x_height
 
     def width(text) = compositor.run(text).width(measures.scale)
+
+    def outline(character) = letterforms.outline(character, measures.scale)
   end
 end

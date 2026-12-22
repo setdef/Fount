@@ -6,6 +6,7 @@
 require_relative "foundry/character_maps"
 require_relative "foundry/kerning_table"
 require_relative "foundry/positioning"
+require_relative "foundry/drawings"
 require_relative "foundry/names"
 
 # Casts the bytes of a font file from a description, table by table, as the
@@ -34,8 +35,13 @@ require_relative "foundry/names"
 # found through 'loca' in its short form, or in its long form when
 # +long_offsets+. The missing glyph has an outline too when +notdef_top+
 # gives its top.
-class Foundry < Data.define(:units_per_em, :ascender, :descender, :line_gap, :cap_height, :x_height, :os2_version, :glyphs, :cmaps, :long_metrics, :kern, :kern_layout, :gpos, :names, :mac_names, :unicode_names, :other_names, :weight, :width, :fs_selection, :mac_style, :italic_angle, :tops, :long_offsets, :notdef_top)
-  def initialize(units_per_em: 1000, ascender: 800, descender: -200, line_gap: 0, cap_height: 700, x_height: 500, os2_version: 4, glyphs: {}, cmaps: [[3, 1, :deltas]], long_metrics: nil, kern: [], kern_layout: :open_type, gpos: nil, names: { 1 => "Proof Sans", 2 => "Regular" }, mac_names: {}, unicode_names: {}, other_names: {}, weight: 400, width: 5, fs_selection: 0, mac_style: 0, italic_angle: 0, tops: {}, long_offsets: false, notdef_top: nil) = super
+#
+# +drawings+ gives characters outlines too, each a Drawing or a Composite,
+# or the bytes of a description, and the missing glyph one under nil. Each
+# glyph's left side bearing is the one +bearings+ gives its character, or
+# else its description's least x.
+class Foundry < Data.define(:units_per_em, :ascender, :descender, :line_gap, :cap_height, :x_height, :os2_version, :glyphs, :cmaps, :long_metrics, :kern, :kern_layout, :gpos, :names, :mac_names, :unicode_names, :other_names, :weight, :width, :fs_selection, :mac_style, :italic_angle, :tops, :long_offsets, :notdef_top, :drawings, :bearings)
+  def initialize(units_per_em: 1000, ascender: 800, descender: -200, line_gap: 0, cap_height: 700, x_height: 500, os2_version: 4, glyphs: {}, cmaps: [[3, 1, :deltas]], long_metrics: nil, kern: [], kern_layout: :open_type, gpos: nil, names: { 1 => "Proof Sans", 2 => "Regular" }, mac_names: {}, unicode_names: {}, other_names: {}, weight: 400, width: 5, fs_selection: 0, mac_style: 0, italic_angle: 0, tops: {}, long_offsets: false, notdef_top: nil, drawings: {}, bearings: {}) = super
 
   # How wide the missing glyph is.
   NOTDEF = 500
@@ -79,11 +85,18 @@ class Foundry < Data.define(:units_per_em, :ascender, :descender, :line_gap, :ca
 
   private def head = [1, 0, 0, 0, 0x5F0F3CF5, 0, units_per_em, 0, 0, 0, 0, 0, 0, mac_style, 0, 2, long_offsets ? 1 : 0, 0].pack("nnNNNnnq>q>s>s>s>s>nns>s>s>")
 
-  private def outlines = tops.empty? ? {} : { "glyf" => descriptions.join, "loca" => loca }
+  private def outlines = (tops.empty? && drawings.empty?) ? {} : { "glyf" => descriptions.join, "loca" => loca }
 
-  # Each glyph with a top is its header and 2 bytes more, which keeps every
-  # offset even, as the short form of 'loca' needs.
-  private def descriptions = [notdef_top ? [1, 0, 0, 500, notdef_top, 0].pack("s>6") : "", *glyphs.keys.map { |char| tops.key?(char) ? [1, 0, 0, 500, tops.fetch(char), 0].pack("s>6") : "" }]
+  private def characters = [nil, *glyphs.keys]
+
+  # Each description has an even length, as the short form of 'loca' needs.
+  private def descriptions = characters.map { description(it) }.map { it + ("\0" * (it.bytesize % 2)) }
+
+  private def description(char) = drawings.key?(char) ? drawn(drawings.fetch(char)) : { nil => notdef_top, **tops }[char].then { it ? [1, 0, 0, 500, it, 0].pack("s>6") : "" }
+
+  private def drawn(drawing) = drawing.is_a?(String) ? drawing : drawing.cast(codes)
+
+  private def side_bearings = characters.zip(descriptions).map { |char, bytes| bearings.fetch(char) { bytes.unpack1("s>", offset: [2, bytes.bytesize].min).to_i } }
 
   private def loca = descriptions.each_with_object([0]) { |each, offsets| offsets << (offsets.last + each.bytesize) }.then { long_offsets ? it.pack("N*") : it.map { |offset| offset / 2 }.pack("n*") }
 
@@ -91,7 +104,7 @@ class Foundry < Data.define(:units_per_em, :ascender, :descender, :line_gap, :ca
 
   private def hhea = [1, 0, ascender, descender, line_gap, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, metric_count].pack("nns>s>s>ns>s>s>s>s>s>s>s>s>s>s>n")
 
-  private def hmtx = advances.first(metric_count).map { [it, 0].pack("ns>") }.join + ([0].pack("s>") * (advances.size - metric_count))
+  private def hmtx = advances.zip(side_bearings).each_with_index.map { |metric, glyph| (glyph < metric_count) ? metric.pack("ns>") : metric.drop(1).pack("s>") }.join
 
   private def os2 = (os2_head + os2_heights).byteslice(0, [78, 86, 96, 96, 96, 100].fetch(os2_version))
 

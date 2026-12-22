@@ -3,10 +3,14 @@
 
 module Fount
   # A face's horizontal metrics table, 'hmtx': how far each glyph moves
-  # the pen, its advance, in design units.
+  # the pen, its advance, and how far right of its origin its outline
+  # starts, its left side bearing, in design units.
   #
   # Private to Fount: a caller can't name it.
   class HorizontalMetrics < Data
+    # The table of the face whose tables are +tables+.
+    def self.of: (Tables tables) -> HorizontalMetrics
+
     # The table whose bytes are +bytes+, of which +count+ glyphs have
     # advances of their own.
     def self.new: (Bytes bytes, Integer count) -> instance
@@ -25,5 +29,10 @@ module Fount
     # The advance of +glyph+: its own, or the last of the long metrics'
     # for a glyph past them.
     def advance: (Integer glyph) -> Integer
+
+    # The left side bearing of +glyph+.
+    def bearing: (Integer glyph) -> Integer
+
+    private def advances_through: (Integer glyph) -> Integer
   end
 end

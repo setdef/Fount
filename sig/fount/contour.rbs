@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # One closed loop of an Outline, such as either edge of an O.
+  class Contour < Data
+    # The contour that +points+ describe and +segments+ trace.
+    def self.new: (Array[Point] points, Array[Line | Curve] segments) -> instance
+
+    def initialize: (points: Array[Point], segments: Array[Line | Curve]) -> void
+
+    # The points the font file records, in its order, in a frozen array. In
+    # a glyph composed of others, they are where the composition puts them.
+    #
+    # Two control points in a row of a TrueType outline imply a point on the
+    # curve halfway between them, which the font file doesn't record. It
+    # isn't among these points, and #segments end and start at it.
+    attr_reader points: Array[Point]
+
+    # The lines and curves that make the contour, in the direction of
+    # #points, in a frozen array. Each starts where the one before it ends,
+    # and the last ends where the first starts.
+    #
+    # They start at the first of #points, unless it is a control point. Then
+    # they start at the point on the curve before it: the last of #points,
+    # or the point it and the last imply.
+    #
+    # A font file can record a contour of 1 point, which encloses nothing.
+    # It has 1 segment, of no length, from the point to itself.
+    attr_reader segments: Array[Line | Curve]
+  end
+end

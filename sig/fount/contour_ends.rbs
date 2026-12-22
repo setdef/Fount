@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # Which of a simple glyph's points each of its contours ends at.
+  #
+  # Private to Fount: a caller can't name it.
+  class ContourEnds < Data
+    # The ends of +count+ contours, which +bytes+ start with.
+    def self.read: (Bytes bytes, Integer count) -> ContourEnds
+
+    # The ends at +points+, or Malformed when one comes before the end of
+    # the contour before it.
+    def self.of: (Array[Integer] points) -> ContourEnds
+
+    # The ends at +points+, in order.
+    def self.new: (Array[Integer] points) -> instance
+
+    def initialize: (Array[Integer] points) -> void
+
+    # The number of the last point of each contour, counted from 0 across
+    # them all.
+    attr_reader points: Array[Integer]
+
+    # How many points the contours have together.
+    def count: () -> Integer
+
+    # The points of each contour that has any, from the points +recorded+
+    # of them all.
+    def contours: (Array[Point] recorded) -> Array[Array[Point]]
+
+    private def ranges: () -> Array[Range[Integer]]
+
+    private def bounds: () -> Array[Array[Integer]]
+  end
+end
