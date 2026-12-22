@@ -2,36 +2,21 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  # A face's TrueType outlines, the glyph data table, 'glyf', read
-  # through its index to location table.
+  # What each source of a face's outlines gives, whatever table of the
+  # font file it reads them from.
+  interface _Outlined
+    # How far the outline of +glyph+ reaches above the baseline, in design
+    # units, or 0 for a glyph without an outline.
+    def top: (Integer glyph) -> Integer
+  end
+
+  # The formats of outline a face can have.
   #
   # Private to Fount: a caller can't name it.
-  class Outlines < Data
-    # The outlines of the face whose tables are +tables+, or nil for a
-    # face without TrueType outlines, such as one in CFF outlines.
-    def self.of: (Tables tables) -> Outlines?
-
-    # The form of the index to location table that the face's font header
-    # says it is in.
-    def self.locations: (Tables tables) -> (ShortLocations | LongLocations)
-
-    # The outlines whose glyph data is +glyphs+, found through
-    # +locations+.
-    def self.new: (Bytes glyphs, ShortLocations | LongLocations locations) -> instance
-
-    def initialize: (Bytes glyphs, ShortLocations | LongLocations locations) -> void
-
-    # The glyph data table's bytes.
-    attr_reader glyphs: Bytes
-
-    # Where each glyph's description is.
-    attr_reader locations: ShortLocations | LongLocations
-
-    # How far the outline of +glyph+ reaches above the baseline: the top
-    # of its bounds, unscaled and unhinted, or 0 for a glyph without an
-    # outline.
-    def top: (Integer glyph) -> Integer
-
-    private def top_at: (Integer start) -> Integer
+  module Outlines
+    # The outlines of the face whose tables are +tables+: its TrueType
+    # outlines, or UnreadOutlines for a face without them, such as one in
+    # CFF outlines.
+    def self.of: (Tables tables) -> _Outlined
   end
 end

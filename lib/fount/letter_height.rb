@@ -11,7 +11,7 @@ module Fount
       # for a face without one, which also stands for a height not given.
       given.nonzero? || outline_top
 
-    private def outline_top = lacks_letter? ? 0 : Outlines.of(tables)&.top(glyph) || 0
+    private def outline_top = lacks_letter? ? 0 : Outlines.of(tables).top(glyph)
 
     private def lacks_letter? =
       # A letter the face lacks is mapped to the missing glyph, 0, whose

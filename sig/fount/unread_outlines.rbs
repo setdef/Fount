@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The outlines of a face whose format of outline the gem doesn't read,
+  # such as CFF.
+  #
+  # Private to Fount: a caller can't name it.
+  class UnreadOutlines < Data
+    # The outlines of a face whose outlines the gem can't read.
+    def self.new: () -> instance
+
+    def initialize: () -> void
+
+    # 0, since the top of an outline that isn't read isn't known.
+    def top: (Integer _glyph) -> Integer
+  end
+end

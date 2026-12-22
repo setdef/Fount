@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A face's TrueType outlines, the glyph data table, 'glyf', read
+  # through its index to location table.
+  #
+  # Private to Fount: a caller can't name it.
+  class TrueTypeOutlines < Data
+    # The outlines of the face whose tables are +tables+.
+    def self.new: (Tables tables) -> instance
+
+    def initialize: (Tables tables) -> void
+
+    # The face's tables.
+    attr_reader tables: Tables
+
+    # How far the outline of +glyph+ reaches above the baseline: the top
+    # of its bounds, unscaled and unhinted, or 0 for a glyph without an
+    # outline.
+    def top: (Integer glyph) -> Integer
+
+    private def top_at: (Integer start) -> Integer
+
+    private def locations: () -> (ShortLocations | LongLocations)
+
+    private def long_offsets?: () -> bool
+  end
+end
