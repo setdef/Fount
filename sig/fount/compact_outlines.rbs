@@ -6,16 +6,13 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class CompactOutlines < Data
-    # The outlines of +glyphs+, filled by +fill_rule+.
-    def self.new: (CompactGlyphs glyphs, (:nonzero | :even_odd) fill_rule) -> instance
+    # The outlines of +glyphs+.
+    def self.new: (CompactGlyphs glyphs) -> instance
 
-    def initialize: (CompactGlyphs glyphs, (:nonzero | :even_odd) fill_rule) -> void
+    def initialize: (CompactGlyphs glyphs) -> void
 
     # The glyphs outlined.
     attr_reader glyphs: CompactGlyphs
-
-    # The rule that the outlines are filled by.
-    attr_reader fill_rule: :nonzero | :even_odd
 
     # How far the outline of +glyph+ reaches above the baseline: its highest
     # control point, rounded up to a design unit, or 0 for a glyph without an

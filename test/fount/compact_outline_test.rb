@@ -33,8 +33,6 @@ class CompactOutlineTest < Minitest::Test
 
   def test_a_glyph_without_a_contour_has_an_empty_outline = assert_empty outlined([:endchar])
 
-  def test_a_cff_outline_is_filled_by_the_even_odd_rule = assert_equal %i[even_odd even_odd], [outlined(bowl(back: true)), outlined([:endchar])].map(&:fill_rule)
-
   # Adobe Technical Note 5177, appendix C: endchar with 4 operands, or 5 with
   # the glyph's width, composes an accented letter of two others.
   { "" => [], "_after_a_width" => [500] }.each do |name, width|

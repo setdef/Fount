@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fount::Library#face` takes `width:`, one of CSS's keywords from `:ultra_condensed` to `:ultra_expanded`, and matches it before the style and the weight, as CSS Fonts 4's font matching does: `library.face("Papyrus", width: :condensed)` gives Papyrus Condensed on macOS.
 - `Fount::Face#width` gives a face's width as one of the keywords that `Fount::Library#face` takes, such as `:condensed`, so you can tell whether you got the width you asked for.
 - `Fount::Face#outline` and `Fount::Font#outline` read CFF outlines too, such as those of Hiragino Sans on macOS. Their curves are cubic, with two control points each, and their `Fount::Outline#fill_rule` is `:even_odd`.
-- `Fount::Face#outline` and `Fount::Font#outline` read CFF2 outlines too, the version of CFF that a variable font can have. Their curves are cubic, and their `Fount::Outline#fill_rule` is `:nonzero`. A variable font's outlines are those of its default instance.
+- `Fount::Face#outline` and `Fount::Font#outline` read CFF2 outlines too, the version of CFF that a variable font can have. Their curves are cubic. A variable font's outlines are those of its default instance.
 
 ### Fixed
 
@@ -22,6 +22,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking:** `Fount::Face#family` and `Fount::Face#style` take the Macintosh's English name before a Windows name in another language, so they can return a different name than in 0.2.0: for the style of Thonburi Bold on macOS, "Bold" where 0.2.0 gives "粗體".
 - `Fount::Font` and `Fount::Metrics` give the cap height and x-height of a face in CFF outlines whose `OS/2` table lacks them, from the tops of its H and x, where they gave 0. They raise `Fount::Malformed` when they can't follow those outlines.
 - `Fount::Font` and `Fount::Metrics` give the cap height and x-height of a face in CFF2 outlines in the same way, where they gave 0.
+
+### Removed
+
+- **Breaking:** `Fount::Outline` no longer has `fill_rule`, and `Fount::Outline.new` takes the contours alone. Fill every outline by the nonzero rule, all of its contours together. By the even-odd rule, which `fill_rule` gave for a CFF outline, a glyph whose contours overlap has holes where they do.
 
 ### Security
 

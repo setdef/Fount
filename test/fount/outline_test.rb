@@ -75,9 +75,7 @@ class OutlineTest < Minitest::Test
 
   def test_a_face_without_truetype_outlines_is_unsupported = [face, face.at(10)].each { |each| assert_raises(Fount::Unsupported) { each.outline("A") } }
 
-  def test_a_truetype_outline_is_filled_by_the_nonzero_rule = assert_equal %i[nonzero nonzero], [outlined(TRIANGLE), drawn("")].map(&:fill_rule)
-
-  def test_outlines_differ_when_their_fill_rules_do = refute_equal outlined(TRIANGLE), outlined(TRIANGLE).with(fill_rule: :even_odd)
+  def test_an_outline_is_its_contours_alone = assert_equal %i[contours], Fount::Outline.members
 
   def test_outlines_are_equal_when_their_parts_are = assert_equal outlined(TRIANGLE, BOWL), outlined(TRIANGLE, BOWL)
 
@@ -92,7 +90,7 @@ class OutlineTest < Minitest::Test
 
   def test_a_value_keeps_its_parts_when_the_array_it_is_made_from_changes
     parts = [on(1, 2)]
-    values = [Fount::Outline.new(parts, :nonzero).contours, Fount::Contour.new(parts, parts).points, Fount::Contour.new(parts, parts).segments, Fount::Curve.new(on(0, 0), parts, on(3, 0)).controls]
+    values = [Fount::Outline.new(parts).contours, Fount::Contour.new(parts, parts).points, Fount::Contour.new(parts, parts).segments, Fount::Curve.new(on(0, 0), parts, on(3, 0)).controls]
     parts.clear
 
     assert_equal [[on(1, 2)]] * 4, values

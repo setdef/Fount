@@ -4,8 +4,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class Outline < Data.define(:contours, :fill_rule)
-    def initialize(contours:, fill_rule:)
+  class Outline < Data.define(:contours)
+    def initialize(contours:)
       contours = contours.dup.freeze
       super
     end

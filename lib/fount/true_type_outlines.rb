@@ -7,7 +7,7 @@ module Fount
   class TrueTypeOutlines < Data.define(:tables)
     def top(glyph) = glyphs.top(glyph)
 
-    def outline(glyph, scale) = Outline.new(placed(glyph, Transform.scale(scale)).map { RecordedContour.new(it).contour }, :nonzero)
+    def outline(glyph, scale) = Outline.new(placed(glyph, Transform.scale(scale)).map { RecordedContour.new(it).contour })
 
     def description(glyph) = glyphs.description(glyph).then { it.size.zero? ? EmptyGlyph.new : described(glyph, it) }
 

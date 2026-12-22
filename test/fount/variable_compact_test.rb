@@ -19,8 +19,6 @@ class VariableCompactTest < Minitest::Test
 
   def test_a_faces_cap_height_is_its_hs_top = assert_equal 690, drawing([100, 0, :rmoveto, *STEM]).metrics.cap_height
 
-  def test_a_cff2_outline_is_filled_by_the_nonzero_rule = assert_equal :nonzero, drawing([]).outline("H").fill_rule
-
   def test_a_glyph_without_a_program_has_an_empty_outline = assert_empty drawing([]).outline("H")
 
   # Each number blended has 2 changes after them all, one for each region.

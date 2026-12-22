@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class CompactOutlines < Data.define(:glyphs, :fill_rule)
+  class CompactOutlines < Data.define(:glyphs)
     def top(glyph)
       # A glyph's bounds contain its control points, as the OpenType
       # specification defines them, and are in whole design units.
@@ -13,7 +13,7 @@ module Fount
       0
     end
 
-    def outline(glyph, scale) = Outline.new(contours(glyph, Transform.scale(scale / FixedNumbers::ONE)), fill_rule)
+    def outline(glyph, scale) = Outline.new(contours(glyph, Transform.scale(scale / FixedNumbers::ONE)))
 
     private def contours(glyph, transform) = transform.contours(drawn(glyph)).map { Path.new(it).contour }
 
