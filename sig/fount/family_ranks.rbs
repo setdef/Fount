@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # Which faces are of a family asked for, and where their names put each
+  # among faces that match a request for it equally well.
+  #
+  # Private to Fount: a caller can't name it.
+  class FamilyRanks < Data
+    # The ranks for +family+, in any case, of the faces of +listings+.
+    def self.of: (String family, Array[Listing] listings) -> FamilyRanks
+
+    # The rank for +family+ of each of +names+ that puts a face in it.
+    private def self.ranked: (String family, Array[ListedNames] names) -> Hash[ListedNames, [Integer, Integer]]
+
+    # The ranks +ranks+, by the names of the faces of the family.
+    def self.new: (Hash[ListedNames, [Integer, Integer]] ranks) -> instance
+
+    def initialize: (Hash[ListedNames, [Integer, Integer]] ranks) -> void
+
+    # The rank of each set of names that puts a face in the family, as
+    # ListedNames#rank gives it.
+    attr_reader ranks: Hash[ListedNames, [Integer, Integer]]
+
+    # Those of +listings+ whose faces are of the family.
+    def named: (Array[Listing] listings) -> Array[Listing]
+
+    # The rank of the face of +listing+, which is of the family.
+    def rank: (Listing listing) -> [Integer, Integer]
+  end
+end

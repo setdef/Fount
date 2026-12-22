@@ -4,8 +4,14 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class ListedNames < Data.define(:families, :linked_families, :basic_style)
-    def self.of(names) = new(names.families, names.linked_families, names.basic_style?)
+  class ListedNames
+    attr_reader :families, :linked_families, :basic_style
+
+    def initialize(names)
+      @families = names.families
+      @linked_families = names.linked_families
+      @basic_style = names.basic_style?
+    end
 
     def family?(name) = families.any? { it.casecmp?(name) }
 

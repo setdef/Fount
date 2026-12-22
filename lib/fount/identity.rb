@@ -4,13 +4,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class Identity
-    def initialize(tables)
-      @tables = tables
-      @names = nil
-    end
-
-    def names = @names ||= FaceNames.new(NameTable.new(tables["name"]))
+  class Identity < Data.define(:tables)
+    def names = tables.names
 
     def weight =
       # A weight class of 400 means regular, which a style name such as Bold
@@ -25,14 +20,12 @@ module Fount
       # macOS's Helvetica Neue Medium Italic is upright by all its tables.
       Slant.new(tables).italic? || style_words.italic
 
-    private attr_reader :tables
-
     private def tabled_weight = os2_table&.weight || header.weight
 
     private def style_words =
       # A face without a naming table still has the weight and the slant of
       # its other tables.
-      StyleWords.of(tables.found("name") ? names.styles : [])
+      tables.found("name") ? names.style_words : StyleWords.of([])
 
     private def os2_table = tables.found("OS/2")&.then { OS2Table.new(it) }
 

@@ -29,6 +29,9 @@ module Fount
     # ends before them. Opens the file for this one read.
     def read: (Integer offset, Integer length) -> Bytes
 
+    # How many bytes the file has.
+    def size: () -> Integer
+
     # Yields the file, open, and closes it after the block. Gives what the
     # block gives.
     def open: [T] () { (OpenSource source) -> T } -> T

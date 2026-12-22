@@ -5,11 +5,9 @@
 
 module Fount
   class FaceRequest < Data.define(:family, :traits)
-    def among(listings) = choice(named(listings)) || raise(KeyError, "no face of the family #{family}")
+    def among(listings) = choice(listings, FamilyRanks.of(family, listings)) || raise(KeyError, "no face of the family #{family}")
 
-    private def choice(named) = traits.closest(named).min_by { it.name_rank(family) }
-
-    private def named(listings) = listings.select { it.family?(family) }
+    private def choice(listings, ranks) = traits.closest(ranks.named(listings)).min_by { ranks.rank(it) }
   end
   private_constant :FaceRequest
 end

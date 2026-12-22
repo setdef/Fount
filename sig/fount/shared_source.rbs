@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A font file as its faces share it. A collection's faces can have a table
+  # in common, or a whole table directory, and each part of the file is read
+  # once and kept once, however many faces have it.
+  #
+  # Private to Fount: a caller can't name it.
+  class SharedSource
+    @source: Source | OpenSource
+
+    @left: Integer
+
+    @parts: Hash[Array[Integer], Bytes]
+
+    @names: Hash[Bytes, FaceNames]
+
+    # How many times the file's size the parts read of it may add up to.
+    ROOM: Integer
+
+    # What the faces of the font file +source+ share.
+    def initialize: (Source | OpenSource source) -> void
+
+    # Where the font file is.
+    def path: () -> String
+
+    # The +length+ bytes from byte +offset+, the same Bytes each time. Raises
+    # Malformed when the file ends before them, or when the parts read of the
+    # file, each counted once, are longer than ROOM times the file, as only
+    # parts that overlap can be.
+    def read: (Integer offset, Integer length) -> Bytes
+
+    # The names in the naming table +table+, which #read gave: the same
+    # FaceNames each time, so that faces that share the table share them.
+    def names: (Bytes table) -> FaceNames
+
+    private def spend: (Integer length) -> void
+  end
+end

@@ -5,11 +5,7 @@
 
 module Fount
   class Listing < Data.define(:path, :index, :names, :weight, :width, :italic)
-    def self.of(identity, path, index) = new(path, index, ListedNames.of(identity.names), identity.weight, identity.width, identity.italic?)
-
-    def family?(name) = names.family?(name)
-
-    def name_rank(family) = names.rank(family)
+    def self.of(identity, path, index) = new(path, index, identity.names.listed, identity.weight, identity.width, identity.italic?)
 
     def face = FontFile.new(path).faces.fetch(index)
   end

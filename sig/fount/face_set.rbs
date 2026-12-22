@@ -2,12 +2,17 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  # The faces a font file holds, one or a collection's.
+  # The faces a font file holds, one or a collection's, which share what
+  # their table directories have in common.
   #
   # Private to Fount: a caller can't name it.
   class FaceSet < Data
     # The faces of the font file +source+, or Malformed when it isn't a font.
-    def self.of: (_Readable source) -> FaceSet
+    def self.of: (Source | OpenSource source) -> FaceSet
+
+    # The tables of the face at each of +offsets+ of +source+, the same Tables
+    # for faces at the same offset.
+    private def self.tables: (SharedSource source, Array[Integer] offsets) -> Array[Tables]
 
     # The faces whose tables are +tables+.
     def self.new: (Array[Tables] tables) -> instance
@@ -25,5 +30,7 @@ module Fount
 
     # The family names of the faces, each once.
     def families: () -> Array[String]
+
+    private def names: () -> Array[FaceNames]
   end
 end

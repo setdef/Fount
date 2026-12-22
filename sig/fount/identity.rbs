@@ -6,15 +6,16 @@ module Fount
   # width, and whether it is italic, as its tables and its style names say.
   #
   # Private to Fount: a caller can't name it.
-  class Identity
-    @tables: Tables
-
-    @names: FaceNames?
-
+  class Identity < Data
     # The identity of the face whose tables are +tables+.
+    def self.new: (Tables tables) -> instance
+
     def initialize: (Tables tables) -> void
 
-    # What the face's naming table calls it, read once.
+    # The face's tables.
+    attr_reader tables: Tables
+
+    # What the face's naming table calls it.
     def names: () -> FaceNames
 
     # The face's weight class, as its OS/2 table gives it, or as its font
@@ -28,9 +29,6 @@ module Fount
 
     # Whether Slant or StyleWords finds the face italic.
     def italic?: () -> bool
-
-    # The face's tables.
-    private attr_reader tables: Tables
 
     private def tabled_weight: () -> Integer
 

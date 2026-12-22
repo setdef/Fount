@@ -23,8 +23,6 @@ module Fount
     # know.
     def among: (Array[Listing] listings) -> Listing
 
-    private def choice: (Array[Listing] named) -> Listing?
-
-    private def named: (Array[Listing] listings) -> Array[Listing]
+    private def choice: (Array[Listing] listings, FamilyRanks ranks) -> Listing?
   end
 end

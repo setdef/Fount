@@ -25,9 +25,13 @@ module Fount
 
     def style = styles.first.to_s
 
-    def styles = named(STYLE)
+    def style_words = @style_words ||= StyleWords.of(styles)
 
-    def families = named(FAMILY).uniq
+    def listed = @listed ||= ListedNames.new(self)
+
+    def styles = @styles ||= named(STYLE)
+
+    def families = @families ||= named(FAMILY).uniq
 
     def family?(name) = families.any? { it.casecmp?(name) }
 

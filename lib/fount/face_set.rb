@@ -5,13 +5,19 @@
 
 module Fount
   class FaceSet < Data.define(:tables)
-    def self.of(source) = new(Collection.of(source).offsets.map { Tables.read(source, it) })
+    def self.of(source) = SharedSource.new(source).then { new(tables(it, Collection.of(it).offsets)) }
+
+    def self.tables(source, offsets) = offsets.uniq.to_h { [it, Tables.read(source, it)] }.then { |read| offsets.map { read.fetch(it) } }
+
+    private_class_method :tables
 
     def faces = tables.map(&:face)
 
     def identities = tables.map { Identity.new(it) }
 
-    def families = identities.flat_map { it.names.families }.uniq
+    def families = names.flat_map(&:families).uniq
+
+    private def names = tables.map(&:names).uniq
   end
   private_constant :FaceSet
 end

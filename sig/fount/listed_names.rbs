@@ -7,16 +7,9 @@ module Fount
   # well.
   #
   # Private to Fount: a caller can't name it.
-  class ListedNames < Data
+  class ListedNames
     # What a Listing keeps of +names+.
-    def self.of: (FaceNames names) -> ListedNames
-
-    # The names of a face in the families +families+, in the families of
-    # four styles +linked_families+, and of a basic style when
-    # +basic_style+.
-    def self.new: (Array[String] families, Array[String] linked_families, bool basic_style) -> instance
-
-    def initialize: (Array[String] families, Array[String] linked_families, bool basic_style) -> void
+    def initialize: (FaceNames names) -> void
 
     # The names of the face's family.
     attr_reader families: Array[String]

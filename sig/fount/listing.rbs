@@ -36,13 +36,6 @@ module Fount
     # Whether the face is italic or oblique.
     attr_reader italic: bool
 
-    # Whether +name+, in any case, is one of the face's families.
-    def family?: (String name) -> bool
-
-    # Where the face's names put it among faces that match a request for
-    # +family+ equally well, as ListedNames#rank says.
-    def name_rank: (String family) -> [Integer, Integer]
-
     # The face, read from its font file again.
     def face: () -> Face
   end

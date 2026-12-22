@@ -8,6 +8,14 @@ module Fount
   class FaceNames
     @table: NameTable
 
+    @families: Array[String]?
+
+    @styles: Array[String]?
+
+    @style_words: StyleWords?
+
+    @listed: ListedNames?
+
     @strings: Hash[Array[Integer], Hash[Integer, Array[String]]]
 
     # The name IDs of a face's typographic family and family, in the
@@ -33,6 +41,12 @@ module Fount
     # The face's style, such as "Bold Italic": its typographic subfamily,
     # or else its subfamily, chosen as #family is.
     def style: () -> String
+
+    # The weight and the slant that the words of #styles give.
+    def style_words: () -> StyleWords
+
+    # What a Listing keeps of the names.
+    def listed: () -> ListedNames
 
     # Each of the face's typographic subfamily names, and then each of its
     # subfamily names, in the order #family takes names in.

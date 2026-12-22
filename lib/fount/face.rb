@@ -15,11 +15,13 @@ module Fount
 
     def metrics = tables.metrics
 
-    def family = names.family
+    # The faces of a collection can share their names, so a caller gets
+    # copies, which it may change.
+    def family = names.family.dup
 
-    def style = names.style
+    def style = names.style.dup
 
-    def families = names.families
+    def families = names.families.map(&:dup)
 
     def family?(name) = names.family?(name)
 
