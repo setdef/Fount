@@ -7,9 +7,9 @@ module Fount
   class TableRecord < Data.define(:bytes)
     SIZE = 16
 
-    def self.all(bytes, count) = Array.new(count) { new(bytes.from(SIZE * it)) }.to_h { [it.tag, it] }
+    def self.at(directory, index) = new(directory.from(SIZE * index))
 
-    def tag = bytes.tag(0)
+    def self.tags(directory) = Array.new(directory.size / SIZE) { directory.tag(SIZE * it) }
 
     def read(source) = source.read(bytes.uint32_at(8), bytes.uint32_at(12))
   end

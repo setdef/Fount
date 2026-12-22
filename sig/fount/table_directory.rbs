@@ -22,16 +22,18 @@ module Fount
     # +source+.
     def self.of: (_Readable source, Integer offset, Integer count) -> TableDirectory
 
-    # The directory of the tables that +records+ find.
-    def self.new: (Hash[String, TableRecord] records) -> instance
+    # The directory whose records are +bytes+.
+    def self.new: (Bytes bytes) -> instance
 
-    def initialize: (Hash[String, TableRecord] records) -> void
+    def initialize: (Bytes bytes) -> void
 
-    # Each table's record, by tag.
-    attr_reader records: Hash[String, TableRecord]
+    # The tables' records, one after another.
+    attr_reader bytes: Bytes
 
     # The bytes of the table tagged +tag+ in +source+, or nil when the
     # face has no such table.
     def read: (_Readable source, String tag) -> Bytes?
+
+    private def place: (String tag) -> Integer?
   end
 end

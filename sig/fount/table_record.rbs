@@ -10,8 +10,11 @@ module Fount
     # How long a table record is.
     SIZE: Integer
 
-    # The +count+ records that +bytes+ holds, by tag.
-    def self.all: (Bytes bytes, Integer count) -> Hash[String, TableRecord]
+    # The record at +index+ of the records +directory+.
+    def self.at: (Bytes directory, Integer index) -> TableRecord
+
+    # The tag, such as "head", of each of the records +directory+.
+    def self.tags: (Bytes directory) -> Array[String]
 
     # The record whose bytes are +bytes+.
     def self.new: (Bytes bytes) -> instance
@@ -20,9 +23,6 @@ module Fount
 
     # The record's bytes.
     attr_reader bytes: Bytes
-
-    # The table's tag, such as "head".
-    def tag: () -> String
 
     # The table's bytes in +source+.
     def read: (_Readable source) -> Bytes
