@@ -2,13 +2,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  # What a table that is one of many, such as a feature's or a lookup's,
-  # says of itself, so that tables many records share can be read once.
+  # A list in a table that several records can share, such as a lookup's list
+  # of subtables, with what tells one list from another.
   interface _Listed
-    # Where the table starts.
+    # Where the table that the list is in starts.
     def start: () -> Integer
 
-    # How many bytes its list takes up.
+    # How many bytes the list takes up, its count included.
     def size: () -> Integer
   end
 
