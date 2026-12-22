@@ -15,9 +15,11 @@ module Fount
 
     def kerning? = format.zero? && (coverage & FLAGS).zero?
 
-    def pairs = KernPairs.new(bytes.from(8))
+    def pairs = KernPairs.new(bytes.from(header))
 
-    def following = with(bytes: bytes.from(bytes.uint32_at(0)))
+    def header = 8
+
+    def length = bytes.uint32_at(0)
 
     private def format = bytes.uint16_at(4) & 0xFF
 

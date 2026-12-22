@@ -22,7 +22,7 @@ class KerningTable < Data.define(:codes, :subtables, :layout)
 
   private def open_type_subtable(coverage, pairs, format = 0, length = nil) = body(pairs, format).then { [0, length || (6 + it.bytesize), format, coverage].pack("nnCC") + it }
 
-  private def apple_subtable(coverage, pairs, format = 0) = body(pairs, format).then { [8 + it.bytesize, coverage, format, 0].pack("NCCn") + it }
+  private def apple_subtable(coverage, pairs, format = 0, length = nil) = body(pairs, format).then { [length || (8 + it.bytesize), coverage, format, 0].pack("NCCn") + it }
 
   private def body(pairs, format) = pairs_body(pairs) + ("\0" * 4 * format.clamp(0, 1))
 

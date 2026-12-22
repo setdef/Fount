@@ -2,21 +2,40 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  # A subtable that another may follow.
-  interface _Following
-    # The subtable after it.
-    def following: () -> _Following
+  # A kerning subtable, of either layout.
+  interface _KernSubtable
+    # The subtable's bytes, and the table's after it.
+    def bytes: () -> Bytes
 
-    # The subtable and those after it, +count+ in all.
-    def and_following: (Integer count) -> Array[untyped]
+    # The subtable that has +bytes+ instead.
+    def with: (bytes: Bytes) -> untyped
+
+    # How long the subtable's header is, in bytes.
+    def header: () -> Integer
+
+    # How long the subtable is, in bytes, header included.
+    def length: () -> Integer
   end
 
   # How a kerning table's subtables follow one another: each starts where
   # the one before it ends.
   #
   # Private to Fount: a caller can't name it.
-  module KernSubtables : _Following
-    # The subtable and those after it, +count+ in all.
+  module KernSubtables : _KernSubtable
+    # The subtable and those after it, +count+ in all. Raises Malformed as
+    # #rest does.
     def and_following: (Integer count) -> Array[untyped]
+
+    # The table's bytes after the subtable, or Malformed when the subtable is
+    # shorter than its header.
+    def rest: () -> Bytes
+
+    private def starts: (Integer count) -> Array[Bytes]
+
+    private def possible: (Integer count) -> Integer
+
+    private def after: (Bytes bytes) -> Bytes
+
+    private def whole_length: () -> Integer
   end
 end

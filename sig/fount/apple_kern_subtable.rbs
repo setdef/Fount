@@ -30,8 +30,11 @@ module Fount
     # The pairs the subtable kerns.
     def pairs: () -> KernPairs
 
-    # The subtable after it.
-    def following: () -> AppleKernSubtable
+    # How long the subtable's header is, in bytes.
+    def header: () -> Integer
+
+    # How long the subtable is, in bytes, header included.
+    def length: () -> Integer
 
     private def format: () -> Integer
 

@@ -17,17 +17,17 @@ module Fount
 
     def kerning? = format.zero? && (coverage & FLAGS) == HORIZONTAL
 
-    def pairs = KernPairs.new(bytes.from(6))
+    def pairs = KernPairs.new(bytes.from(header))
 
-    def following = with(bytes: bytes.from(size))
+    def header = 6
 
-    private def size =
+    def length =
       # A format 0 subtable of more than 10,921 pairs is longer than its
       # 16-bit length can say, as Avenir Next's are, so its length comes
       # from its count of pairs.
       format.zero? ? counted : stated
 
-    private def counted = 6 + pairs.size
+    private def counted = header + pairs.size
 
     private def stated = bytes.uint16_at(2)
 

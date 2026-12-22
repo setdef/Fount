@@ -51,9 +51,27 @@ class KerningTest < Minitest::Test
 
   def test_an_apple_subtable_of_variations_is_passed_over = assert_in_delta 118.0, face(LETTERS.with(kern: [[0x20, { "AV" => -30 }]], kern_layout: :apple)).at(100).width("AV")
 
+  # A subtable of 0 bytes would be followed by itself without end.
+  { "a subtable" => [:open_type, 0x01, 2, [0, 5]], "an apple subtable" => [:apple, 0x00, 0, [0, 7]] }.each do |name, (kern_layout, coverage, format, lengths)|
+    lengths.each do |length|
+      define_method(:"test_#{name.tr(' ', '_')}_of_#{length}_bytes_before_another_is_malformed") { assert_raises(Fount::Malformed) { face(LETTERS.with(kern: [[coverage, {}, format, length], { "AV" => -30 }], kern_layout:)).at(100).width("AV") } }
+
+      define_method(:"test_#{name.tr(' ', '_')}_that_says_it_is_#{length}_bytes_long_may_be_the_last") { assert_in_delta 115.0, face(LETTERS.with(kern: [{ "AV" => -30 }, [coverage, {}, format, length]], kern_layout:)).at(100).width("AV") }
+    end
+  end
+
+  # Of the OpenType layout's subtables, a table can have 65,535.
+  %i[open_type apple].each do |kern_layout|
+    define_method(:"test_a_table_in_#{kern_layout}_layout_may_have_thousands_of_subtables") { assert_in_delta 115.0, face(LETTERS.with(kern: [*[{}] * 20_000, { "AV" => -30 }], kern_layout:)).at(100).width("AV") }
+  end
+
+  def test_a_table_that_ends_before_its_last_subtable_is_malformed = assert_raises(Fount::Malformed) { face_with(LETTERS.tables.merge("kern" => [0x00010000, 0xFFFFFFFF, 16, 0, 0, 0, 0, 0].pack("NNNCCnnn"))).at(100).width("AV") }
+
   # Core Text moves the pen by each glyph's scaled advance and then by its
   # scaled kerning, so that Avenir Next Regular's "To", whose T and o are
   # 570 and 611 wide and kern by -96, measures 18.987500000000004 at 17.5,
   # not the 18.9875 that scaling the sum of the three gives.
   def test_a_kerned_string_measures_as_core_text_adds_it = assert_equal 18.987500000000004, face(Foundry.new(glyphs: { "T" => 570, "o" => 611 }, kern: [{ "To" => -96 }])).at(17.5).width("To")
+
+  private def face_with(tables) = Fount::FontFile.new(cast(Foundry.sfnt(tables, at: 0))).faces.first
 end
