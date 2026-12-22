@@ -7,14 +7,6 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class Listing < Data
-    # A listing of each face of the font file at +path+, or none for a file
-    # that can't be read as a font.
-    def self.all: (String path) -> Array[Listing]
-
-    # A listing of each of +identities+, those of the faces of the font file
-    # at +path+, in order.
-    private def self.listed: (Array[Identity] identities, String path) -> Array[Listing]
-
     # The listing of the face that +identity+ identifies, at +index+ of the
     # font file at +path+.
     def self.of: (Identity identity, String path, Integer index) -> Listing

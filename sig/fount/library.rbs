@@ -7,14 +7,18 @@ module Fount
   class Library
     @directories: Array[String]
 
-    @listings: Array[Listing]?
+    @files: Array[ListedFile]?
 
     @faces: Hash[Listing, Face]
 
     # The faces in +directories+, by default the standard font
-    # directories of the system Ruby runs on. The first time a face is
-    # asked for, the library reads the names of every face in them, and
-    # it keeps what it read, and each face it gives.
+    # directories of the system Ruby runs on.
+    #
+    # The first time a face is asked for, the library reads the family names
+    # of every face in the directories, so that call takes longer the more
+    # font files they have. It reads the widths, weights, and styles of a
+    # family's faces the first time that family is asked for. It keeps what
+    # it reads, and each face it gives.
     def initialize: (?Array[String] directories) -> void
 
     # The directories, in the order the library looks in them.
@@ -61,8 +65,8 @@ module Fount
 
     private def kept: (Listing listing) -> Face
 
-    private def listings: () -> Array[Listing]
+    private def listings: (String family) -> Array[Listing]
 
-    private def fonts: () -> Array[String]
+    private def files: () -> Array[ListedFile]
   end
 end

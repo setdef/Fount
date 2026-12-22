@@ -5,7 +5,11 @@ module Fount
   # What a face's naming table calls the face: its family and its style.
   #
   # Private to Fount: a caller can't name it.
-  class FaceNames < Data
+  class FaceNames
+    @table: NameTable
+
+    @strings: Hash[Array[Integer], Hash[Integer, Array[String]]]
+
     # The name IDs of a face's typographic family and family, in the
     # order in which the gem reads them.
     FAMILY: Array[Integer]
@@ -17,16 +21,10 @@ module Fount
     # The name ID 2 strings of the four basic styles, in lowercase.
     BASIC_STYLES: Array[String]
 
-    # The names in the naming table +table+, which is read once.
-    def self.of: (NameTable table) -> FaceNames
-
-    # The names +strings+, by name ID, as NameTable#strings gives them.
-    def self.new: (Hash[Integer, Array[String]] strings) -> instance
-
-    def initialize: (Hash[Integer, Array[String]] strings) -> void
-
-    # The face's family and style names, by name ID.
-    attr_reader strings: Hash[Integer, Array[String]]
+    # The names in the naming table +table+. The table's family names are read
+    # when one is first asked for, and so are its style names, apart, because
+    # a Library needs only the family names of most faces.
+    def initialize: (NameTable table) -> void
 
     # The face's family: its typographic family, or else its family, in
     # the order of NameLocale#rank.
@@ -55,6 +53,8 @@ module Fount
     # BASIC_STYLES, in any case.
     def basic_style?: () -> bool
 
-    private def named: (*Integer ids) -> Array[String]
+    private def named: (Array[Integer] ids) -> Array[String]
+
+    private def strings: (Array[Integer] ids) -> Hash[Integer, Array[String]]
   end
 end

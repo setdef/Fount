@@ -17,10 +17,10 @@ module Fount
     # Where the directory is.
     attr_reader path: String
 
-    # The path of each TrueType and OpenType font file and collection in
-    # it or in a directory inside it, by its extension in any case, in
-    # order. None for a directory that doesn't exist.
-    def fonts: () -> Array[String]
+    # Each TrueType and OpenType font file and collection in it or in a
+    # directory inside it, by its extension in any case, in order. None for a
+    # directory that doesn't exist.
+    def files: () -> Array[ListedFile]
 
     private def names: () -> Array[String]
   end

@@ -33,6 +33,18 @@ class LibraryTest < Minitest::Test
     assert_same library.face("Proof Sans", weight: 700), library.face("proof sans", weight: 650)
   end
 
+  # A library reads only the family names of other families' faces, so that
+  # its first call doesn't read every face's weight.
+  def test_the_weights_of_a_family_are_read_when_it_is_first_asked_for
+    family("Proof Sans", 400)
+    family("Proof Serif", 400, 700)
+    library = library()
+    library.face("Proof Sans")
+    cast(face_of("Proof Serif", 900).cast, name: "fonts/Proof Serif 400.ttf")
+
+    assert_equal 700, library.face("Proof Serif", weight: 400).weight
+  end
+
   def test_a_family_is_found_in_any_case
     family("Proof Sans", 400)
 
@@ -84,6 +96,14 @@ class LibraryTest < Minitest::Test
     cast("<!doctype html>", name: "fonts/notes.otf")
 
     assert_equal 400, library.face("Proof Sans").weight
+  end
+
+  # A file whose faces have names, but no weight that can be read.
+  def test_a_face_whose_weight_cant_be_read_is_passed_over
+    family("Proof Sans", 700)
+    cast(Foundry.sfnt(face_of("Proof Sans", 400).tables.merge("OS/2" => "\0"), at: 0), name: "fonts/cut short.ttf")
+
+    assert_equal 700, library.face("Proof Sans").weight
   end
 
   def test_a_folder_named_as_a_font_file_is_passed_over

@@ -8,7 +8,7 @@ module Fount
     # The extensions of TrueType and OpenType font files and collections.
     EXTENSIONS = %w[.ttf .otf .ttc .otc].freeze
 
-    def fonts = names.map { File.join(path, it) }
+    def files = names.map { ListedFile.new(File.join(path, it)) }
 
     private def names =
       # Dir.glob ignores File::FNM_CASEFOLD on Linux, so the extensions are

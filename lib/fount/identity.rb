@@ -10,7 +10,7 @@ module Fount
       @names = nil
     end
 
-    def names = @names ||= FaceNames.of(NameTable.new(tables["name"]))
+    def names = @names ||= FaceNames.new(NameTable.new(tables["name"]))
 
     def weight =
       # A weight class of 400 means regular, which a style name such as Bold

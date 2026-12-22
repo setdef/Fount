@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fount::Face#width` gives a face's width as one of the keywords that `Fount::Library#face` takes, such as `:condensed`, so you can tell whether you got the width you asked for.
 - `Fount::Face#outline` and `Fount::Font#outline` read CFF2 outlines too, the version of CFF that a variable font can have. Their curves are cubic. A variable font's outlines are those of its default instance.
 
+### Changed
+
+- The first call to `Fount::Library#face` takes about a quarter as long as in 0.3.0 in macOS's system fonts, and about a third as long among thousands of font files. The library reads the weights, widths, and styles of only the families you ask for, the first time you ask for each.
+
 ### Fixed
 
 - `Fount::Font` and `Fount::Metrics` give the cap height and x-height of a face in CFF2 outlines in the same way, where they gave 0.

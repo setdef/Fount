@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A file that a Library looks for faces in. It is read in two steps, each
+  # once: the family names of its faces, and then, for a family asked for,
+  # what else its Listings keep.
+  #
+  # Private to Fount: a caller can't name it.
+  class ListedFile
+    @path: String
+
+    @families: Array[String]?
+
+    @listings: Array[Listing]?
+
+    # The file at +path+, which may turn out not to be a font.
+    def initialize: (String path) -> void
+
+    # Whether +name+, in any case, is a family of any of the file's faces.
+    # False for a file that can't be read as a font.
+    def family?: (String name) -> bool
+
+    # A listing of each face of the file, or none for a file that can't be
+    # read as a font.
+    def listings: () -> Array[Listing]
+
+    private def families: () -> Array[String]
+
+    private def listed: (Array[Identity] identities) -> Array[Listing]
+
+    private def identified: [T] () { (Array[Identity] identities) -> Array[T] } -> Array[T]
+  end
+end
