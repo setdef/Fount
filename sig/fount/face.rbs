@@ -37,7 +37,11 @@ module Fount
     # an e followed by a combining accent; Unsupported for a face without
     # any of those outlines, such as one of bitmaps alone; and Malformed for
     # an outline that can't be followed, such as that of a glyph composed of
-    # itself. The glyph is read from the font's data again at each call.
+    # itself. A CFF or CFF2 outline can't be followed either when the glyph's
+    # charstring or a subroutine it calls is longer than 65,535 bytes, or
+    # when the glyph runs more than 655,350 bytes of them in all, counting a
+    # subroutine each time it's called. The glyph is read from the font's data
+    # again at each call.
     def outline: (String character) -> Outline
 
     # The face's family, such as "Avenir Next": its typographic family,

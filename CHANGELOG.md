@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- `Fount::Malformed` is raised for a CFF or CFF2 glyph whose charstring or a subroutine is longer than 65,535 bytes, or that runs more than 655,350 bytes in all, counting a subroutine each time it's called. The limit on a glyph no longer grows with the size of its font file, by which a large crafted file could make one outline take far more time and memory than any real glyph does.
 - Names in a font file that share one long string, or whose strings overlap, no longer make Fount copy the string for each name, so a crafted file of 77 KB can't use up 100 MB of your program's memory when `Fount::Library` looks for a face or you ask a `Fount::Face` for its names. A file whose family names, or style names, add up to more than its whole naming table is malformed: the library passes it over, and the face raises `Fount::Malformed`.
 
 ## [0.3.0] - 2026-12-22

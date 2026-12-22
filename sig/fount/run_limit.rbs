@@ -3,7 +3,8 @@
 
 module Fount
   # What bounds the code that one glyph runs, whatever its font file holds:
-  # how deep its subroutines nest, and how many bytes run in all.
+  # how deep its subroutines nest, how many bytes long its charstring and
+  # each subroutine are, and how many bytes run in all.
   #
   # Private to Fount: a caller can't name it.
   class RunLimit
@@ -14,16 +15,19 @@ module Fount
     # How deep subroutines may nest.
     DEPTH: Integer
 
-    # How many bytes long a charstring may be.
+    # How many bytes long a charstring or a subroutine may be.
     LENGTH: Integer
 
-    # The limit for one glyph of a font whose table is +size+ bytes long.
-    def initialize: (Integer size) -> void
+    # How many bytes one glyph may run in all.
+    TOTAL: Integer
 
-    # Yields +code+ to run it, or raises Malformed when it would pass the
+    # The limit for one glyph.
+    def initialize: () -> void
+
+    # Yields +code+ to run it, or raises Malformed when it would pass a
     # limit.
     def run: (String code) { (String code) -> void } -> void
 
-    private def spend: (Integer count) -> void
+    private def spend: (String code) -> void
   end
 end

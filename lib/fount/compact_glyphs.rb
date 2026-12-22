@@ -15,13 +15,11 @@ module Fount
 
     private def shared(glyph) = FontDictionaries.new(font, top_dictionary).private_dictionary(glyph)
 
-    private def program(shared) = GlyphDrawing.new.then { GlyphProgram.new(subroutines(shared), limit, it, performers(it, shared)) }
+    private def program(shared) = GlyphDrawing.new.then { GlyphProgram.new(subroutines(shared), RunLimit.new, it, performers(it, shared)) }
 
     private def performers(drawing, shared) = Performers.of(drawing, operators.on(drawing.stack, shared))
 
     private def charstrings = font.index(top_dictionary.offset(CHARSTRINGS))
-
-    private def limit = RunLimit.new(font.bytes.size)
 
     private def subroutines(shared) = { local: shared.subroutines, global: font.subroutines }.transform_values { Subroutines.new(it) }
   end

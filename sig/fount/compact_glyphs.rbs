@@ -56,8 +56,6 @@ module Fount
 
     private def charstrings: () -> ObjectIndex
 
-    private def limit: () -> RunLimit
-
     private def shared: (Integer glyph) -> PrivateDictionary
 
     private def program: (PrivateDictionary shared) -> GlyphProgram

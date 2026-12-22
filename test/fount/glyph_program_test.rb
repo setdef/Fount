@@ -44,16 +44,23 @@ class GlyphProgramTest < Minitest::Test
 
   def test_subroutines_nested_11_deep_are_malformed = assert_malformed [-107, :callsubr], local: nest(11)
 
+  def test_a_charstring_of_65535_bytes_runs = assert_equal [[[0, 0], [10, 400]]], points(long(65_535))
+
+  def test_a_charstring_of_65536_bytes_is_malformed = assert_malformed long(65_536)
+
+  def test_a_subroutine_of_65535_bytes_runs = assert_equal [[[0, 0], [10, 400]]], points([-107, :callsubr], local: [long(65_535)])
+
+  def test_a_subroutine_of_65536_bytes_is_malformed = assert_malformed [-107, :callsubr], local: [long(65_536)]
+
+  # Ten calls of a subroutine of 65,533 bytes, in a charstring of 20, run
+  # 655,350 bytes.
+  def test_a_program_of_655350_bytes_in_all_runs = assert_equal 11, points([-107, :callsubr] * 10, local: [long(65_533)]).first.size
+
+  def test_a_program_of_655351_bytes_in_all_is_malformed = assert_malformed [*[-107, :callsubr] * 10, :endchar], local: [long(65_533)]
+
   # Ten subroutines, each of which calls the next 200 times, stand for more
   # code than a computer could run in years.
-  def test_a_program_that_runs_out_of_proportion_is_malformed = assert_malformed [-107, :callsubr], local: (1..9).map { [it - 107, :callsubr] * 200 } << LINE
-
-  def test_a_larger_font_may_have_longer_programs
-    code = [1, 1, :rlineto] * 30_000
-
-    assert_malformed code
-    assert_equal 30_001, points(code, size: 30_000).first.size
-  end
+  def test_subroutines_that_call_each_other_many_times_are_malformed = assert_malformed [-107, :callsubr], local: (1..9).map { [*padding(30_000), *[it - 107, :callsubr] * 200] } << LINE
 
   {
     "a subroutine that calls itself" => [-107, :callsubr],
@@ -119,8 +126,19 @@ class GlyphProgramTest < Minitest::Test
 
   private def nest(depth) = (1...depth).map { [it - 107, :callsubr] } << LINE
 
+  # A program of +length+ bytes that draws one line.
+  private def long(length) = [*padding(length - Charstring.new(LINE).cast.bytesize), *LINE]
+
+  # +length+ bytes that draw nothing and run in few steps: stem hints, mostly
+  # of numbers that take up 5 bytes each.
+  private def padding(length)
+    hints, rest = length.divmod(2561)
+
+    [*[*[0.5] * 512, :hstem] * hints, "\x01" * rest]
+  end
+
   # The points of each contour that +program+ draws, in design units.
-  private def points(program, local: [], global: [], size: 0) = program({ local: subroutines(local), global: subroutines(global) }, Fount.const_get(:RunLimit).new(size)).contours(Charstring.new(program).cast).map { |contour| contour.flatten.map { [it.across.fdiv(65_536), it.up.fdiv(65_536)] } }
+  private def points(program, local: [], global: []) = program({ local: subroutines(local), global: subroutines(global) }, Fount.const_get(:RunLimit).new).contours(Charstring.new(program).cast).map { |contour| contour.flatten.map { [it.across.fdiv(65_536), it.up.fdiv(65_536)] } }
 
   # A program with the operators of a CFF font.
   private def program(subroutines, limit) = Fount.const_get(:GlyphDrawing).new.then { Fount.const_get(:GlyphProgram).new(subroutines, limit, it, Fount.const_get(:Performers).of(it, Fount.const_get(:Calculators).on(it.stack, nil))) }
