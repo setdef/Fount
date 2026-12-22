@@ -5,9 +5,10 @@
 
 module Fount
   class GenericFamilies < Data.define(:families)
-    # The families for macOS and Windows are those Chrome and Firefox use by
-    # default. The ui families of macOS are its system font and that font's
-    # serif, monospaced, and rounded designs, which WebKit uses for them.
+    # On macOS and Windows, the families from serif to math are those Chrome
+    # or Firefox uses by default. The ui families of macOS are its system font
+    # and that font's serif, monospaced, and rounded designs, which WebKit
+    # uses for them.
     MACOS = {
       serif: ["Times"],
       sans_serif: ["Helvetica"],
@@ -41,9 +42,11 @@ module Fount
     # matching patterns over many files: a reader of part of that language
     # would often choose otherwise than fontconfig, in ways nobody could
     # predict. These are common families that its stock configuration
-    # prefers, in its order, the Liberation families that stand in for Times
-    # New Roman, Arial, and Courier New, and the interface fonts of GNOME and
-    # Ubuntu.
+    # prefers, those for serif, sans-serif, and monospace in its order, with
+    # the Liberation families that stand in for Times New Roman, Arial, and
+    # Courier New, Z003, which stands in for ITC Zapf Chancery, and the
+    # interface fonts of GNOME and Ubuntu. The math families are instead some
+    # of those Firefox tries, in its order.
     OTHERS = {
       serif: ["Noto Serif", "DejaVu Serif", "Times New Roman", "Liberation Serif", "Nimbus Roman"],
       sans_serif: SANS_SERIF,
