@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `Fount::Font` and `Fount::Metrics` give the cap height and x-height of a face in CFF2 outlines in the same way, where they gave 0.
+- `Fount::Font` and `Fount::Metrics` give the cap height and x-height of a face in CFF2 outlines whose `OS/2` table lacks them, from the tops of its H and x, where they gave 0. They raise `Fount::Malformed` when they can't follow those outlines.
 
 ### Removed
 
