@@ -24,7 +24,7 @@ module Fount
     attr_reader tables: Tables
 
     # The face's family: its typographic family, or else its family, in
-    # Unicode before Mac Roman and in English before other languages.
+    # the order of NameLocale#rank.
     def family: () -> String
 
     # The face's style, such as "Bold Italic": its typographic subfamily,

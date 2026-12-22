@@ -14,7 +14,7 @@ module Fount
     def rank(ids) =
       # Strings of the first ID come before those of the others, and a
       # string of an ID not among them after them all.
-      [ids.index(id) || ids.size, *locale.rank]
+      [ids.index(id) || ids.size, locale.rank]
 
     def string(storage) = locale.decode(raw(storage))
 

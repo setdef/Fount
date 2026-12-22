@@ -16,9 +16,11 @@ module Fount
     attr_reader bytes: Bytes
 
     # Each string of the name +ids+ in an encoding the gem reads, those of
-    # the first ID first, and of each, those in Unicode before those in
-    # Mac Roman and in English before other languages.
+    # the first ID first, and of each, in the order of NameLocale#rank.
+    # Strings that rank alike come in the order of the table's records.
     def strings: (*Integer ids) -> Array[String]
+
+    private def ranked: (Array[Integer] ids) -> Array[NameRecord]
 
     private def named: (Array[Integer] ids) -> Array[NameRecord]
 

@@ -27,7 +27,7 @@ module Fount
 
     # Where the record comes among those of +ids+: by where its ID comes
     # in +ids+, and then by its locale's NameLocale#rank.
-    def rank: (Array[Integer] ids) -> Array[Integer]
+    def rank: (Array[Integer] ids) -> [Integer, Integer]
 
     # The record's string, from the table's +storage+, in UTF-8.
     def string: (Bytes storage) -> String

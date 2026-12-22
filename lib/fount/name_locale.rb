@@ -13,20 +13,24 @@ module Fount
     # Windows' American English, and the Macintosh's English.
     ENGLISH = [[3, 0x409], [1, 0]].freeze
 
+    # Where each platform's strings come, in English and in another
+    # language. A string of Unicode's platform, 0, doesn't say what language
+    # it is in, so it comes after Windows' English and before any other
+    # platform or language.
+    RANKS = { [3, true] => 0, [0, false] => 1, [3, false] => 2, [1, true] => 3, [1, false] => 4 }.freeze
+
     UNREAD = Hash.new.freeze
 
-    MACINTOSH = 1
+    def readable? =
+      # Looked up with [], because Unicode's platform answers for every
+      # encoding by its hash's default.
+      !!CHARSETS.fetch(platform, UNREAD)[encoding]
 
-    def readable? = CHARSETS.fetch(platform, UNREAD).key?(encoding)
-
-    def rank =
-      # Strings in Unicode come before those in Mac Roman, and English ones
-      # before others.
-      [(platform == MACINTOSH) ? 1 : 0, english? ? 0 : 1]
+    def rank = RANKS.fetch([platform, english?])
 
     def decode(raw) = raw.force_encoding(charset).encode(Encoding::UTF_8, invalid: :replace, undef: :replace)
 
-    private def charset = CHARSETS.fetch(platform).fetch(encoding)
+    private def charset = CHARSETS.fetch(platform)[encoding]
 
     private def english? = ENGLISH.include?([platform, language])
 

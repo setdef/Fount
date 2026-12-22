@@ -23,12 +23,17 @@ module Fount
     def metrics: () -> Metrics
 
     # The face's family, such as "Avenir Next": its typographic family,
-    # or else its family, in Unicode before Mac Roman and in English
-    # before other languages. Empty for a face whose naming table has no family.
+    # or else its family. Of several names of either, the one for Windows
+    # in American English comes first, then one for the Unicode platform,
+    # then one for Windows in another language, then one for the Macintosh
+    # in English, and then one for the Macintosh in another language. Of
+    # names alike in that, the one the font file lists first comes first.
+    # Empty for a face whose naming table has no family.
     def family: () -> String
 
     # The face's style, such as "Demi Bold Italic": its typographic
-    # subfamily, or else its subfamily, chosen as #family is.
+    # subfamily, or else its subfamily. Of several names of either, the one
+    # that comes first in the order #family takes names in.
     def style: () -> String
 
     # Each name of the face's family: its typographic family names and
