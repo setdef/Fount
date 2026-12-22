@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The order in which CSS Fonts 4's font matching tries a family's widths
+  # for #width.
+  #
+  # Private to Fount: a caller can't name it.
+  class WidthOrder < Data
+    include Narrowing
+
+    # The width class each width asks for.
+    WIDTHS: Hash[Symbol, Integer]
+
+    # The order for +width+, one of WIDTHS. Raises KeyError for any other.
+    def self.of: (Symbol width) -> WidthOrder
+
+    # The order for the width class +width+.
+    def self.new: (Integer width) -> instance
+
+    def initialize: (Integer width) -> void
+
+    # The width class asked for.
+    attr_reader width: Integer
+
+    # Where +listing+'s width class comes in the order: a lower rank comes
+    # first.
+    private def rank: (Listing listing) -> [Integer, Integer]
+
+    # Whether the width class +candidate+ is among those tried last.
+    private def beyond?: (Integer candidate) -> bool
+  end
+end

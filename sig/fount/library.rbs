@@ -3,7 +3,7 @@
 
 module Fount
   # The faces of the font files in some directories, found by family,
-  # weight, and style.
+  # width, weight, and style.
   class Library
     @directories: Array[String]
 
@@ -20,13 +20,23 @@ module Fount
     # The directories, in the order the library looks in them.
     attr_reader directories: Array[String]
 
-    # The face of +family+, in any case, of +weight+, and in +style+,
-    # :normal, :italic, or :oblique, chosen as CSS Fonts 4's font matching
-    # chooses one for a request of normal width. It narrows the family's
-    # faces in turn:
+    # The face of +family+, in any case, of +width+, of +weight+, and in
+    # +style+, :normal, :italic, or :oblique, chosen as CSS Fonts 4's font
+    # matching chooses one.
     #
-    # 1. by width: to those of normal width, or else of the nearest
-    #    narrower width, or else of the nearest wider one;
+    # +width+ is one of CSS's keywords for a font's width, and each stands
+    # for a width class of a face's OS/2 table: :ultra_condensed (1),
+    # :extra_condensed (2), :condensed (3), :semi_condensed (4), :normal
+    # (5), :semi_expanded (6), :expanded (7), :extra_expanded (8), and
+    # :ultra_expanded (9). A face without an OS/2 table is of normal width.
+    #
+    # The family's faces are narrowed in turn:
+    #
+    # 1. by width: to those of +width+, or else of the width that comes first
+    #    in the order CSS tries widths. For :normal or a narrower width,
+    #    that order has every narrower width, the nearest first, and then
+    #    every wider one. For a wider width, it has every wider width, the
+    #    nearest first, and then every narrower one;
     # 2. by style: to those in +style+, if there are any;
     # 3. by weight: to those whose weight comes first in the order CSS
     #    tries weights.
@@ -43,8 +53,11 @@ module Fount
     # A face with several names of an ID, for different platforms and
     # languages, meets the first or second preference when any of them does,
     # in any case. Gives the same Face each time it finds the same one.
-    # Raises KeyError when no face of the family is in the directories.
-    def face: (String family, ?weight: Integer, ?style: Symbol) -> Face
+    # Raises KeyError when no face of the family is in the directories, and
+    # for a width or a style that isn't one of those listed.
+    #
+    #   library.face("Helvetica Neue", width: :condensed, weight: 700)
+    def face: (String family, ?width: Symbol, ?weight: Integer, ?style: Symbol) -> Face
 
     private def kept: (Listing listing) -> Face
 

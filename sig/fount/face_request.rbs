@@ -19,7 +19,8 @@ module Fount
     attr_reader traits: FaceTraits
 
     # The listing of +listings+ that best matches the request. Raises KeyError
-    # when none is of the family, or for a style the traits don't know.
+    # when none is of the family, or for a width or style the traits don't
+    # know.
     def among: (Array[Listing] listings) -> Listing
 
     private def choice: (Array[Listing] named) -> Listing?

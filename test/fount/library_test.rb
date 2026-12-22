@@ -200,9 +200,11 @@ class LibraryTest < Minitest::Test
     traits.each_with_index { |each, place| cast(Foundry.new(**each).cast, name: "fonts/#{place}.ttf") }
   end
 
-  def width_chosen(*widths)
-    faces(*widths.map { { width: it, names: { 1 => "Proof Sans", 2 => "Width #{it}" } } })
-    library.face("Proof Sans").style
+  def widths(*classes) = faces(*classes.map { { width: it, names: { 1 => "Proof Sans", 2 => "Width #{it}" } } })
+
+  def width_chosen(*classes, asking: :normal)
+    widths(*classes)
+    library.face("Proof Sans", width: asking).style
   end
 
   def test_a_face_of_normal_width_comes_before_a_condensed_one = assert_equal "Width 5", width_chosen(3, 5)
@@ -225,6 +227,37 @@ class LibraryTest < Minitest::Test
     faces({ width: 3, weight: 700 }, { width: 5 })
 
     assert_equal [400, false], chosen(700)
+  end
+
+  def test_each_of_csss_keywords_asks_for_its_width_class
+    widths(*1..9)
+    keywords = %i[ultra_condensed extra_condensed condensed semi_condensed normal semi_expanded expanded extra_expanded ultra_expanded]
+
+    assert_equal((1..9).map { "Width #{it}" }, keywords.map { library.face("Proof Sans", width: it).style })
+  end
+
+  # CSS Fonts 4's font matching: for a width narrower than normal, narrower
+  # widths are tried first and then wider ones, and for a wider one, wider
+  # widths first and then narrower ones, the nearest first in each group.
+  def test_a_condensed_width_takes_a_narrower_face_before_a_nearer_wider_one = assert_equal "Width 1", width_chosen(4, 1, asking: :condensed)
+
+  def test_a_condensed_width_takes_the_nearest_wider_face_when_none_is_narrower = assert_equal "Width 4", width_chosen(5, 4, asking: :condensed)
+
+  def test_an_expanded_width_takes_a_wider_face_before_a_nearer_narrower_one = assert_equal "Width 9", width_chosen(6, 9, asking: :expanded)
+
+  def test_an_expanded_width_takes_the_nearest_narrower_face_when_none_is_wider = assert_equal "Width 6", width_chosen(5, 6, asking: :expanded)
+
+  def test_the_width_asked_for_is_matched_before_the_style_and_the_weight
+    faces({ width: 3 }, { width: 5, weight: 700, fs_selection: 0x0001 })
+    face = library.face("Proof Sans", width: :condensed, weight: 700, style: :italic)
+
+    assert_equal [400, false], [face.weight, face.italic?]
+  end
+
+  def test_a_width_the_gem_doesnt_know_is_a_key_error
+    family("Proof Sans", 400)
+
+    assert_raises(KeyError) { library.face("Proof Sans", width: :narrow) }
   end
 
   # A face without an OS/2 table, as Apple's Courier is, has no width class.
