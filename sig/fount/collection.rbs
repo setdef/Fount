@@ -12,16 +12,16 @@ module Fount
     TAG: String
 
     # The start of the font file +source+.
-    def self.of: (Source source) -> Collection
+    def self.of: (_Readable source) -> Collection
 
     # The start of the font file +source+, whose first 12 bytes are
     # +header+.
-    def self.new: (Source source, Bytes header) -> instance
+    def self.new: (_Readable source, Bytes header) -> instance
 
-    def initialize: (Source source, Bytes header) -> void
+    def initialize: (_Readable source, Bytes header) -> void
 
     # The font file.
-    attr_reader source: Source
+    attr_reader source: _Readable
 
     # The file's first 12 bytes.
     attr_reader header: Bytes

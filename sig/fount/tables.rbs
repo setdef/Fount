@@ -7,7 +7,7 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class Tables
-    @source: Source
+    @source: _Readable
 
     @directory: TableDirectory
 
@@ -15,10 +15,10 @@ module Fount
 
     # The tables of the face whose table directory starts at byte +offset+
     # of +source+, or Malformed when no face starts there.
-    def self.read: (Source source, Integer offset) -> Tables
+    def self.read: (_Readable source, Integer offset) -> Tables
 
     # The tables that +directory+ finds in +source+.
-    def initialize: (Source source, TableDirectory directory) -> void
+    def initialize: (_Readable source, TableDirectory directory) -> void
 
     # The table tagged +tag+, or Malformed when the face has none.
     def []: (String tag) -> Bytes

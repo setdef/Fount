@@ -2,6 +2,16 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
+  # What reads a font file a piece at a time: a Source, or an OpenSource.
+  interface _Readable
+    # Where the font file is.
+    def path: () -> String
+
+    # The +length+ bytes from byte +offset+, or Malformed when the file
+    # ends before them.
+    def read: (Integer offset, Integer length) -> Bytes
+  end
+
   # The font file at #path, read a piece at a time, so that a face reads
   # only the tables it needs.
   #
@@ -16,9 +26,11 @@ module Fount
     attr_reader path: String
 
     # The +length+ bytes from byte +offset+, or Malformed when the file
-    # ends before them.
+    # ends before them. Opens the file for this one read.
     def read: (Integer offset, Integer length) -> Bytes
 
-    private def whole: (Extent extent) -> String
+    # Yields the file, open, and closes it after the block. Gives what the
+    # block gives.
+    def open: [T] () { (OpenSource source) -> T } -> T
   end
 end

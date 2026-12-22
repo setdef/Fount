@@ -20,14 +20,12 @@ module Fount
     # Where the extent ends: the byte after its last.
     def finish: () -> Integer
 
-    # The bytes of the extent in the file at +path+, or +nil+ when the file
-    # ends before them.
-    def read: (String path) -> String?
-
-    private def taken: (String path) -> String
+    # The bytes of the extent in the open file +file+, or +nil+ when the
+    # file ends before them.
+    def read: (File file) -> String?
 
     private def whole: (String data) -> String?
 
-    private def held: (String path) -> Integer
+    private def held: (File file) -> Integer
   end
 end

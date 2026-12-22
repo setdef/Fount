@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A Source while its font file is open, so that several reads share one
+  # opening.
+  #
+  # Private to Fount: a caller can't name it.
+  class OpenSource < Data
+    # The font file open as +file+.
+    def self.new: (File file) -> instance
+
+    def initialize: (File file) -> void
+
+    # The font file, open for reading in binary.
+    attr_reader file: File
+
+    # Where the font file is.
+    def path: () -> String
+
+    # The +length+ bytes from byte +offset+, or Malformed when the file
+    # ends before them.
+    def read: (Integer offset, Integer length) -> Bytes
+
+    private def whole: (Extent extent) -> String
+  end
+end

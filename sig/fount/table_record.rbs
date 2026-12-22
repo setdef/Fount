@@ -25,6 +25,6 @@ module Fount
     def tag: () -> String
 
     # The table's bytes in +source+.
-    def read: (Source source) -> Bytes
+    def read: (_Readable source) -> Bytes
   end
 end

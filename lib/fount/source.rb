@@ -5,9 +5,9 @@
 
 module Fount
   class Source < Data.define(:path)
-    def read(offset, length) = Bytes.of(whole(Extent.new(offset, length)))
+    def read(offset, length) = open { it.read(offset, length) }
 
-    private def whole(extent) = extent.read(path) || raise(Malformed, "#{path} ends before byte #{extent.finish}")
+    def open = File.open(path, "rb") { yield OpenSource.new(it) }
   end
   private_constant :Source
 end

@@ -12,15 +12,15 @@ module Fount
 
     # The directory of the face at byte +offset+ of +source+, or Malformed
     # when no face starts there.
-    def self.read: (Source source, Integer offset) -> TableDirectory
+    def self.read: (_Readable source, Integer offset) -> TableDirectory
 
     # The first 12 bytes of the face at byte +offset+ of +source+, or
     # Malformed when they don't start a face.
-    def self.face: (Source source, Integer offset) -> Bytes
+    def self.face: (_Readable source, Integer offset) -> Bytes
 
     # The directory of the +count+ tables of the face at byte +offset+ of
     # +source+.
-    def self.of: (Source source, Integer offset, Integer count) -> TableDirectory
+    def self.of: (_Readable source, Integer offset, Integer count) -> TableDirectory
 
     # The directory of the tables that +records+ find.
     def self.new: (Hash[String, TableRecord] records) -> instance
@@ -32,6 +32,6 @@ module Fount
 
     # The bytes of the table tagged +tag+ in +source+, or nil when the
     # face has no such table.
-    def read: (Source source, String tag) -> Bytes?
+    def read: (_Readable source, String tag) -> Bytes?
   end
 end
