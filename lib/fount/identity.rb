@@ -9,7 +9,7 @@ module Fount
 
     def weight =
       # A weight class of 400 means regular, which a style name such as Bold
-      # contradicts: macOS's Bangla MN Bold has that class. Any other class
+      # contradicts: macOS's Bangla MN Bold has that class. Any other weight
       # stands, even where a style name has a word for another weight, as
       # Hoefler Text Black's 700 does.
       tabled_weight.then { (it == OS2Table::REGULAR_WEIGHT) ? style_words.weight || it : it }

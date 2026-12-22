@@ -85,8 +85,8 @@ module Fount
     # word's: Thin (100), Extra-light or Ultra-light (200), Light (300),
     # Medium (500), Semi-bold or Demi-bold (600), Bold (700), Extra-bold or
     # Ultra-bold (800), or Black or Heavy (900). A face of weight class 400
-    # and style Bold has 700. A face of any other weight class keeps it,
-    # whatever its style names are.
+    # and style Bold has 700. A face of any other weight keeps it, whatever
+    # its style names are.
     #
     # The style names are the face's typographic subfamily and subfamily
     # names, on every platform and in every language the gem reads. A word
