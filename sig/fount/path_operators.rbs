@@ -7,13 +7,15 @@ module Fount
   # Private to Fount: a caller can't name it.
   class PathOperators < Data
     # Where each operator that starts a contour moves the pen to, from where
-    # it is.
+    # it is: vmoveto, rmoveto, and hmoveto.
     MOVES: Hash[Integer, ^(Array[Integer] operands) -> Displacement]
 
     # How many operands of flex draw its two curves.
     FLEX: Integer
 
-    # What each other operator draws.
+    # What each other operator draws: rlineto, hlineto, vlineto, rrcurveto,
+    # rcurveline, rlinecurve, vvcurveto, hhcurveto, vhcurveto, hvcurveto,
+    # hflex, flex, hflex1, and flex1.
     STROKES: Hash[Integer, ^(Array[Integer] operands) -> Array[stroke]]
 
     # The operators that take their operands from +stack+ and draw with
