@@ -67,8 +67,9 @@ module Fount
 
     # The face's weight class, from 1 to 1000: 400 is regular and 700
     # bold. It is the weight class of the face's OS/2 table. A face without
-    # that table has 700 when its font header calls it bold, and 400 when it
-    # doesn't.
+    # that table, or whose weight class there is outside 1 to 1000, such as
+    # the 0 of macOS's Apple Chancery, has 700 when its font header calls it
+    # bold, and 400 when it doesn't.
     #
     # Where that weight is 400, and a style name has one of the OpenType
     # specification's words for another weight class, the weight is that

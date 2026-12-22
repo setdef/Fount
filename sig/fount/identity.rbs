@@ -18,8 +18,8 @@ module Fount
     # What the face's naming table calls it.
     def names: () -> FaceNames
 
-    # The face's weight class, as its OS/2 table gives it, or as its font
-    # header says without one, 700 or 400. Where that is 400 and a style
+    # The face's weight class, as OS2Table#weight gives it, or, without
+    # one from there, as its font header says, 700 or 400. Where that is 400 and a style
     # name has a word for a weight class, it is that word's.
     def weight: () -> Integer
 

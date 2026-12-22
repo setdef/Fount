@@ -17,8 +17,11 @@ module Fount
     # The bits of fsSelection that say a face is italic, and oblique.
     SLANTED: Integer
 
-    # The face's weight class, from 1 to 1000.
-    def weight: () -> Integer
+    # The weight classes that the OpenType specification allows.
+    WEIGHTS: Range[Integer]
+
+    # The face's weight class, or nil when the table's is outside WEIGHTS.
+    def weight: () -> Integer?
 
     # The weight class of a regular face.
     REGULAR_WEIGHT: Integer

@@ -8,7 +8,13 @@ module Fount
     # The bits of fsSelection that say a face is italic, or oblique.
     SLANTED = 0x0201
 
-    def weight = bytes.uint16_at(4)
+    # The weight classes that the OpenType specification allows.
+    WEIGHTS = (1..1000)
+
+    def weight =
+      # macOS's Apple Chancery has a weight class of 0, which tells nothing
+      # about its weight.
+      bytes.uint16_at(4).then { it if WEIGHTS.cover?(it) }
 
     # The weight class of a regular face.
     REGULAR_WEIGHT = 400

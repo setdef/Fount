@@ -75,6 +75,17 @@ class FaceTest < Minitest::Test
 
   def test_a_faces_weight_is_its_weight_class = assert_equal 600, face(DEMI).weight
 
+  def test_a_weight_class_from_1_to_1000_is_the_faces_weight = assert_equal [1, 1000], [1, 1000].map { face(Foundry.new(weight: it)).weight }
+
+  # macOS's Apple Chancery has a weight class of 0.
+  def test_a_weight_class_outside_1_to_1000_leaves_the_weight_to_the_font_header
+    weights = [0, 1001, 0xFFFF].product([0, 0x0001]).map { |weight, mac_style| face(Foundry.new(weight:, mac_style:)).weight }
+
+    assert_equal [400, 700] * 3, weights
+  end
+
+  def test_a_style_name_corrects_a_weight_class_outside_1_to_1000_as_it_does_400 = assert_equal 300, styled("Light", weight: 0).weight
+
   def test_a_faces_width_is_the_keyword_for_its_width_class
     keywords = %i[ultra_condensed extra_condensed condensed semi_condensed normal semi_expanded expanded extra_expanded ultra_expanded]
 

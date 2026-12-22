@@ -176,6 +176,12 @@ class LibraryTest < Minitest::Test
     assert_equal [500, true], chosen(500, style: :italic)
   end
 
+  def test_a_face_with_a_weight_class_outside_1_to_1000_is_matched_by_the_weight_it_has_without_one
+    faces({ names: { 1 => "Proof Sans", 2 => "Light" }, weight: 300 }, { names: { 1 => "Proof Sans", 2 => "Regular" }, weight: 0 })
+
+    assert_equal [400, false], chosen(400)
+  end
+
   # CSS Fonts 4's font matching: a weight from 400 to 500 tries heavier
   # weights up to 500, then lighter ones, then those heavier than 500.
   def test_a_weight_from_400_to_500_takes_a_heavier_one_up_to_500_first
